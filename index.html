@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANU PARTY</title>
+  <title>LIVO LIVE</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -26,61 +26,64 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-light); color: var(--ink); min-height: 100vh; padding-bottom: 82px; }
-    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 9px; }
-    .brand-badge { width: 36px; height: 36px; border-radius: 12px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(124,58,237,0.3); }
-    .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.4px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .top-pills { display: flex; align-items: center; gap: 6px; }
-    .pill { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; color: var(--purple-deep); cursor: pointer; }
-    .pill.gold { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 11px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-heading { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; color: var(--purple-deep); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .create-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+
+    .search-bar-wrap { display: none; padding: 10px 14px 4px; }
+    .search-bar-wrap.open { display: block; }
 
     .page { display: none; padding: 12px 14px; animation: fadeIn .2s ease; }
     .page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+    .event-banner-slot { margin-bottom: 12px; }
+    .created-event-banner { background: linear-gradient(135deg, #581c87, #be185d, #ea580c); color: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 8px 20px rgba(124,58,237,0.22); }
+    .created-event-banner b { display: block; font-size: 14px; font-weight: 900; }
+    .created-event-banner span { font-size: 12px; opacity: 0.95; }
+
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .section-title { font-size: 14px; font-weight: 900; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title { font-size: 13.5px; font-weight: 900; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
     .row-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .row-scroll::-webkit-scrollbar { display: none; }
     .chip { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--grad-brand); color: #fff; border-color: transparent; }
 
-    .banner-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .mini-banner { border-radius: 15px; padding: 10px 8px; color: #fff; text-align: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-    .b-pk { background: linear-gradient(135deg, #e11d48, #f97316); }
-    .b-ev { background: linear-gradient(135deg, #7c3aed, #ec4899); }
-    .b-kr { background: linear-gradient(135deg, #d97706, #eab308); color: #1b1002; }
-    .mini-banner b { display: block; font-size: 12px; font-weight: 900; }
-    .mini-banner span { font-size: 10px; opacity: 0.92; font-weight: 700; }
+    .empty-box { background: var(--surface); border: 1px dashed var(--line); border-radius: 18px; padding: 26px 16px; text-align: center; color: var(--muted); }
+    .empty-box b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
 
     .room-card { display: flex; gap: 11px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .room-card.viral { border-color: #f59e0b; box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16); }
     .frame-ring { position: relative; width: 62px; height: 62px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
     .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
     .lv-tag { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); background: #1e1035; color: var(--gold-bright); font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold); white-space: nowrap; }
     .room-info { flex: 1; min-width: 0; }
-    .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
-    .room-title { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
+    .room-title { font-size: 14px; font-weight: 900; }
     .cat-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #f3e8ff; color: var(--purple); }
-    .room-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
-    .room-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: #b45309; }
+    .viral-pill { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #b45309; }
+    .room-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .room-foot { font-size: 11px; font-weight: 800; color: #b45309; }
     .enter-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
 
-    /* GAME CENTER 3D PURPLE & GOLD */
+    /* GAME CENTER: 2 LARGE COLUMNS PER ROW */
     .game-arena { background: var(--grad-3d); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 22px; padding: 14px; color: #fff; box-shadow: 0 14px 32px rgba(45, 11, 89, 0.28); }
-    .game-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(250,204,21,0.22); }
-    .game-head h2 { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
-    .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .g-tile { background: linear-gradient(180deg, rgba(124,58,237,0.32), rgba(20,7,40,0.92)); border: 1px solid rgba(250,204,21,0.35); border-radius: 14px; padding: 8px 5px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #1b0736, 0 6px 12px rgba(0,0,0,0.35); transition: transform .12s ease; }
-    .g-tile:active { transform: translateY(2px); }
-    .g-icon { width: 42px; height: 42px; margin: 0 auto 5px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 3px 8px rgba(0,0,0,0.4); }
-    .g-name { font-size: 10px; font-weight: 800; line-height: 1.2; color: #f5f3ff; }
+    .game-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .g-tile-lg { background: linear-gradient(180deg, rgba(124,58,237,0.36), rgba(20,7,40,0.95)); border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 18px; padding: 14px 10px; text-align: center; cursor: pointer; box-shadow: 0 5px 0 #1b0736, 0 8px 16px rgba(0,0,0,0.38); transition: transform .12s ease; }
+    .g-tile-lg:active { transform: translateY(2px); }
+    .g-icon-lg { width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: inset 0 2px 5px rgba(255,255,255,0.35), 0 4px 10px rgba(0,0,0,0.45); }
+    .g-name-lg { font-size: 12.5px; font-weight: 900; color: #fff; }
 
-    /* MESSAGE */
     .msg-item { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
     .msg-item:last-child { border-bottom: none; }
-    .m-av { width: 46px; height: 46px; border-radius: 15px; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .m-av { width: 44px; height: 44px; border-radius: 14px; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
 
-    /* ME PAGE */
     .me-head { display: flex; align-items: center; gap: 12px; }
     .me-photo { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
     .me-photo-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
@@ -97,18 +100,16 @@
     .btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
     .menu-tile { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .menu-tile span { display: block; font-size: 18px; margin-bottom: 4px; }
+    .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    /* MODAL */
     .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; animation: slideUp .22s ease; }
     @keyframes slideUp { from { transform: translateY(40px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .close-x { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; font-weight: 900; cursor: pointer; }
-    .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
-    .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    /* BOTTOM NAV - 4 TABS */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); background: #ffffff; border-top: 1px solid var(--line); padding: 7px 6px 10px; box-shadow: 0 -6px 20px rgba(23,17,38,0.06); }
     .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
     .nav-item.active { color: var(--purple); background: #f5f0ff; }
@@ -116,38 +117,17 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">A</div>
-      <div class="brand-name">ANU PARTY</div>
-    </div>
-    <div class="top-pills">
-      <div class="pill gold" id="topCoins" onclick="openWallet('recharge')">🪙 1.5M</div>
-      <div class="pill" id="topGems" onclick="openWallet('exchange')">💎 85K</div>
-    </div>
-  </header>
+  <!-- TOPBAR: CHANGES PER ACTIVE TAB -->
+  <header class="topbar" id="topbar"></header>
+
+  <!-- SEARCH INPUT ONLY WHEN SEARCH ICON CLICKED ON PARTY -->
+  <div class="search-bar-wrap" id="searchWrap">
+    <input id="roomSearch" class="inp" style="margin-bottom:0;" placeholder="ክፍል ወይም ሀገር ፈልግ..." oninput="renderRooms()" />
+  </div>
 
   <!-- 1. PARTY PAGE -->
   <section id="tab-party" class="page active">
-    <input id="roomSearch" class="inp" placeholder="ክፍል ወይም Host ፈልግ..." oninput="renderRooms()" />
-
-    <div class="banner-strip">
-      <div class="mini-banner b-pk" onclick="openInfo('PK Battle','⚔️ PK Battle Arena
-ቀጥታ የክፍል ውድድር እና የስጦታ ነጥብ ቆጠራ!')">
-        <b>⚔️ PK Battle</b>
-        <span>Live Clash</span>
-      </div>
-      <div class="mini-banner b-ev" onclick="openInfo('Events','🎉 Party Events
-ዕለታዊ ሽልማቶች እና የክፍል ዝግጅቶች!')">
-        <b>🎉 Events</b>
-        <span>Rewards</span>
-      </div>
-      <div class="mini-banner b-kr" onclick="openInfo('King of Kings','👑 King of Kings
-የሳምንቱ ከፍተኛ ደጋፊዎች እና Hosts!')">
-        <b>👑 King</b>
-        <span>Top Ranks</span>
-      </div>
-    </div>
+    <div class="event-banner-slot" id="eventBannerSlot"></div>
 
     <div class="section-title"><span>🌍 Country Filters</span></div>
     <div class="row-scroll" id="countryBar" style="margin-bottom:10px;"></div>
@@ -161,21 +141,13 @@
   <!-- 2. GAME CENTER PAGE -->
   <section id="tab-game" class="page">
     <div class="game-arena">
-      <div class="game-head">
-        <div>
-          <h2>👑 3D GAME CENTER</h2>
-          <div style="font-size:11px;color:#e9d5ff;">Entertainment Mini-Games • 21 Titles</div>
-        </div>
-        <div class="pill gold" id="gameBal">🪙 1.5M</div>
-      </div>
-      <div class="game-grid" id="gameGrid"></div>
+      <div class="game-grid-2" id="gameGrid2"></div>
     </div>
   </section>
 
   <!-- 3. MESSAGE PAGE -->
   <section id="tab-message" class="page">
     <div class="card">
-      <div class="section-title"><span>💬 Messages & Invites</span></div>
       <div id="msgList"></div>
     </div>
   </section>
@@ -193,15 +165,14 @@
         <button class="act-btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
       </div>
       <div class="social-4">
-        <div onclick="openInfo('Friends','👥 Friends: 128 ጓደኞች')"><b>128</b><span>Friends</span></div>
+        <div onclick="openInfo('Friends','👥 Friends: 128')"><b>128</b><span>Friends</span></div>
         <div onclick="openInfo('Following','➕ Following: 340')"><b>340</b><span>Following</span></div>
         <div onclick="openInfo('Followers','❤️ Followers: 2.4K')"><b>2.4K</b><span>Followers</span></div>
         <div onclick="openInfo('Visitors','👁️ Visitors: 6.1K')"><b>6.1K</b><span>Visitors</span></div>
       </div>
     </div>
 
-    <div class="kok-banner" onclick="openInfo('King of Kings','👑 King of Kings Leaderboard
-#1 Anu VIP • #2 Selam • #3 Dawit')">
+    <div class="kok-banner" onclick="openInfo('King of Kings','👑 King of Kings Leaderboard')">
       <div>
         <b style="font-size:13.5px;">👑 KING OF KINGS</b>
         <div style="font-size:11px;color:#fef08a;">Special Frame & Honor Badge</div>
@@ -259,8 +230,9 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "anu_party_state_v1";
+    const STORAGE_KEY = "livo_live_state_v1";
     const defaultState = {
+      activeTab: "tab-party",
       name: "Anu VIP",
       id: "880124",
       country: "All",
@@ -268,11 +240,9 @@
       coins: 1500000,
       gems: 85000,
       agentCoins: 500000,
-      history: [
-        { title: "Recharge (Telebirr)", amt: "+500K Coins", time: "Today" },
-        { title: "Exchange Gems -> Coins", amt: "+100K Coins", time: "Yesterday" },
-        { title: "Withdraw Request", amt: "-25K Gems", time: "2d ago" }
-      ]
+      eventBanner: null,
+      rooms: [],
+      history: []
     };
 
     let state = loadState();
@@ -301,16 +271,8 @@
 
     const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n);
 
-    const countries = ["All", "Ethiopia", "UAE", "Saudi", "Kenya", "USA"];
-    const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP Lounge"];
-    const rooms = [
-      { id: 1, name: "አኑ VIP ፓርቲ ክፍል", host: "Anu", country: "Ethiopia", cat: "Popular", lv: 24, online: 342, ico: "👑" },
-      { id: 2, name: "የምሽት PK ፍልሚያ", host: "Selam", country: "Ethiopia", cat: "PK Battle", lv: 19, online: 528, ico: "⚔️" },
-      { id: 3, name: "Dubai Voice Fiesta", host: "Tariq", country: "UAE", cat: "Voice Chat", lv: 29, online: 615, ico: "🎙️" },
-      { id: 4, name: "Riyadh VIP Event", host: "Nadia", country: "Saudi", cat: "Events", lv: 21, online: 289, ico: "🎉" },
-      { id: 5, name: "Nairobi Lounge", host: "Kevin", country: "Kenya", cat: "VIP Lounge", lv: 16, online: 174, ico: "💎" },
-      { id: 6, name: "Global Party Room", host: "Maya", country: "USA", cat: "Popular", lv: 27, online: 490, ico: "🌟" }
-    ];
+    const countries = ["All", "Ethiopia", "UAE", "Saudi Arabia", "Kenya", "USA", "UK", "Qatar"];
+    const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
 
     const games21 = [
       ["Jungle Hunter", "🌴", "#15803d"], ["Chubby Poko", "🐼", "#9333ea"],
@@ -327,9 +289,8 @@
     ];
 
     const messages = [
-      { name: "ANU System", sub: "እንኳን ወደ ANU PARTY በደህና መጡ! ዕለታዊ ስጦታ ይጠብቅዎታል።", time: "Now", ico: "📢" },
-      { name: "Selam Host", sub: "ወደ የምሽት PK ፍልሚያ ክፍል ተጋብዘዋል!", time: "5m", ico: "🎤" },
-      { name: "Wallet & Agent", sub: "የኮይን ሪቻርጅ እና ዊዝድራው ዝግጁ ነው።", time: "1h", ico: "💰" }
+      { name: "LIVO System", sub: "እንኳን ወደ LIVO LIVE በደህና መጡ!", time: "Now", ico: "📢" },
+      { name: "Room Invites", sub: "ክፍል ሲከፈት ወይም ሲገቡ መልዕክቶች እዚህ ይታያሉ።", time: "Today", ico: "🎤" }
     ];
 
     const meMenuItems = [
@@ -341,10 +302,36 @@
       ["⚙️", "Settings"]
     ];
 
-    function syncBalances() {
-      document.getElementById("topCoins").textContent = "🪙 " + fmt(state.coins);
-      document.getElementById("topGems").textContent = "💎 " + fmt(state.gems);
-      document.getElementById("gameBal").textContent = "🪙 " + fmt(state.coins);
+    function renderTopbar() {
+      const tb = document.getElementById("topbar");
+      const sw = document.getElementById("searchWrap");
+      if (state.activeTab === "tab-party") {
+        tb.innerHTML = `
+          <div class="brand">
+            <div class="brand-badge">L</div>
+            <div class="brand-name">LIVO LIVE</div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
+            <button class="create-btn" onclick="openCreateMenu()">+ ክፍል / Event</button>
+          </div>
+        `;
+      } else {
+        sw.classList.remove("open");
+        const headingText = state.activeTab === "tab-game" ? "GAME CENTER" : (state.activeTab === "tab-message" ? "MESSAGE" : "ME");
+        tb.innerHTML = `<div class="page-heading">${headingText}</div><div></div>`;
+      }
+    }
+
+    function toggleSearch() {
+      const sw = document.getElementById("searchWrap");
+      sw.classList.toggle("open");
+      if (sw.classList.contains("open")) {
+        setTimeout(() => document.getElementById("roomSearch").focus(), 50);
+      }
+    }
+
+    function syncMeUI() {
       document.getElementById("meCoins").textContent = "🪙 " + fmt(state.coins);
       document.getElementById("meGems").textContent = "💎 " + fmt(state.gems);
       document.getElementById("meName").textContent = state.name;
@@ -356,9 +343,25 @@
     function switchTab(btn) {
       document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const target = btn.getAttribute("data-tab");
+      state.activeTab = btn.getAttribute("data-tab");
+      saveState();
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(target).classList.add("active");
+      document.getElementById(state.activeTab).classList.add("active");
+      renderTopbar();
+    }
+
+    function renderEventBanner() {
+      const slot = document.getElementById("eventBannerSlot");
+      if (!state.eventBanner) {
+        slot.innerHTML = "";
+        return;
+      }
+      slot.innerHTML = `
+        <div class="created-event-banner">
+          <b>🎪 ${state.eventBanner.title}</b>
+          <span>${state.eventBanner.detail || "Active Room Event"}</span>
+        </div>
+      `;
     }
 
     function renderFilters() {
@@ -373,40 +376,147 @@
     function setCategory(cat) { state.category = cat; saveState(); renderFilters(); renderRooms(); }
 
     function renderRooms() {
-      const q = (document.getElementById("roomSearch").value || "").trim().toLowerCase();
-      const filtered = rooms.filter(r =>
+      const qEl = document.getElementById("roomSearch");
+      const q = (qEl ? qEl.value : "").trim().toLowerCase();
+
+      let list = state.rooms.filter(r =>
         (state.country === "All" || r.country === state.country) &&
         (state.category === "Popular" || r.cat === state.category) &&
-        (!q || r.name.toLowerCase().includes(q) || r.host.toLowerCase().includes(q))
+        (!q || r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))
       );
-      const list = filtered.length ? filtered : rooms;
-      document.getElementById("roomsList").innerHTML = list.map(r => `
-        <div class="room-card">
-          <div class="frame-ring">
-            <div class="room-thumb">${r.ico}</div>
-            <div class="lv-tag">LV.${r.lv}</div>
+
+      if (state.category === "Popular") {
+        list = [...list].sort((a, b) => (b.members ? b.members.length : 0) - (a.members ? a.members.length : 0));
+      }
+
+      const container = document.getElementById("roomsList");
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <b>ክፍል አልተከፈተም</b>
+            <span>ከላይ "+ ክፍል / Event" ን በመንካት የመጀመሪያውን ክፍል ይክፈቱ።</span>
           </div>
-          <div class="room-info">
-            <div class="room-top">
-              <div class="room-title">${r.name}</div>
-              <span class="cat-pill">${r.cat}</span>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((r, idx) => {
+        const count = r.members ? r.members.length : 0;
+        const isViral = state.category === "Popular" && idx === 0 && count > 0;
+        return `
+          <div class="room-card ${isViral ? "viral" : ""}">
+            <div class="frame-ring">
+              <div class="room-thumb">${r.ico || "🎙️"}</div>
+              <div class="lv-tag">LV.${r.lv || 1}</div>
             </div>
-            <div class="room-sub">Host: ${r.host} • 🌍 ${r.country}</div>
-            <div class="room-foot">
-              <span>👥 ${r.online} Online</span>
-              <span>🔥 LIVE</span>
+            <div class="room-info">
+              <div class="room-top">
+                <div class="room-title">${r.name}</div>
+                <span class="cat-pill">${r.cat}</span>
+                ${isViral ? `<span class="viral-pill">🔥 TOP VIRAL</span>` : ""}
+              </div>
+              <div class="room-sub">🌍 ${r.country}</div>
+              <div class="room-foot"><span>👥 ${count} ሰዎች በክፍሉ ውስጥ</span></div>
             </div>
+            <button class="enter-btn" onclick="enterRoom('${r.id}')">Enter</button>
           </div>
-          <button class="enter-btn" onclick="enterRoom(${r.id})">Enter</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    function renderGames() {
-      document.getElementById("gameGrid").innerHTML = games21.map(([name, ico, bg], idx) => `
-        <div class="g-tile" onclick="playGame(${idx})">
-          <div class="g-icon" style="background:${bg};">${ico}</div>
-          <div class="g-name">${name}</div>
+    function openCreateMenu() {
+      openSheet(`
+        <div class="sheet-top"><b>➕ ክፍል ወይም Event ክፈት</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="newRoomName" class="inp" placeholder="የክፍሉ ስም..." />
+        <select id="newRoomCountry" class="inp">
+          ${countries.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+        <select id="newRoomCat" class="inp">
+          ${categories.filter(c => c !== "Popular").map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+        <input id="newEventText" class="inp" placeholder="Event Banner (ካለ ይጻፉ - አማራጭ)" />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="createRoomAndEvent()">ክፍሉን ክፈት እና ግባ</button>
+      `);
+    }
+
+    function createRoomAndEvent() {
+      const name = (document.getElementById("newRoomName").value || "").trim();
+      const country = document.getElementById("newRoomCountry").value || "Ethiopia";
+      const cat = document.getElementById("newRoomCat").value || "Voice Chat";
+      const evText = (document.getElementById("newEventText").value || "").trim();
+      if (!name) return;
+
+      if (evText) {
+        state.eventBanner = { title: evText, detail: `${name} • ${country}` };
+      }
+
+      const roomId = "room_" + Date.now();
+      const newRoom = {
+        id: roomId,
+        name,
+        country,
+        cat,
+        lv: 1,
+        ico: cat === "PK Battle" ? "⚔️" : (cat === "VIP" ? "👑" : "🎙️"),
+        members: [state.name]
+      };
+      state.rooms.unshift(newRoom);
+      saveState();
+      renderEventBanner();
+      renderRooms();
+      closeModal();
+      enterRoom(roomId);
+    }
+
+    function enterRoom(roomId) {
+      const room = state.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      if (!Array.isArray(room.members)) room.members = [];
+      if (!room.members.includes(state.name)) {
+        room.members.push(state.name);
+        saveState();
+        renderRooms();
+      }
+
+      openSheet(`
+        <div class="sheet-top">
+          <b>${room.ico} ${room.name}</b>
+          <button class="close-x" onclick="closeModal()">✕</button>
+        </div>
+        <div class="box-stat">
+          <div><b>Category:</b> ${room.cat} • <b>Country:</b> ${room.country}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">👥 በክፍሉ ውስጥ ያሉ (${room.members.length}): ${room.members.join(", ")}</div>
+        </div>
+        <div class="grid-2">
+          <button class="act-btn btn-grad" onclick="sendGiftInRoom('${room.id}')">🎁 Gift (5K)</button>
+          <button class="act-btn btn-soft" onclick="leaveRoom('${room.id}')">🚪 ክፍል ለቀቅ</button>
+        </div>
+      `);
+    }
+
+    function leaveRoom(roomId) {
+      const room = state.rooms.find(r => r.id === roomId);
+      if (room && Array.isArray(room.members)) {
+        room.members = room.members.filter(m => m !== state.name);
+        saveState();
+        renderRooms();
+      }
+      closeModal();
+    }
+
+    function sendGiftInRoom(roomId) {
+      if (state.coins < 5000) { openInfo("Low Coins", "በቂ Coins የለዎትም።"); return; }
+      state.coins -= 5000;
+      state.history.unshift({ title: "Room Gift", amt: "-5K Coins", time: "Just now" });
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Gift Sent", "🎁 ስጦታ ተልኳል! (-5K Coins)");
+    }
+
+    function renderGames2() {
+      document.getElementById("gameGrid2").innerHTML = games21.map(([name, ico, bg], idx) => `
+        <div class="g-tile-lg" onclick="playGame(${idx})">
+          <div class="g-icon-lg" style="background:${bg};">${ico}</div>
+          <div class="g-name-lg">${name}</div>
         </div>
       `).join("");
     }
@@ -419,19 +529,19 @@
           <button class="close-x" onclick="closeModal()">✕</button>
         </div>
         <div class="box-stat" style="text-align:center;">
-          <div style="font-size:38px;margin-bottom:6px;">${ico}</div>
-          <div style="font-weight:900;font-size:15px;">${name} • 3D Arcade</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Entertainment mode — play a quick fun round and earn +2,500 Coins bonus!</div>
+          <div style="font-size:42px;margin-bottom:6px;">${ico}</div>
+          <div style="font-weight:900;font-size:15px;">${name}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Entertainment Game</div>
         </div>
-        <button class="act-btn btn-gold" style="width:100%;" onclick="claimGameBonus('${name}')">▶ Play Round (+2.5K Coins)</button>
+        <button class="act-btn btn-gold" style="width:100%;" onclick="claimGameBonus('${name}')">▶ Play (+2.5K Coins)</button>
       `);
     }
 
     function claimGameBonus(name) {
       state.coins += 2500;
-      state.history.unshift({ title: "Game Bonus: " + name, amt: "+2.5K Coins", time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Game Reward", `${name} ተጫውተዋል! +2,500 Coins ወደ ቦርሳዎ ተጨምሯል።`);
+      state.history.unshift({ title: "Game: " + name, amt: "+2.5K Coins", time: "Just now" });
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Reward", `${name} — +2,500 Coins ተጨምሯል።`);
     }
 
     function renderMessages() {
@@ -461,55 +571,28 @@
       if (label === "Agent Center" || label === "Selling Coins") {
         openSheet(`
           <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat"><b>Agent Wallet:</b> 🪙 ${fmt(state.agentCoins)} Coins</div>
-          <div class="box-stat"><b>User Wallet:</b> 🪙 ${fmt(state.coins)} Coins • 💎 ${fmt(state.gems)} Gems</div>
-          <button class="act-btn btn-grad" style="width:100%;" onclick="transferAgentCoins()">Transfer +50K Coins to User Wallet</button>
+          <div class="box-stat"><b>Agent Wallet:</b> 🪙 ${fmt(state.agentCoins)}</div>
+          <div class="box-stat"><b>User Wallet:</b> 🪙 ${fmt(state.coins)} • 💎 ${fmt(state.gems)}</div>
+          <button class="act-btn btn-grad" style="width:100%;" onclick="transferAgentCoins()">Transfer +50K Coins</button>
         `);
         return;
       }
-      openInfo(label, `${label} — ANU PARTY Feature Ready.`);
+      openInfo(label, `${label} — Ready.`);
     }
 
     function transferAgentCoins() {
       if (state.agentCoins < 50000) return;
       state.agentCoins -= 50000;
       state.coins += 50000;
-      state.history.unshift({ title: "Agent Coin Transfer", amt: "+50K Coins", time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Transfer Complete", "+50K Coins ወደ User Wallet ተላልፏል።");
-    }
-
-    function enterRoom(id) {
-      const r = rooms.find(x => x.id === id) || rooms[0];
-      openSheet(`
-        <div class="sheet-top">
-          <b>${r.ico} ${r.name} (LV.${r.lv})</b>
-          <button class="close-x" onclick="closeModal()">✕</button>
-        </div>
-        <div class="box-stat">
-          <div><b>Host:</b> ${r.host} • <b>Country:</b> ${r.country}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">👥 ${r.online} Listeners • Category: ${r.cat}</div>
-        </div>
-        <div class="grid-2">
-          <button class="act-btn btn-grad" onclick="sendRoomGift('${r.name}')">🎁 Send Gift (5K)</button>
-          <button class="act-btn btn-soft" onclick="closeModal()">🎤 Leave Room</button>
-        </div>
-      `);
-    }
-
-    function sendRoomGift(roomName) {
-      if (state.coins < 5000) { openInfo("Low Coins", "በቂ Coins የለዎትም። እባክዎ Recharge ያድርጉ።"); return; }
-      state.coins -= 5000;
-      state.history.unshift({ title: "Gift in " + roomName, amt: "-5K Coins", time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Gift Sent", `🎁 ስጦታ በ ${roomName} ውስጥ ተልኳል! (-5K Coins)`);
+      state.history.unshift({ title: "Agent Transfer", amt: "+50K Coins", time: "Just now" });
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Done", "+50K Coins ወደ User Wallet ተላልፏል።");
     }
 
     function openWallet(mode) {
       if (mode === "recharge") {
         openSheet(`
           <div class="sheet-top"><b>💳 Recharge Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat" style="font-size:12px;color:var(--muted);">Methods: Telebirr • CBE Birr • Chapa • Card</div>
           <div class="grid-2">
             <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
             <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
@@ -519,71 +602,71 @@
         `);
       } else if (mode === "withdraw") {
         openSheet(`
-          <div class="sheet-top"><b>💸 Income / Withdraw</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="sheet-top"><b>💸 Withdraw</b><button class="close-x" onclick="closeModal()">✕</button></div>
           <div class="box-stat"><b>Available Gems:</b> 💎 ${fmt(state.gems)} • <b>Fee:</b> 2%</div>
-          <input id="wdAmt" class="inp" type="number" placeholder="Gems amount (e.g. 10000)" />
+          <input id="wdAmt" class="inp" type="number" placeholder="Gems amount" />
           <input id="wdMethod" class="inp" placeholder="Method (Telebirr / CBE / Bank)" />
-          <button class="act-btn btn-gold" style="width:100%;" onclick="doWithdraw()">Submit Withdrawal</button>
+          <button class="act-btn btn-gold" style="width:100%;" onclick="doWithdraw()">Submit</button>
         `);
       } else if (mode === "exchange") {
         openSheet(`
-          <div class="sheet-top"><b>🔄 Exchange Gems to Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="sheet-top"><b>🔄 Exchange Gems -> Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
           <div class="box-stat"><b>Rate:</b> 1 Gem = 10 Coins • <b>Fee:</b> 0%</div>
-          <input id="exAmt" class="inp" type="number" placeholder="Gems to exchange (e.g. 5000)" />
-          <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">Exchange Now</button>
+          <input id="exAmt" class="inp" type="number" placeholder="Gems to exchange" />
+          <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">Exchange</button>
         `);
       } else {
         openSheet(`
-          <div class="sheet-top"><b>📜 Transaction History</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          ${state.history.map(h => `
+          <div class="sheet-top"><b>📜 History</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          ${state.history.length ? state.history.map(h => `
             <div class="box-stat" style="display:flex;justify-content:space-between;align-items:center;">
               <div><b>${h.title}</b><div style="font-size:11px;color:var(--muted);">${h.time}</div></div>
               <b>${h.amt}</b>
             </div>
-          `).join("")}
+          `).join("") : `<div class="box-stat">ምንም ታሪክ የለም።</div>`}
         `);
       }
     }
 
     function doRecharge(amt) {
       state.coins += amt;
-      state.history.unshift({ title: "Coin Recharge", amt: "+" + fmt(amt) + " Coins", time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Recharge Success", `+${fmt(amt)} Coins ተጨምሯል።`);
+      state.history.unshift({ title: "Recharge", amt: "+" + fmt(amt) + " Coins", time: "Just now" });
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Success", `+${fmt(amt)} Coins ተጨምሯል።`);
     }
 
     function doWithdraw() {
       const val = parseInt(document.getElementById("wdAmt").value || "0", 10);
       const method = (document.getElementById("wdMethod").value || "Telebirr").trim();
-      if (!val || val <= 0 || val > state.gems) { openInfo("Invalid Amount", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
+      if (!val || val <= 0 || val > state.gems) { openInfo("Error", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
       const fee = Math.max(1, Math.round(val * 0.02));
       state.gems -= val;
       state.history.unshift({ title: `Withdraw (${method}, Fee ${fee})`, amt: `-${fmt(val)} Gems`, time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Withdrawal Requested", `${fmt(val)} Gems በ ${method} በኩል ተመዝግቧል።`);
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Submitted", `${fmt(val)} Gems በ ${method} ተመዝግቧል።`);
     }
 
     function doExchange() {
       const val = parseInt(document.getElementById("exAmt").value || "0", 10);
-      if (!val || val <= 0 || val > state.gems) { openInfo("Invalid Amount", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
+      if (!val || val <= 0 || val > state.gems) { openInfo("Error", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
       const gained = val * 10;
       state.gems -= val;
       state.coins += gained;
-      state.history.unshift({ title: "Gems -> Coins Exchange", amt: `+${fmt(gained)} Coins`, time: "Just now" });
-      saveState(); syncBalances(); closeModal();
-      openInfo("Exchange Complete", `${fmt(val)} Gems ወደ +${fmt(gained)} Coins ተቀይሯል።`);
+      state.history.unshift({ title: "Exchange", amt: `+${fmt(gained)} Coins`, time: "Just now" });
+      saveState(); syncMeUI(); closeModal();
+      openInfo("Exchanged", `${fmt(val)} Gems -> +${fmt(gained)} Coins`);
     }
 
     function openEditProfile() {
       openSheet(`
         <div class="sheet-top"><b>✏️ Edit Profile</b><button class="close-x" onclick="closeModal()">✕</button></div>
         <input id="editName" class="inp" value="${state.name}" placeholder="Username" />
-        <button class="act-btn btn-grad" style="width:100%;" onclick="saveProfile()">Save Profile</button>
+        <button class="act-btn btn-grad" style="width:100%;" onclick="saveProfile()">Save</button>
       `);
     }
     function saveProfile() {
       const n = (document.getElementById("editName").value || "").trim();
-      if (n) { state.name = n; saveState(); syncBalances(); }
+      if (n) { state.name = n; saveState(); syncMeUI(); }
       closeModal();
     }
 
@@ -602,10 +685,12 @@
       document.getElementById("modal").classList.remove("open");
     }
 
-    syncBalances();
+    renderTopbar();
+    syncMeUI();
+    renderEventBanner();
     renderFilters();
     renderRooms();
-    renderGames();
+    renderGames2();
     renderMessages();
     renderMeMenu();
   </script>
