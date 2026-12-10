@@ -97,11 +97,11 @@
     .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
     .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    /* FULL SCREEN VOICE STAGE */
-    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; background: radial-gradient(circle at top, #5b21b6, #240b4c 60%, #0d041c 100%); background-size: cover; background-position: center; color: #fff; display: none; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    /* VOICE STAGE: ONLY VISIBLE INSIDE ROOM */
+    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; background: radial-gradient(circle at top, #5b21b6, #240b4c 60%, #0d041c 100%); background-size: cover; background-position: center; color: #fff; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .voice-stage.open { display: flex; }
 
-    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(12, 6, 26, 0.58); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; }
+    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(12, 6, 26, 0.62); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; }
     .vr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .vr-cover { width: 42px; height: 42px; border-radius: 50%; padding: 2px; background: var(--grad-gold); flex-shrink: 0; }
     .vr-cover-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -110,7 +110,7 @@
     .count-badge { background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.6); color: #fef08a; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; }
     .vr-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
 
-    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 12px 14px 10px; }
+    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 10px 14px 8px; }
 
     .gift-marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 80; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; box-shadow: 0 10px 26px rgba(0,0,0,0.45); padding: 7px 14px; }
     .gift-marquee-wrap.active { display: block; }
@@ -120,27 +120,26 @@
       100% { transform: translateX(-120%); }
     }
 
-    /* CIRCULAR SEATS WITH SPACING + GOLD MUTE INSIDE + NUMBER BELOW (REPLACED BY NAME WHEN OCCUPIED) */
-    .host-row { display: flex; justify-content: center; margin: 8px 0 18px; }
-    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px; row-gap: 20px; margin-bottom: 16px; }
+    .host-row { display: flex; justify-content: center; margin: 6px 0 14px; }
+    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 16px; margin-bottom: 12px; }
     .seat-item { text-align: center; cursor: pointer; }
-    .seat-circle-wrap { position: relative; width: 54px; height: 54px; margin: 0 auto 5px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
-    .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: rgba(24, 10, 52, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
-    .gold-mute-badge { position: absolute; right: -2px; bottom: -2px; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #fef08a, #f59e0b); color: #241000; border: 1.5px solid #fff; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    .seat-sub-label { font-size: 11px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-circle-wrap { position: relative; width: 52px; height: 52px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: rgba(24, 10, 52, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; }
+    .gold-mute-badge { position: absolute; right: -2px; bottom: -2px; width: 19px; height: 19px; border-radius: 50%; background: linear-gradient(135deg, #fef08a, #f59e0b); color: #241000; border: 1.5px solid #fff; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .seat-sub-label { font-size: 10.5px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-gift-count { font-size: 10px; font-weight: 950; color: #fde047; margin-top: 1px; }
 
-    .room-notice-box { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; border-radius: 14px; padding: 9px 12px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .room-notice-box { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; border-radius: 14px; padding: 8px 11px; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
     .rule-msg-card { background: rgba(124, 58, 237, 0.34); border: 1px solid rgba(253, 224, 71, 0.42); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; color: #fef9c3; font-size: 11.5px; line-height: 1.45; }
-    .room-chat-box { background: rgba(10, 4, 22, 0.62); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 10px; height: 122px; overflow-y: auto; font-size: 12px; }
+    .room-chat-box { background: rgba(10, 4, 22, 0.62); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 9px; height: 105px; overflow-y: auto; font-size: 12px; }
     .chat-send-bar { display: none; gap: 6px; padding: 8px 12px 0; background: rgba(10, 5, 22, 0.92); flex-shrink: 0; }
     .chat-send-bar.open { display: flex; }
 
-        /* BOTTOM ACTION BAR PLACED IN LOWER STAGE AREA */
-    .vr-fixed-bottom { position: relative; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 14px 24px; background: linear-gradient(180deg, rgba(16, 6, 36, 0.25), rgba(10, 4, 24, 0.94)); backdrop-filter: blur(8px); border-top: 1px solid rgba(253, 224, 71, 0.25); flex-shrink: 0; }
-    .vr-chat-btn-lg { height: 54px; padding: 0 13px; border-radius: 16px; border: 1px solid rgba(253, 224, 71, 0.4); background: rgba(124, 58, 237, 0.48); color: #fff; font-size: 12.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .vr-gift-btn-lg { flex: 1; height: 54px; border-radius: 16px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 15px; font-weight: 950; cursor: pointer; box-shadow: 0 6px 18px rgba(245,158,11,0.45); }
-    .vr-game-btn-lg { height: 54px; padding: 0 13px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.55); background: rgba(124,58,237,0.6); color: #fff; font-size: 12.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .four-rect-btn-lg { width: 54px; height: 54px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.16); color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 18px; background: rgba(12, 6, 26, 0.94); border-top: 1px solid rgba(250, 204, 21, 0.35); flex-shrink: 0; }
+    .vr-chat-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(253, 224, 71, 0.38); background: rgba(124, 58, 237, 0.48); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    .vr-gift-btn-lg { flex: 1; height: 50px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
+    .vr-game-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(250,204,21,0.5); background: rgba(124,58,237,0.55); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    .four-rect-btn-lg { width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
     .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
     .floating-mini.active { display: block; }
@@ -192,7 +191,7 @@
         <div class="me-photo"><div class="me-photo-in" id="meAvatar">A</div></div>
         <div style="flex:1;">
           <div style="font-size:16px;font-weight:900;" id="meName">Anu VIP</div>
-          <div style="font-size:12px;color:var(--muted);">ID: <span id="meId">880124</span> • <span id="meCountry">Ethiopia</span></div>
+          <div style="font-size:12px;color:var(--muted);">ID: <span id="meId">0</span> • <span id="meCountry">Ethiopia</span></div>
           <span class="vip-badge" id="meVip">👑 VIP 6 • LV.18</span>
         </div>
         <button class="act-btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
@@ -221,7 +220,7 @@
       <div class="grid-2" style="margin-bottom:8px;">
         <div class="box-stat" style="margin-bottom:0;">
           <small style="color:var(--muted);font-weight:700;">Coins Balance</small>
-          <div style="font-size:15px;font-weight:900;color:#b45309;margin-top:2px;" id="meCoins">🪙 1.5M</div>
+          <div style="font-size:15px;font-weight:900;color:#b45309;margin-top:2px;" id="meCoins">🪙 ∞</div>
         </div>
         <div class="box-stat" style="margin-bottom:0;">
           <small style="color:var(--muted);font-weight:700;">Gems / Income</small>
@@ -245,7 +244,7 @@
     <div id="giftMarqueeText" class="gift-marquee-text"></div>
   </div>
 
-  <!-- FULL SCREEN VOICE STAGE -->
+  <!-- VOICE STAGE: ONLY SHOWN WHEN INSIDE A ROOM -->
   <div id="voiceStage" class="voice-stage">
     <div class="vr-top">
       <div class="vr-left">
@@ -273,11 +272,11 @@
       <button class="act-btn btn-gold" onclick="sendRoomMessage()">Send</button>
     </div>
 
-        <div class="vr-fixed-bottom">
-      <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()" title="Room Chat"><span>💬</span><span>Chat</span></button>
+    <div class="vr-room-bar">
+      <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()"><span>💬</span><span>Chat</span></button>
       <button class="vr-gift-btn-lg" onclick="openGiftPicker()">🎁 GIFT</button>
-      <button class="vr-game-btn-lg" onclick="openRoomGamesModal()" title="Games"><span>🎮</span><span>Game</span></button>
-      <button class="four-rect-btn-lg" onclick="openRoomEditMenu()" title="Room Settings">⊞</button>
+      <button class="vr-game-btn-lg" onclick="openRoomGamesModal()"><span>🎮</span><span>Game</span></button>
+      <button class="four-rect-btn-lg" onclick="openRoomEditMenu()">⊞</button>
     </div>
   </div>
 
@@ -300,27 +299,48 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "livo_live_v5_state";
+    const STORAGE_KEY = "livo_live_v6_state";
     const APP_RULES_TEXT = "📜 የ LIVO LIVE ህግ፡ እርስ በርስ መከባበር፣ ስድብና አፀያፊ ቃላት አለመጠቀም፣ የሩሙን ህግ ማክበር ግዴታ ነው።";
+
     const defaultState = {
-      activeTab: "tab-party", name: "Anu VIP", id: "880124", country: "All", category: "Popular",
-      coins: 600000000, gems: 85000, agentCoins: 500000, rooms: [], activeRoomId: null, minimized: false, history: []
+      activeTab: "tab-party",
+      nextUserId: 1,
+      name: "Anu VIP",
+      id: "0",
+      country: "All",
+      category: "Popular",
+      coins: Infinity,
+      gems: 85000,
+      agentCoins: 500000,
+      rooms: [],
+      activeRoomId: null,
+      minimized: false,
+      history: []
     };
+
     let state = loadState();
     function loadState() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); }
-      catch (e) { return Object.assign({}, defaultState); }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const merged = Object.assign({}, defaultState, parsed);
+        if (merged.id === "0" || merged.coins === null) merged.coins = Infinity;
+        return merged;
+      } catch (e) {
+        return Object.assign({}, defaultState);
+      }
     }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready(); tg.expand();
-      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (u && u.first_name) { state.name = u.first_name; if (u.id) state.id = String(u.id); saveState(); }
+    function saveState() {
+      try {
+        const copy = Object.assign({}, state, { coins: state.coins === Infinity ? "INF" : state.coins });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+      } catch (e) {}
     }
 
+    const isOwner = () => String(state.id) === "0";
+    const formatCoins = n => (n === Infinity || n === "INF" || isOwner()) ? "∞" : (n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n));
     const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n);
+
     const countries = ["All", "Ethiopia", "UAE", "Saudi Arabia", "Kenya", "USA", "UK", "Qatar"];
     const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
     const giftTiers = [1000, 10000, 100000, 1000000, 10000000, 100000000, 500000000];
@@ -413,9 +433,14 @@
       if (!name) return;
       const roomId = "room_" + Date.now();
       state.rooms.unshift({
-        id: roomId, hostName: state.name, hostMuted: false, name, topic, notice, country, cat,
+        id: roomId,
+        ownerId: state.id,
+        hostName: state.name,
+        hostGifts: 0,
+        hostMuted: false,
+        name, topic, notice, country, cat,
         bgUrl: "", coverUrl: "", members: [],
-        seats: Array.from({ length: 8 }, () => ({ occupant: null, muted: false })),
+        seats: Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, muted: false, gifts: 0 })),
         publicChat: [],
         personalRules: {}
       });
@@ -432,12 +457,10 @@
       if (!Array.isArray(room.members)) room.members = [];
       if (!room.members.includes(state.name)) room.members.push(state.name);
       if (!Array.isArray(room.seats) || room.seats.length !== 8) {
-        room.seats = Array.from({ length: 8 }, () => ({ occupant: null, muted: false }));
+        room.seats = Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, muted: false, gifts: 0 }));
       }
       if (!Array.isArray(room.publicChat)) room.publicChat = [];
       if (!room.personalRules || typeof room.personalRules !== "object") room.personalRules = {};
-
-      // System writes app rules only for the entering user
       room.personalRules[state.id] = APP_RULES_TEXT;
 
       saveState(); renderRooms(); renderFloatingMini();
@@ -458,13 +481,15 @@
 
     function render9Seats(room) {
       const hostMuteIcon = room.hostMuted ? "🔇" : "🎤";
+      const hGifts = room.hostGifts || 0;
       document.getElementById("hostRow").innerHTML = `
-        <div class="seat-item" onclick="toggleHostMute()">
-          <div class="seat-circle-wrap" style="width:62px;height:62px;">
+        <div class="seat-item" onclick="handleHostTap()">
+          <div class="seat-circle-wrap" style="width:60px;height:60px;">
             <div class="seat-circle-in">👑</div>
-            <div class="gold-mute-badge">${hostMuteIcon}</div>
+            <div class="gold-mute-badge" onclick="event.stopPropagation();toggleHostMute()">${hostMuteIcon}</div>
           </div>
-          <div class="seat-sub-label">Host • ${room.hostName || state.name}</div>
+          <div class="seat-sub-label">Host • ${room.hostName || "Owner"}</div>
+          <div class="seat-gift-count">🎁 ${fmt(hGifts)}</div>
         </div>
       `;
 
@@ -474,6 +499,7 @@
         const label = isOccupied ? s.occupant : String(seatNum);
         const icon = isOccupied ? "🙂" : "🪑";
         const micGlyph = s.muted ? "🔇" : "🎤";
+        const gCount = s.gifts || 0;
         return `
           <div class="seat-item" onclick="handleSeatTap(${idx})">
             <div class="seat-circle-wrap">
@@ -481,25 +507,45 @@
               <div class="gold-mute-badge" onclick="event.stopPropagation();toggleSeatMute(${idx})">${micGlyph}</div>
             </div>
             <div class="seat-sub-label">${label}</div>
+            <div class="seat-gift-count">🎁 ${fmt(gCount)}</div>
           </div>
         `;
       }).join("");
     }
 
-    function toggleHostMute() {
+    function handleHostTap() {
       const room = getActiveRoom(); if (!room) return;
-      room.hostMuted = !room.hostMuted;
+      if (room.ownerId !== state.id) {
+        openInfo("Host Restricted", "Host ወንበር የሩሙ ባለቤት (Owner) ብቻ ነው የሚይዘው። ከታች ካሉት ወንበሮች (1–8) ይምረጡ።");
+        return;
+      }
+      room.seats.forEach(s => { if (s.occupant === state.name) s.occupant = null; });
       saveState(); render9Seats(room);
     }
 
     function handleSeatTap(idx) {
       const room = getActiveRoom(); if (!room) return;
-      const seat = room.seats[idx];
-      if (seat.occupant === state.name) {
-        seat.occupant = null;
-      } else {
-        seat.occupant = state.name;
+      const targetSeat = room.seats[idx];
+
+      // If already sitting on this seat, stand up
+      if (targetSeat.occupant === state.name) {
+        targetSeat.occupant = null;
+        saveState(); render9Seats(room);
+        return;
       }
+
+      // Remove user from any other seat first so moving 1 -> 2 clears 1
+      room.seats.forEach(s => {
+        if (s.occupant === state.name) s.occupant = null;
+      });
+
+      targetSeat.occupant = state.name;
+      saveState(); render9Seats(room);
+    }
+
+    function toggleHostMute() {
+      const room = getActiveRoom(); if (!room) return;
+      room.hostMuted = !room.hostMuted;
       saveState(); render9Seats(room);
     }
 
@@ -533,24 +579,69 @@
       inp.value = ""; saveState(); renderRoomChat(room);
     }
 
+    function getSeatedRecipients(room) {
+      const list = [{ key: "host", label: `Host • ${room.hostName || "Owner"}` }];
+      room.seats.forEach((s, idx) => {
+        if (s.occupant) {
+          list.push({ key: `seat_${idx}`, label: `Seat ${idx + 1} • ${s.occupant}` });
+        }
+      });
+      return list;
+    }
+
     function openGiftPicker() {
+      const room = getActiveRoom(); if (!room) return;
+      const recipients = getSeatedRecipients(room);
+      if (!recipients.length) {
+        openInfo("No Seated User", "ወንበር ላይ ያለ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
+        return;
+      }
       openSheet(`
         <div class="sheet-top"><b>🎁 Gift (1K - 500M)</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat"><b>Balance:</b> 🪙 ${fmt(state.coins)}</div>
+        <div class="box-stat"><b>Balance:</b> 🪙 ${formatCoins(state.coins)}</div>
+        <select id="giftRecipient" class="inp">
+          ${recipients.map(r => `<option value="${r.key}">${r.label}</option>`).join("")}
+        </select>
         <div class="grid-2">
-          ${giftTiers.map(amt => `<button class="act-btn btn-gold" onclick="sendGiftAmount(${amt})">🎁 ${fmt(amt)}</button>`).join("")}
+          ${giftTiers.map(amt => `<button class="act-btn btn-gold" onclick="sendGiftToTarget(${amt})">🎁 ${fmt(amt)}</button>`).join("")}
         </div>
       `);
     }
 
-    function sendGiftAmount(amt) {
+    function sendGiftToTarget(amt) {
       const room = getActiveRoom(); if (!room) return;
-      if (state.coins < amt) { openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(amt)} ያስፈልጋል)።`); return; }
-      state.coins -= amt;
-      const bannerMsg = `🎁 ${state.name} sent ${fmt(amt)} Gift in ${room.name}!`;
+      const targetKey = document.getElementById("giftRecipient").value;
+
+      if (targetKey !== "host") {
+        const sIdx = parseInt(targetKey.replace("seat_", ""), 10);
+        if (!room.seats[sIdx] || !room.seats[sIdx].occupant) {
+          openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
+          return;
+        }
+      }
+
+      if (!isOwner()) {
+        if (state.coins < amt) {
+          openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(amt)} ያስፈልጋል)። እባክዎ Recharge ያድርጉ።`);
+          return;
+        }
+        state.coins -= amt;
+      }
+
+      let targetLabel = room.hostName || "Host";
+      if (targetKey === "host") {
+        room.hostGifts = (room.hostGifts || 0) + amt;
+      } else {
+        const sIdx = parseInt(targetKey.replace("seat_", ""), 10);
+        room.seats[sIdx].gifts = (room.seats[sIdx].gifts || 0) + amt;
+        targetLabel = room.seats[sIdx].occupant;
+      }
+
+      const bannerMsg = `🎁 ${state.name} sent ${fmt(amt)} to ${targetLabel} in ${room.name}!`;
       room.publicChat.push({ sender: "🎁 Gift", text: bannerMsg });
-      state.history.unshift({ title: `Gift (${fmt(amt)}) in ${room.name}`, amt: `-${fmt(amt)} Coins`, time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); renderRoomChat(room); triggerGiftMarquee(bannerMsg);
+      state.history.unshift({ title: `Gift (${fmt(amt)}) -> ${targetLabel}`, amt: isOwner() ? "∞" : `-${fmt(amt)}`, time: "Just now" });
+
+      saveState(); syncMeUI(); render9Seats(room); renderRoomChat(room); closeModal(); triggerGiftMarquee(bannerMsg);
     }
 
     function openRoomGamesModal() {
@@ -630,7 +721,10 @@
 
     function exitRoom() {
       const room = getActiveRoom();
-      if (room && Array.isArray(room.members)) room.members = room.members.filter(m => m !== state.name);
+      if (room) {
+        if (Array.isArray(room.members)) room.members = room.members.filter(m => m !== state.name);
+        room.seats.forEach(s => { if (s.occupant === state.name) s.occupant = null; });
+      }
       state.activeRoomId = null; state.minimized = false; saveState(); closeModal();
       document.getElementById("voiceStage").classList.remove("open"); renderFloatingMini(); renderRooms();
     }
@@ -675,7 +769,7 @@
     })();
 
     function syncMeUI() {
-      document.getElementById("meCoins").textContent = "🪙 " + fmt(state.coins);
+      document.getElementById("meCoins").textContent = "🪙 " + formatCoins(state.coins);
       document.getElementById("meGems").textContent = "💎 " + fmt(state.gems);
       document.getElementById("meName").textContent = state.name;
       document.getElementById("meId").textContent = state.id;
@@ -751,7 +845,7 @@
     }
 
     function claimGameBonus(name) {
-      state.coins += 2500;
+      if (!isOwner()) state.coins += 2500;
       state.history.unshift({ title: "Game: " + name, amt: "+2.5K Coins", time: "Just now" });
       saveState(); syncMeUI(); closeModal();
       openInfo("Reward", `${name} — +2,500 Coins ተጨምሯል።`);
@@ -775,7 +869,7 @@
         openSheet(`
           <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
           <div class="box-stat"><b>Agent Wallet:</b> 🪙 ${fmt(state.agentCoins)}</div>
-          <div class="box-stat"><b>User Wallet:</b> 🪙 ${fmt(state.coins)} • 💎 ${fmt(state.gems)}</div>
+          <div class="box-stat"><b>User Wallet:</b> 🪙 ${formatCoins(state.coins)} • 💎 ${fmt(state.gems)}</div>
           <button class="act-btn btn-grad" style="width:100%;" onclick="transferAgentCoins()">Transfer +50K Coins</button>
         `);
         return;
@@ -785,15 +879,17 @@
 
     function transferAgentCoins() {
       if (state.agentCoins < 50000) return;
-      state.agentCoins -= 50000; state.coins += 50000;
+      state.agentCoins -= 50000;
+      if (!isOwner()) state.coins += 50000;
       state.history.unshift({ title: "Agent Transfer", amt: "+50K Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Done", "+50K Coins ወደ User Wallet ተላልፏል።");
+      saveState(); syncMeUI(); closeModal(); openInfo("Done", "+50K Coins ተላልፏል።");
     }
 
     function openWallet(mode) {
       if (mode === "recharge") {
         openSheet(`
           <div class="sheet-top"><b>💳 Recharge Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="box-stat"><b>Current Coins:</b> 🪙 ${formatCoins(state.coins)}</div>
           <div class="grid-2">
             <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
             <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
@@ -825,8 +921,13 @@
     }
 
     function doRecharge(amt) {
-      state.coins += amt; state.history.unshift({ title: "Recharge", amt: "+" + fmt(amt) + " Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Success", `+${fmt(amt)} Coins ተጨምሯል።`);
+      if (isOwner()) {
+        state.coins = Infinity;
+      } else {
+        state.coins = (typeof state.coins === "number" ? state.coins : 0) + amt;
+      }
+      state.history.unshift({ title: "Recharge", amt: isOwner() ? "∞" : "+" + fmt(amt) + " Coins", time: "Just now" });
+      saveState(); syncMeUI(); closeModal(); openInfo("Success", `Recharge ተጠናቋል።`);
     }
 
     function doWithdraw() {
@@ -842,14 +943,17 @@
       const val = parseInt(document.getElementById("exAmt").value || "0", 10);
       if (!val || val <= 0 || val > state.gems) { openInfo("Error", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
       const gained = val * 10;
-      state.gems -= val; state.coins += gained; state.history.unshift({ title: "Exchange", amt: `+${fmt(gained)} Coins`, time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Exchanged", `${fmt(val)} Gems -> +${fmt(gained)} Coins`);
+      state.gems -= val;
+      if (!isOwner()) state.coins = (typeof state.coins === "number" ? state.coins : 0) + gained;
+      state.history.unshift({ title: "Exchange", amt: isOwner() ? "∞" : `+${fmt(gained)} Coins`, time: "Just now" });
+      saveState(); syncMeUI(); closeModal(); openInfo("Exchanged", `Exchange ተጠናቋል።`);
     }
 
     function openEditProfile() {
       openSheet(`
         <div class="sheet-top"><b>✏️ Edit Profile</b><button class="close-x" onclick="closeModal()">✕</button></div>
         <input id="editName" class="inp" value="${state.name}" placeholder="Username" />
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="createNewUserId()">➕ አዲስ ተጠቃሚ (Next ID: ${state.nextUserId})</button>
         <button class="act-btn btn-grad" style="width:100%;" onclick="saveProfile()">Save</button>
       `);
     }
@@ -857,6 +961,15 @@
       const n = (document.getElementById("editName").value || "").trim();
       if (n) { state.name = n; saveState(); syncMeUI(); }
       closeModal();
+    }
+    function createNewUserId() {
+      const assignedId = String(state.nextUserId);
+      state.nextUserId += 1;
+      state.id = assignedId;
+      state.name = "User " + assignedId;
+      state.coins = 50000;
+      saveState(); syncMeUI(); closeModal();
+      openInfo("New User ID", `አዲስ User ID: ${assignedId} ተሰጥቷል። Coins: 50K`);
     }
 
     function openInfo(title, body) {
@@ -871,11 +984,5 @@
 
     renderTopbar(); syncMeUI(); renderFilters(); renderRooms(); renderGames2(); renderMessages(); renderMeMenu(); renderFloatingMini();
   </script>
-<div id="livoBottomBar" style="position:fixed;left:10px;right:10px;bottom:24px;border-radius:18px;z-index:99999;display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:rgba(15,6,35,0.96);border:1px solid rgba(250,204,21,0.55);box-shadow:0 8px 24px rgba(0,0,0,0.45);">
-  <button type="button" onclick="toggleChatSendBar()" style="height:48px;padding:0 12px;border-radius:14px;border:1px solid rgba(250,204,21,0.45);background:#4c1d95;color:#fff;font-weight:900;font-size:12px;">💬 Chat</button>
-  <button type="button" onclick="openGiftPicker()" style="flex:1;height:48px;border-radius:14px;border:none;background:linear-gradient(135deg,#fde047,#f59e0b,#ea580c);color:#1b0f00;font-weight:950;font-size:14px;">🎁 GIFT</button>
-  <button type="button" onclick="openRoomGamesModal()" style="height:48px;padding:0 12px;border-radius:14px;border:1px solid rgba(250,204,21,0.45);background:#4c1d95;color:#fff;font-weight:900;font-size:12px;">🎮 Game</button>
-  <button type="button" onclick="openRoomEditMenu()" style="width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#fff;font-weight:900;font-size:18px;">⊞</button>
-</div>
 </body>
 </html>
