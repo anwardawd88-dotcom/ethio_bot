@@ -6,100 +6,48 @@
   <title>ETHIOPIA</title>
   <style>
     :root {
-      --bg: #120724;
-      --card: #210e3d;
-      --card-2: #2b134f;
-      --ink: #ffffff;
-      --muted: #c4b5fd;
-      --line: rgba(250, 204, 21, 0.22);
-      --gold: #facc15;
+      --bg: #f5f2fc;
+      --card: #ffffff;
+      --soft: #faf7ff;
+      --ink: #171126;
+      --muted: #685e82;
+      --line: #e6def7;
+      --purple: #7c3aed;
       --grad-brand: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f97316 100%);
-      --grad-gold: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 82px; }
+    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 78px; }
 
-    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(18, 7, 36, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 11px 14px; display: flex; align-items: center; justify-content: flex-start; }
-    .home-room-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(250,204,21,0.5); background: var(--grad-gold); color: #1b0f00; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .app-name { font-size: 21px; font-weight: 950; letter-spacing: 0.8px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .page { display: none; padding: 12px 14px; }
+    .page { display: none; padding: 14px; }
     .page.active { display: block; }
 
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 12px; }
-    .title-sm { font-size: 14.5px; font-weight: 900; margin-bottom: 6px; color: #fde047; }
-    .muted-sm { font-size: 12.5px; color: var(--muted); }
-
-    .banner-box {
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #3b0764 0%, #831843 52%, #92400e 100%);
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .banner-tag { display: inline-block; font-size: 10px; font-weight: 900; background: rgba(250, 204, 21, 0.2); color: #fde047; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
-    .banner-title { font-size: 14px; font-weight: 950; color: #fff; }
-    .banner-sub { font-size: 11.5px; color: #f5d0fe; margin-top: 2px; }
-    .banner-edit-btn { border: 1px solid rgba(250,204,21,0.45); border-radius: 11px; padding: 7px 10px; background: rgba(15, 6, 30, 0.65); color: #fde047; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-
-    .sub-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .sub-tab { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 13px; padding: 9px; font-size: 12.5px; font-weight: 900; cursor: pointer; text-align: center; }
-    .sub-tab.active { background: var(--grad-gold); color: #1b0f00; border-color: transparent; }
-
-    .room-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 11px; margin-bottom: 9px; }
-    .rank-badge { min-width: 30px; height: 30px; border-radius: 10px; background: var(--card-2); color: #fde047; border: 1px solid rgba(250,204,21,0.35); font-size: 12px; font-weight: 950; display: flex; align-items: center; justify-content: center; }
-    .rank-badge.top1 { background: var(--grad-gold); color: #1b0f00; border: none; }
-    .room-main { flex: 1; min-width: 0; }
-    .room-title { font-size: 13.5px; font-weight: 900; color: #fff; }
-    .room-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .room-gifts { font-size: 11.5px; font-weight: 900; color: #fde047; margin-top: 3px; }
-    .btn { border: none; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
-    .btn-grad { background: var(--grad-brand); color: #fff; }
-    .btn-gold { background: var(--grad-gold); color: #1b0f00; }
-    .btn-soft { background: var(--card-2); color: #fff; border: 1px solid var(--line); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .title-sm { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+    .muted-sm { font-size: 13px; color: var(--muted); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .game-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px 10px; text-align: center; font-weight: 900; font-size: 13.5px; cursor: pointer; color: #fff; }
+    .game-box { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px 10px; text-align: center; font-weight: 900; font-size: 13.5px; cursor: pointer; }
     .game-box span { display: block; font-size: 28px; margin-bottom: 6px; }
-    .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #16092c; color: #fff; }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 70; background: rgba(6, 2, 14, 0.78); align-items: flex-end; justify-content: center; }
-    .modal.open { display: flex; }
-    .sheet { width: 100%; max-width: 520px; background: var(--card); border-top: 1.5px solid rgba(250,204,21,0.45); border-radius: 22px 22px 0 0; padding: 16px; max-height: 85vh; overflow-y: auto; color: #fff; }
-    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-x { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: #fff; font-weight: 900; cursor: pointer; }
-
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); background: #16082c; border-top: 1px solid var(--line); padding: 7px 6px 10px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--line); padding: 7px 6px 10px; }
     .nav-btn { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
-    .nav-btn.active { color: #fde047; background: rgba(250, 204, 21, 0.12); }
+    .nav-btn.active { color: var(--purple); background: #f5f0ff; }
     .nav-btn span:first-child { font-size: 18px; }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <button class="home-room-btn" onclick="openRoomFromTop()" title="ROOM">🏠</button>
+    <div class="app-name" id="topTitle">ETHIOPIA</div>
   </header>
 
   <section id="tab-party" class="page active">
-    <div class="banner-box" id="bannerBox">
-      <div>
-        <div class="banner-tag" id="bannerBadge">DEVELOPER BANNER</div>
-        <div class="banner-title" id="bannerTitle">Welcome to Party!</div>
-        <div class="banner-sub" id="bannerSub">Gifts push rooms up to #1 VIRAL ranking.</div>
-      </div>
-      <button class="banner-edit-btn" onclick="openBannerEditor()">✏️ Banner</button>
+    <div class="card">
+      <div class="title-sm">🎉 PARTY</div>
+      <div class="muted-sm">የ PARTY ዋና ክፍል።</div>
     </div>
-
-    <div class="sub-tabs">
-      <button class="sub-tab" id="subMineBtn" onclick="setPartySub('mine')">🏠 MINE</button>
-      <button class="sub-tab active" id="subPopularBtn" onclick="setPartySub('popular')">🔥 POPULAR</button>
-    </div>
-
-    <div id="partyContent"></div>
   </section>
 
   <section id="tab-game" class="page">
@@ -122,13 +70,9 @@
   <section id="tab-me" class="page">
     <div class="card">
       <div class="title-sm">👤 ME</div>
-      <div class="muted-sm">Name: anu</div>
+      <div class="muted-sm">የተጠቃሚ መለያ ክፍል።</div>
     </div>
   </section>
-
-  <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
-    <div class="sheet" id="sheet"></div>
-  </div>
 
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="tab-party" onclick="switchTab(this)"><span>🎉</span><span>PARTY</span></button>
@@ -138,161 +82,13 @@
   </nav>
 
   <script>
-    const KEY = "ethiopia_party_base_v1";
-    const defState = {
-      subTab: "popular",
-      myUser: "anu",
-      recentIds: [],
-      banner: {
-        badge: "DEVELOPER BANNER",
-        title: "Welcome to Party!",
-        sub: "Gifts push rooms up to #1 VIRAL ranking."
-      },
-      rooms: [
-        { id: "r1", name: "የእኔ ቤት (My Room)", owner: "anu", gifts: 0, mine: true },
-        { id: "r2", name: "Addis Voice Room", owner: "Selam", gifts: 0, mine: false },
-        { id: "r3", name: "Habesha VIP Lounge", owner: "Dawit", gifts: 0, mine: false }
-      ]
-    };
-
-    let st = loadSt();
-    function loadSt() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        return raw ? Object.assign({}, defState, JSON.parse(raw)) : Object.assign({}, defState);
-      } catch (e) { return Object.assign({}, defState); }
-    }
-    function saveSt() {
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-    }
-    function fmt(n) {
-      n = Number(n || 0);
-      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
-      if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
-      return String(n);
-    }
-
-    function renderBanner() {
-      document.getElementById("bannerBadge").textContent = st.banner.badge || "DEVELOPER BANNER";
-      document.getElementById("bannerTitle").textContent = st.banner.title || "";
-      document.getElementById("bannerSub").textContent = st.banner.sub || "";
-    }
-
-    function openBannerEditor() {
-      openSheet(`
-        <div class="sheet-top"><b>🛠️ Developer Banner</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="bBadge" class="inp" value="${st.banner.badge}" placeholder="Badge" />
-        <input id="bTitle" class="inp" value="${st.banner.title}" placeholder="Title" />
-        <input id="bSub" class="inp" value="${st.banner.sub}" placeholder="Subtitle" />
-        <button class="btn btn-gold" style="width:100%;" onclick="saveBanner()">Save Banner</button>
-      `);
-    }
-
-    function saveBanner() {
-      st.banner.badge = (document.getElementById("bBadge").value || "DEVELOPER BANNER").trim();
-      st.banner.title = (document.getElementById("bTitle").value || "").trim();
-      st.banner.sub = (document.getElementById("bSub").value || "").trim();
-      saveSt(); renderBanner(); closeModal();
-    }
-
-    function setPartySub(mode) {
-      st.subTab = mode; saveSt();
-      document.getElementById("subMineBtn").classList.toggle("active", mode === "mine");
-      document.getElementById("subPopularBtn").classList.toggle("active", mode === "popular");
-      renderParty();
-    }
-
-    function renderParty() {
-      const box = document.getElementById("partyContent");
-      if (st.subTab === "mine") {
-        const myR = st.rooms.find(r => r.mine) || st.rooms[0];
-        const rec = st.recentIds.map(id => st.rooms.find(r => r.id === id)).filter(Boolean);
-        box.innerHTML = `
-          <div class="card">
-            <div class="title-sm">🏠 የራሴ ቤት</div>
-            <div class="muted-sm" style="margin-bottom:8px;">${myR.name} • 🎁 ${fmt(myR.gifts)}</div>
-            <button class="btn btn-gold" onclick="openRoomModal('${myR.id}')">ወደ ራሴ ቤት ግባ</button>
-          </div>
-          <div class="card">
-            <div class="title-sm">🕒 በቅርብ የገባሁባቸው ቤቶች</div>
-            ${rec.length ? rec.map(r => `
-              <div class="room-row" style="margin-bottom:7px;">
-                <div class="room-main"><div class="room-title">${r.name}</div><div class="room-meta">Host: ${r.owner} • 🎁 ${fmt(r.gifts)}</div></div>
-                <button class="btn btn-soft" onclick="openRoomModal('${r.id}')">ROOM</button>
-              </div>
-            `).join("") : `<div class="muted-sm">እስካሁን የገባህባቸው ሌሎች ቤቶች የሉም።</div>`}
-          </div>
-        `;
-        return;
-      }
-
-      const sorted = [...st.rooms].sort((a, b) => (b.gifts || 0) - (a.gifts || 0));
-      const topGifts = sorted.length ? (sorted[0].gifts || 0) : 0;
-      box.innerHTML = sorted.map((r, i) => {
-        const viral = topGifts > 0 && (r.gifts || 0) === topGifts;
-        return `
-          <div class="room-row">
-            <div class="rank-badge ${i === 0 ? "top1" : ""}">#${i + 1}</div>
-            <div class="room-main">
-              <div class="room-title">${r.name} ${viral ? "🔥 VIRAL" : ""}</div>
-              <div class="room-meta">Host: ${r.owner}</div>
-              <div class="room-gifts">🎁 Gifts: ${fmt(r.gifts || 0)}</div>
-            </div>
-            <button class="btn btn-gold" onclick="openRoomModal('${r.id}')">ROOM</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openRoomFromTop() {
-      const first = st.rooms[0];
-      if (first) openRoomModal(first.id);
-    }
-
-    function openRoomModal(roomId) {
-      const r = st.rooms.find(x => x.id === roomId);
-      if (!r) return;
-      if (!r.mine) {
-        st.recentIds = [r.id, ...st.recentIds.filter(id => id !== r.id)].slice(0, 8);
-      }
-      saveSt();
-      openSheet(`
-        <div class="sheet-top"><b>🎙️ ${r.name}</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="muted-sm" style="margin-bottom:10px;">Host: ${r.owner} • 🎁 Total Gifts: <b>${fmt(r.gifts || 0)}</b></div>
-        <div class="grid-2">
-          <button class="btn btn-gold" onclick="addGiftToRoom('${r.id}', 1000);openRoomModal('${r.id}')">🎁 +1K Gift</button>
-          <button class="btn btn-gold" onclick="addGiftToRoom('${r.id}', 10000);openRoomModal('${r.id}')">🎁 +10K Gift</button>
-          <button class="btn btn-grad" onclick="addGiftToRoom('${r.id}', 100000);openRoomModal('${r.id}')">🎁 +100K Gift</button>
-          <button class="btn btn-grad" onclick="addGiftToRoom('${r.id}', 1000000);openRoomModal('${r.id}')">🎁 +1M Gift</button>
-        </div>
-      `);
-    }
-
-    function addGiftToRoom(roomId, amt) {
-      const r = st.rooms.find(x => x.id === roomId);
-      if (!r) return;
-      r.gifts = (Number(r.gifts) || 0) + amt;
-      saveSt(); renderParty();
-    }
-
     function switchTab(btn) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const tab = btn.getAttribute("data-tab");
+      const tabId = btn.getAttribute("data-tab");
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(tab).classList.add("active");
+      document.getElementById(tabId).classList.add("active");
     }
-
-    function openSheet(html) {
-      document.getElementById("sheet").innerHTML = html;
-      document.getElementById("modal").classList.add("open");
-    }
-    function closeModal() {
-      document.getElementById("modal").classList.remove("open");
-    }
-
-    renderBanner();
-    setPartySub(st.subTab || "popular");
   </script>
 </body>
 </html>
