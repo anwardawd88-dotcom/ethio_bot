@@ -283,6 +283,89 @@
       100% { transform: translateY(-24px) scale(0.6); opacity: 0; }
     }
 
+  
+    /* CHAPTER 2: MIC MUTE, ROOM RANKING & GIFT CATEGORIES */
+    .mic-toggle-btn {
+      height: 48px;
+      padding: 0 11px;
+      border-radius: 15px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(14, 165, 233, 0.25);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mic-toggle-btn.muted {
+      border-color: rgba(248, 113, 113, 0.7);
+      background: rgba(220, 38, 38, 0.35);
+      color: #fecaca;
+    }
+    .seat-mic-status {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #86efac;
+      margin-top: 1px;
+    }
+    .seat-mic-status.muted {
+      color: #fca5a5;
+    }
+    .room-rank-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .gift-cat-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .gift-cat-row::-webkit-scrollbar { display: none; }
+    .gcat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .gcat-chip.active {
+      background: var(--grad-brand);
+      color: #fff;
+      border-color: transparent;
+    }
+    .gift-item-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+    .gift-item-card.selected {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+    }
+
   </style>
 </head>
 <body>
@@ -407,7 +490,8 @@
     <div class="vr-scroll-body">
       <div class="host-row" id="hostRow"></div>
       <div class="seats-grid-8" id="seatsGrid8"></div>
-      <div class="room-notice-box" id="vrNoticeBox">📢 Announcement...</div>
+      <div class="room-rank-strip" id="vrRoomRankStrip"><span>🏆 Room Rank #1</span><span id="vrRoomTopEarner">💎 0</span></div>
+      <div class="room-notice-box" id="vrNoticeBox" onclick="openRoomNoticeEditor()" style="cursor:pointer;">📢 Announcement...</div>
       <div class="room-chat-box" id="vrChatBox"></div>
     </div>
 
@@ -418,6 +502,7 @@
 
     <div class="vr-room-bar">
       <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()"><span>💬</span><span>Chat</span></button>
+      <button class="mic-toggle-btn" id="vrMicBtn" onclick="toggleSelfMicMute()"><span>🎙️</span><span>Mic</span></button>
       <button class="vr-gift-btn-lg" onclick="openGiftPicker()">🎁 GIFT</button>
       <button class="vr-game-btn-lg" onclick="openRoomGamesModal()"><span>🎮</span><span>Game</span></button>
       <button class="four-rect-btn-lg" onclick="openRoomEditMenu()">⊞</button>
@@ -966,7 +1051,309 @@
       state.activeTab = btn.getAttribute("data-tab"); saveState();
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById(state.activeTab).classList.add("active");
-      renderTopbar();
+      
+    const giftCategoriesData = {
+      "Ordinary": [
+        { name: "Chocolate", ico: "🍫", coins: 1000 },
+        { name: "Emoji", ico: "🤩", coins: 5000 },
+        { name: "Banana Dance", ico: "🍌", coins: 10000 }
+      ],
+      "Love": [
+        { name: "Angel", ico: "👼", coins: 50000 },
+        { name: "Bubble Tree", ico: "🌳", coins: 100000 },
+        { name: "Happy New Year", ico: "🎆", coins: 500000 }
+      ],
+      "VIP": [
+        { name: "BIG BOSS", ico: "🕶️", coins: 1000000 },
+        { name: "Golden Rooster", ico: "🐓", coins: 10000000 }
+      ],
+      "Nobel": [
+        { name: "Royal Crown", ico: "👑", coins: 80000000 },
+        { name: "Imperial Palace", ico: "🏰", coins: 100000000 }
+      ],
+      "Lucky Bag": [
+        { name: "Lucky Bag", ico: "🧧", coins: 100000 },
+        { name: "Mega Jackpot Bag", ico: "💰", coins: 500000000 }
+      ]
+    };
+
+    const giftQuantities = [1, 5, 10, 99, 520, 1314];
+    let selectedGiftCat = "Ordinary";
+    let selectedGiftIdx = 0;
+    let selectedGiftQty = 1;
+    let isSelfMicMuted = false;
+    let roomEffectsEnabled = true;
+    let roomGiftAnimEnabled = true;
+    let roomMusicPlaying = false;
+    let roomHallVoiceOn = true;
+
+    function toggleSelfMicMute() {
+      isSelfMicMuted = !isSelfMicMuted;
+      const btn = document.getElementById("vrMicBtn");
+      if (btn) {
+        btn.classList.toggle("muted", isSelfMicMuted);
+        btn.innerHTML = isSelfMicMuted ? "<span>🔇</span><span>Muted</span>" : "<span>🎙️</span><span>Mic</span>";
+      }
+      const room = getActiveRoom();
+      if (room) render9Seats(room);
+    }
+
+    function updateRoomRankingStrip(room) {
+      const strip = document.getElementById("vrRoomRankStrip");
+      if (!strip || !room) return;
+      const entries = Object.entries(room.roomUserGifts || {})
+        .map(([uid, val]) => ({ uid, val: Number(val || 0) }))
+        .sort((a, b) => b.val - a.val);
+      if (!entries.length || entries[0].val <= 0) {
+        strip.innerHTML = `<span>🏆 Room Ranking: No gifts yet</span><span>💎 0</span>`;
+        return;
+      }
+      const top = entries[0];
+      strip.innerHTML = `<span>🏆 #1 ID: ${top.uid}</span><span>🎁 ${fmt(top.val)} • 💎 ${fmt(top.val)}</span>`;
+    }
+
+    function openRoomNoticeEditor() {
+      const room = getActiveRoom();
+      if (!room) return;
+      if (String(room.ownerId) !== String(state.id)) {
+        openInfo("Announcement", "📢 " + room.notice);
+        return;
+      }
+      openSheet(`
+        <div class="sheet-top"><b>📢 Edit Announcement</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="quickNoticeInput" class="inp" value="${room.notice}" placeholder="አዲስ ማስታወቂያ..." />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="saveQuickNotice()">Save Announcement</button>
+      `);
+    }
+
+    function saveQuickNotice() {
+      const room = getActiveRoom();
+      const val = (document.getElementById("quickNoticeInput").value || "").trim();
+      if (room && val) {
+        room.notice = val;
+        saveState();
+        const box = document.getElementById("vrNoticeBox");
+        if (box) box.textContent = "📢 " + room.notice;
+      }
+      closeModal();
+    }
+
+    // Override render9Seats to include mic status & room ranking strip
+    const _prevRender9Seats = render9Seats;
+    render9Seats = function(room) {
+      _prevRender9Seats(room);
+      updateRoomRankingStrip(room);
+      const seatItems = document.querySelectorAll("#seatsGrid8 .seat-item");
+      seatItems.forEach((el, idx) => {
+        const s = room.seats[idx];
+        if (!s || !s.occupantId) return;
+        const isMe = String(s.occupantId) === String(state.id);
+        const muted = isMe ? isSelfMicMuted : false;
+        const badge = document.createElement("div");
+        badge.className = "seat-mic-status" + (muted ? " muted" : "");
+        badge.textContent = muted ? "🔇 Muted" : "🎙️ Live";
+        el.appendChild(badge);
+      });
+    };
+
+    // Add join notification in room chat when entering a room
+    const _prevOpenVoiceStage = openVoiceStage;
+    openVoiceStage = function(roomId) {
+      const room = state.rooms.find(r => r.id === roomId);
+      if (room) {
+        if (!Array.isArray(room.publicChat)) room.publicChat = [];
+        const joinText = `${state.name} (ID:${state.id}) Joined the Room`;
+        const last = room.publicChat[room.publicChat.length - 1];
+        if (!last || last.text !== joinText) {
+          room.publicChat.push({ sender: "🔔 Join", text: joinText });
+        }
+      }
+      _prevOpenVoiceStage(roomId);
+    };
+
+    // Full Gift Picker with Ordinary, Love, VIP, Nobel, Lucky Bag + Quantity + Diamonds
+    openGiftPicker = function() {
+      const room = getActiveRoom();
+      if (!room) return;
+      const recipients = getSeatedRecipients(room);
+      if (!recipients.length) {
+        openInfo("No Seated User", "ወንበር ላይ የተቀመጠ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
+        return;
+      }
+      const catNames = Object.keys(giftCategoriesData);
+      if (!giftCategoriesData[selectedGiftCat]) selectedGiftCat = "Ordinary";
+      const items = giftCategoriesData[selectedGiftCat];
+      if (!items[selectedGiftIdx]) selectedGiftIdx = 0;
+
+      openSheet(`
+        <div class="sheet-top"><b>🎁 Gift System</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="box-stat" style="display:flex;justify-content:space-between;">
+          <span><b>Coins:</b> 🪙 ${formatCoins(state.coins)}</span>
+          <span><b>My Diamonds:</b> 💎 ${fmt(state.gems)}</span>
+        </div>
+        <div class="gift-cat-row">
+          ${catNames.map(c => `<div class="gcat-chip ${selectedGiftCat === c ? "active" : ""}" onclick="selectGiftCategoryModal('${c}')">${c}</div>`).join("")}
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          ${items.map((g, idx) => `
+            <div class="gift-item-card ${selectedGiftIdx === idx ? "selected" : ""}" onclick="selectGiftItemModal(${idx})">
+              <div style="font-size:22px;">${g.ico}</div>
+              <div style="font-size:11px;font-weight:900;">${g.name}</div>
+              <div style="font-size:10px;color:#b45309;font-weight:800;">🪙 ${fmt(g.coins)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <select id="giftRecipientUid" class="inp">
+          ${recipients.map(r => `<option value="${r.uid}">${r.label}</option>`).join("")}
+        </select>
+        <div style="font-size:11.5px;font-weight:900;margin-bottom:6px;">Quantity:</div>
+        <div class="row-scroll" style="margin-bottom:10px;">
+          ${giftQuantities.map(q => `<div class="chip ${selectedGiftQty === q ? "active" : ""}" onclick="selectGiftQtyModal(${q})">x${q}</div>`).join("")}
+        </div>
+        <button class="act-btn btn-gold" style="width:100%;" onclick="sendCategorizedGift()">🎁 Send (x${selectedGiftQty})</button>
+      `);
+    };
+
+    function selectGiftCategoryModal(cat) {
+      selectedGiftCat = cat;
+      selectedGiftIdx = 0;
+      openGiftPicker();
+    }
+    function selectGiftItemModal(idx) {
+      selectedGiftIdx = idx;
+      openGiftPicker();
+    }
+    function selectGiftQtyModal(q) {
+      selectedGiftQty = q;
+      openGiftPicker();
+    }
+
+    function sendCategorizedGift() {
+      const room = getActiveRoom();
+      if (!room) return;
+      const targetUid = String(document.getElementById("giftRecipientUid").value);
+      const isSeatedNow =
+        (String(room.hostOccupantId) === targetUid) ||
+        room.seats.some(s => String(s.occupantId) === targetUid);
+      if (!isSeatedNow) {
+        openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
+        return;
+      }
+      const giftObj = (giftCategoriesData[selectedGiftCat] || giftCategoriesData.Ordinary)[selectedGiftIdx] || { name: "Gift", ico: "🎁", coins: 1000 };
+      const totalCoins = giftObj.coins * selectedGiftQty;
+
+      if (!isOwner()) {
+        if (state.coins < totalCoins) {
+          openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(totalCoins)} ያስፈልጋል)። እባክዎ Recharge ያድርጉ።`);
+          return;
+        }
+        state.coins -= totalCoins;
+      }
+
+      addUserGiftsInRoom(room, targetUid, totalCoins);
+      if (targetUid === String(state.id)) {
+        state.gems = (Number(state.gems) || 0) + totalCoins;
+      }
+
+      const targetName = (String(room.hostOccupantId) === targetUid)
+        ? room.hostName
+        : ((room.seats.find(s => String(s.occupantId) === targetUid) || {}).occupant || `ID:${targetUid}`);
+
+      const bannerMsg = `${giftObj.ico} ${state.name} sent ${giftObj.name} x${selectedGiftQty} (${fmt(totalCoins)}) to ${targetName} in ${room.name}!`;
+      room.publicChat.push({ sender: "🎁 Gift", text: bannerMsg });
+      state.history.unshift({ title: `${giftObj.name} x${selectedGiftQty} -> ${targetName}`, amt: isOwner() ? "∞" : `-${fmt(totalCoins)}`, time: "Just now" });
+
+      saveState();
+      syncMeUI();
+      render9Seats(room);
+      renderRoomChat(room);
+      closeModal();
+
+      if (roomGiftAnimEnabled) {
+        triggerGiftMarquee(bannerMsg);
+        if (typeof triggerGoldenRoosterAnimation === "function") {
+          triggerGoldenRoosterAnimation(state.name, targetName, `${giftObj.name} x${selectedGiftQty} (${fmt(totalCoins)})`);
+        }
+      }
+    }
+
+    // Room Menu (⊞) with Room Settings, Music, Mute All, Hall Voice, Games, Lucky Bag, Cinema, Clear Chat, Share, Effects, Gift Animation
+    openRoomEditMenu = function() {
+      const room = getActiveRoom();
+      if (!room) return;
+      openSheet(`
+        <div class="sheet-top"><b>⊞ Room Menu</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="menu-tile" onclick="closeModal();openRoomDetailsEditor()"><span>⚙️</span>Room Settings</div>
+          <div class="menu-tile" onclick="toggleRoomMusic()"><span>🎵</span>Music: ${roomMusicPlaying ? "ON" : "OFF"}</div>
+          <div class="menu-tile" onclick="toggleMuteAllRoom()"><span>🔇</span>Mute All</div>
+          <div class="menu-tile" onclick="toggleHallVoice()"><span>📣</span>Hall Voice: ${roomHallVoiceOn ? "ON" : "OFF"}</div>
+          <div class="menu-tile" onclick="closeModal();openRoomGamesModal()"><span>🎮</span>Games</div>
+          <div class="menu-tile" onclick="sendLuckyBagInRoom()"><span>🧧</span>Lucky Bag</div>
+          <div class="menu-tile" onclick="openInfo('Cinema','🎬 Room Cinema Mode: Watch & share media with everyone in the room.')"><span>🎬</span>Cinema</div>
+          <div class="menu-tile" onclick="clearRoomChatNow()"><span>🧹</span>Clear Chat</div>
+          <div class="menu-tile" onclick="shareRoomLink()"><span>📤</span>Share</div>
+          <div class="menu-tile" onclick="toggleRoomEffects()"><span>✨</span>Effects: ${roomEffectsEnabled ? "ON" : "OFF"}</div>
+          <div class="menu-tile" onclick="toggleRoomGiftAnim()"><span>🎞️</span>Gift Anim: ${roomGiftAnimEnabled ? "ON" : "OFF"}</div>
+        </div>
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('bgFileInput').click()">🖼️ ባክግራውንድ ከፋይል ቀይር</button>
+        <button class="act-btn btn-soft" style="width:100%;" onclick="document.getElementById('coverFileInput').click()">📷 ከቨር / ፎቶ ከፋይል ቀይር</button>
+      `);
+    };
+
+    function toggleRoomMusic() {
+      roomMusicPlaying = !roomMusicPlaying;
+      openRoomEditMenu();
+    }
+    function toggleMuteAllRoom() {
+      isSelfMicMuted = true;
+      const btn = document.getElementById("vrMicBtn");
+      if (btn) {
+        btn.classList.add("muted");
+        btn.innerHTML = "<span>🔇</span><span>Muted</span>";
+      }
+      const room = getActiveRoom();
+      if (room) render9Seats(room);
+      openInfo("Mute All", "🔇 All room mics muted.");
+    }
+    function toggleHallVoice() {
+      roomHallVoiceOn = !roomHallVoiceOn;
+      openRoomEditMenu();
+    }
+    function sendLuckyBagInRoom() {
+      const room = getActiveRoom();
+      if (!room) return;
+      room.publicChat.push({ sender: "🧧 Lucky Bag", text: `${state.name} dropped a Lucky Bag in ${room.name}!` });
+      saveState();
+      renderRoomChat(room);
+      closeModal();
+      openInfo("Lucky Bag", "🧧 Lucky Bag sent to room chat!");
+    }
+    function clearRoomChatNow() {
+      const room = getActiveRoom();
+      if (!room) return;
+      room.publicChat = [];
+      saveState();
+      renderRoomChat(room);
+      closeModal();
+    }
+    function shareRoomLink() {
+      const room = getActiveRoom();
+      const infoText = room ? `Room: ${room.name} (ID: ${room.roomCodeId || room.ownerId})` : "ANU PARTY Room";
+      openInfo("Share Room", "📤 Share this room:
+" + infoText + "
+https://anwardawd88-dotcom.github.io/ethio_bot/");
+    }
+    function toggleRoomEffects() {
+      roomEffectsEnabled = !roomEffectsEnabled;
+      openRoomEditMenu();
+    }
+    function toggleRoomGiftAnim() {
+      roomGiftAnimEnabled = !roomGiftAnimEnabled;
+      openRoomEditMenu();
+    }
+
+    renderTopbar();
     }
 
     
