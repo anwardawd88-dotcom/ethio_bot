@@ -9,7 +9,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px 14px 82px 14px;
+      padding: 14px 14px 86px 14px;
       font-family: Arial, sans-serif;
       background: radial-gradient(circle at top, #1b2f66, #070b14 75%);
       color: #ffffff;
@@ -79,6 +79,33 @@
     .btn-gold {
       background: linear-gradient(90deg, #eab308, #f59e0b);
       color: #090d16;
+    }
+
+    .room-box {
+      background: rgba(10, 16, 32, 0.92);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .seat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .seat.taken {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.14);
     }
 
     .game-grid {
@@ -224,9 +251,21 @@
       <div class="card">
         <div>
           <div class="card-title">🏠 የእኔ የግል ፓርቲ ቤት</div>
-          <div class="card-sub">ቤትዎን ክፈቱና ጓደኞችዎን ይጋብዙ</div>
+          <div class="card-sub">የራስዎን ቤት ይክፈቱና ይቆጣጠሩ</div>
         </div>
         <button class="btn btn-gold" onclick="enterRoom('የእኔ የግል ፓርቲ ቤት')">ቤት ክፈት</button>
+      </div>
+    </div>
+
+    <div id="active-room" class="room-box" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="room-name" style="color:#ffd700;">ክፍል</strong>
+        <button class="btn" onclick="leaveRoom()">ውጣ</button>
+      </div>
+      <div class="seats" id="seats-grid"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:#ffd700;">🎁 Combo x<span id="combo-val">1</span></span>
+        <button class="btn btn-gold" onclick="sendGift()">ስጦታ ላክ</button>
       </div>
     </div>
   </div>
@@ -237,22 +276,22 @@
       <div class="game-box">
         <div class="card-title">🐉 Dragon vs Tiger</div>
         <div class="card-sub">ፈጣን የካርድ ውድድር</div><br>
-        <button class="btn" onclick="launchGame('Dragon vs Tiger')">ተጫወት</button>
+        <button class="btn" onclick="playMiniGame('Dragon vs Tiger')">ተጫወት</button>
       </div>
       <div class="game-box">
         <div class="card-title">🎰 Egypt Slot</div>
         <div class="card-sub">የዕድል ማሽን</div><br>
-        <button class="btn" onclick="launchGame('Egypt Slot')">ተጫወት</button>
+        <button class="btn" onclick="playMiniGame('Egypt Slot')">ተጫወት</button>
       </div>
       <div class="game-box">
         <div class="card-title">🚀 Crash Rocket</div>
         <div class="card-sub">የማባዣ ሮኬት</div><br>
-        <button class="btn" onclick="launchGame('Crash Rocket')">ተጫወት</button>
+        <button class="btn" onclick="playMiniGame('Crash Rocket')">ተጫወት</button>
       </div>
       <div class="game-box">
         <div class="card-title">🎣 Fishing Master</div>
         <div class="card-sub">የዓሣ ማጥመድ ጨዋታ</div><br>
-        <button class="btn" onclick="launchGame('Fishing Master')">ተጫወት</button>
+        <button class="btn" onclick="playMiniGame('Fishing Master')">ተጫወት</button>
       </div>
     </div>
   </div>
@@ -312,6 +351,22 @@
       }
     }
 
+    let combo = 1;
+    const seatsEl = document.getElementById("seats-grid");
+    for (let i = 1; i <= 8; i++) {
+      const s = document.createElement("div");
+      s.className = "seat";
+      s.innerHTML = `🎙️ ወንበር ${i}<br><span style="color:#94a3b8;">ባዶ</span>`;
+      s.onclick = () => {
+        const taken = s.classList.toggle("taken");
+        s.innerHTML = taken
+          ? `🎙️ ወንበር ${i}<br><span style="color:#ffd700;">ተይዟል</span>`
+          : `🎙️ ወንበር ${i}<br><span style="color:#94a3b8;">ባዶ</span>`;
+        setStatus(taken ? `ወንበር ${i}ን ይዘዋል።` : `ወንበር ${i}ን ለቀዋል።`);
+      };
+      seatsEl.appendChild(s);
+    }
+
     function setStatus(msg) {
       document.getElementById("status-banner").textContent = msg;
     }
@@ -332,11 +387,25 @@
     }
 
     function enterRoom(roomName) {
+      document.getElementById("room-name").textContent = roomName;
+      document.getElementById("active-room").style.display = "block";
       setStatus("'" + roomName + "' ውስጥ ገብተዋል!");
     }
 
-    function launchGame(gameName) {
-      setStatus("'" + gameName + "' ጨዋታ ተከፍቷል!");
+    function leaveRoom() {
+      document.getElementById("active-room").style.display = "none";
+      setStatus("ከክፍሉ ወጥተዋል።");
+    }
+
+    function sendGift() {
+      combo = combo >= 10 ? 1 : combo + 1;
+      document.getElementById("combo-val").textContent = combo;
+      setStatus("🎁 ስጦታ ተልኳል! Combo x" + combo);
+    }
+
+    function playMiniGame(gameName) {
+      const win = Math.floor(Math.random() * 50) + 10;
+      setStatus("🎮 " + gameName + " ተጫውተዋል — +" + win + " 💎 አግኝተዋል!");
     }
 
     function changeName() {
@@ -349,7 +418,7 @@
 
     function changeAvatar(emoji) {
       document.getElementById("me-avatar").textContent = emoji;
-      setStatus("ፕሮፋይል ምልክት ወደ " + emoji + " ተቀይሯል።");
+      setStatus("ፕሮፋይል ወደ " + emoji + " ተቀይሯል።");
     }
 
     function meAction(msg) {
