@@ -25,16 +25,16 @@
       --shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-light); color: var(--ink); min-height: 100vh; padding-bottom: 82px; }
+    body { background: var(--bg-light); color: var(--ink); min-height: 100vh; padding-bottom: 84px; }
 
-    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand-badge { width: 34px; height: 34px; border-radius: 11px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-    .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(124,58,237,0.28); }
+    .brand-name { font-size: 22px; font-weight: 950; letter-spacing: 0.6px; line-height: 1; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .page-heading { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; color: var(--purple-deep); }
     .top-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .create-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .home-btn { width: 38px; height: 38px; border-radius: 12px; border: none; background: var(--grad-brand); color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(124,58,237,0.25); }
 
     .search-bar-wrap { display: none; padding: 10px 14px 4px; }
     .search-bar-wrap.open { display: block; }
@@ -60,8 +60,9 @@
 
     .room-card { display: flex; gap: 11px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
     .room-card.viral { border-color: #f59e0b; box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16); }
-    .frame-ring { position: relative; width: 62px; height: 62px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
-    .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
+    .frame-ring { position: relative; width: 60px; height: 60px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
+    .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; overflow: hidden; }
+    .room-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .lv-tag { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); background: #1e1035; color: var(--gold-bright); font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold); white-space: nowrap; }
     .room-info { flex: 1; min-width: 0; }
     .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
@@ -103,7 +104,45 @@
     .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
     .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+    /* FULL VOICE ROOM STAGE */
+    .voice-stage { display: none; position: fixed; inset: 0; z-index: 55; background: radial-gradient(circle at top, #4c1d95, #17082e 65%, #090314 100%); background-size: cover; background-position: center; color: #fff; padding: 14px; overflow-y: auto; }
+    .voice-stage.open { display: block; }
+    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(10, 5, 22, 0.58); backdrop-filter: blur(8px); padding: 8px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); }
+    .vr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .vr-photo { width: 42px; height: 42px; border-radius: 50%; background: var(--grad-gold); color: #1a0d00; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .vr-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .vr-x { width: 34px; height: 34px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; flex-shrink: 0; }
+
+    .host-seat-wrap { display: flex; justify-content: center; margin: 12px 0 6px; }
+    .seats-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
+    .seat-box { background: rgba(12, 6, 26, 0.58); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 14px; padding: 7px 4px; text-align: center; cursor: pointer; min-width: 68px; }
+    .seat-circle { width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(250, 204, 21, 0.55); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .gold-mic { display: inline-block; background: linear-gradient(135deg, #fef08a, #f59e0b); color: #261200; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
+    .seat-lbl { font-size: 10.5px; font-weight: 800; color: #f5f3ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .room-notice-bar { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; border-radius: 13px; padding: 8px 11px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .room-chat-box { background: rgba(9, 4, 18, 0.62); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 9px; height: 115px; overflow-y: auto; font-size: 12px; margin-bottom: 8px; }
+    .chat-input-row { display: none; gap: 6px; margin-bottom: 8px; }
+    .chat-input-row.open { display: flex; }
+
+    .vr-controls { display: flex; align-items: center; gap: 8px; background: rgba(10, 5, 22, 0.72); padding: 8px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); }
+    .vr-msg-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 17px; cursor: pointer; flex-shrink: 0; }
+    .vr-gift-btn { flex: 1; height: 44px; border-radius: 14px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 13.5px; font-weight: 950; cursor: pointer; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+    .vr-game-btn { width: 42px; height: 40px; border-radius: 12px; border: 1px solid rgba(250,204,21,0.45); background: rgba(124,58,237,0.45); color: #fff; font-size: 17px; cursor: pointer; flex-shrink: 0; }
+    .four-rect-btn { width: 42px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+    .effect-toast { display: none; position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 80; background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 900; box-shadow: 0 8px 24px rgba(0,0,0,0.35); white-space: nowrap; }
+    .effect-toast.show { display: block; }
+
+    /* DRAGGABLE SPINNING FLOATING MINI ROOM */
+    .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
+    .floating-mini.active { display: block; }
+    .floating-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; animation: spin360 5s linear infinite; }
+    .floating-inner img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* MODAL */
+    .modal { display: none; position: fixed; inset: 0; z-index: 75; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; animation: slideUp .22s ease; }
     @keyframes slideUp { from { transform: translateY(40px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
@@ -117,10 +156,8 @@
   </style>
 </head>
 <body>
-  <!-- TOPBAR: CHANGES PER ACTIVE TAB -->
   <header class="topbar" id="topbar"></header>
 
-  <!-- SEARCH INPUT ONLY WHEN SEARCH ICON CLICKED ON PARTY -->
   <div class="search-bar-wrap" id="searchWrap">
     <input id="roomSearch" class="inp" style="margin-bottom:0;" placeholder="ክፍል ወይም ሀገር ፈልግ..." oninput="renderRooms()" />
   </div>
@@ -208,6 +245,54 @@
     </div>
   </section>
 
+  <!-- VOICE ROOM STAGE -->
+  <div id="voiceStage" class="voice-stage">
+    <div class="vr-top">
+      <div class="vr-left">
+        <div class="vr-photo" id="vrPhotoBox">🎙️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrNameText">Room</div>
+          <div style="font-size:11px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrTopicText">Topic</div>
+        </div>
+      </div>
+      <button class="vr-x" onclick="openExitOptions()">✕</button>
+    </div>
+
+    <!-- HOST SEAT -->
+    <div class="host-seat-wrap" id="hostSeatWrap"></div>
+
+    <!-- 8 SEATS WITH GOLD MIC -->
+    <div class="seats-8" id="seats8Grid"></div>
+
+    <!-- ROOM NOTICE BELOW SEATS -->
+    <div class="room-notice-bar" id="vrNoticeBar">📢 ማስታወቂያ...</div>
+
+    <!-- ROOM CHAT -->
+    <div class="room-chat-box" id="vrChatBox"></div>
+
+    <div class="chat-input-row" id="chatInputRow">
+      <input id="vrChatInput" class="inp" style="margin-bottom:0;color:#171126;" placeholder="መልዕክት ይጻፉ..." />
+      <button class="act-btn btn-gold" onclick="sendRoomMessage()">Send</button>
+    </div>
+
+    <!-- BOTTOM CONTROLS: MESSAGE | GIFT BOX | GAME | 4-RECT MENU -->
+    <div class="vr-controls">
+      <button class="vr-msg-btn" onclick="toggleChatInput()" title="Message">💬</button>
+      <button class="vr-gift-btn" onclick="sendRoomGift()">🎁 GIFT BOX</button>
+      <button class="vr-game-btn" onclick="openRoomGamesModal()" title="Games">🎮</button>
+      <button class="four-rect-btn" onclick="openRoomSettingsMenu()" title="Room Tools">⊞</button>
+    </div>
+  </div>
+
+  <!-- FLOATING DRAGGABLE SPINNING MINI ROOM -->
+  <div id="floatingMini" class="floating-mini" onclick="restoreMinimizedRoom()">
+    <div class="floating-inner" id="floatingInner">🎙️</div>
+  </div>
+
+  <div class="effect-toast" id="effectToast"></div>
+  <input type="file" id="bgFileInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
+  <input type="file" id="roomPhotoInput" accept="image/*" style="display:none;" onchange="handleRoomPhotoUpload(event)" />
+
   <!-- MODAL -->
   <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
     <div class="sheet" id="sheetBody"></div>
@@ -230,7 +315,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "livo_live_state_v1";
+    const STORAGE_KEY = "livo_live_v2_state";
     const defaultState = {
       activeTab: "tab-party",
       name: "Anu VIP",
@@ -242,6 +327,8 @@
       agentCoins: 500000,
       eventBanner: null,
       rooms: [],
+      activeRoomId: null,
+      minimized: false,
       history: []
     };
 
@@ -290,7 +377,7 @@
 
     const messages = [
       { name: "LIVO System", sub: "እንኳን ወደ LIVO LIVE በደህና መጡ!", time: "Now", ico: "📢" },
-      { name: "Room Invites", sub: "ክፍል ሲከፈት ወይም ሲገቡ መልዕክቶች እዚህ ይታያሉ።", time: "Today", ico: "🎤" }
+      { name: "Room Activity", sub: "የሩም መልዕክቶች እና ግብዣዎች እዚህ ይታያሉ።", time: "Today", ico: "🎤" }
     ];
 
     const meMenuItems = [
@@ -301,6 +388,14 @@
       ["🛡️", "Guardian"], ["❓", "Help & Feedback"], ["🎧", "Customer Service"],
       ["⚙️", "Settings"]
     ];
+
+    function showToast(txt) {
+      const el = document.getElementById("effectToast");
+      el.textContent = txt;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
 
     function renderTopbar() {
       const tb = document.getElementById("topbar");
@@ -313,7 +408,7 @@
           </div>
           <div class="top-actions">
             <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
-            <button class="create-btn" onclick="openCreateMenu()">+ ክፍል / Event</button>
+            <button class="home-btn" onclick="onHomeClick()" title="My Room">🏠</button>
           </div>
         `;
       } else {
@@ -330,6 +425,382 @@
         setTimeout(() => document.getElementById("roomSearch").focus(), 50);
       }
     }
+
+    function onHomeClick() {
+      if (state.activeRoomId) {
+        const exists = state.rooms.some(r => r.id === state.activeRoomId);
+        if (exists) {
+          state.minimized = false;
+          saveState();
+          openVoiceStage(state.activeRoomId);
+          return;
+        }
+      }
+      openFirstRoomSetup();
+    }
+
+    function openFirstRoomSetup() {
+      openSheet(`
+        <div class="sheet-top"><b>🏠 ሩም ክፈት (First Room Setup)</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="setupName" class="inp" placeholder="የሩም ስም (Room Name)..." />
+        <input id="setupTopic" class="inp" placeholder="የሩሙ ቶፒክ (Topic)..." />
+        <input id="setupNotice" class="inp" placeholder="የሩሙ ማስታወቂያ (Notice - ከወንበር ስር ይታያል)..." />
+        <select id="setupCountry" class="inp">
+          ${countries.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+        <select id="setupCat" class="inp">
+          ${categories.filter(c => c !== "Popular").map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+        <button class="act-btn btn-grad" style="width:100%;" onclick="createRoomFromSetup()">ሩሙን ክፈት እና ግባ</button>
+      `);
+    }
+
+    function createRoomFromSetup() {
+      const name = (document.getElementById("setupName").value || "").trim();
+      const topic = (document.getElementById("setupTopic").value || "Welcome to Room").trim();
+      const notice = (document.getElementById("setupNotice").value || "እንኳን ወደ ሩሙ በደህና መጡ!").trim();
+      const country = document.getElementById("setupCountry").value || "Ethiopia";
+      const cat = document.getElementById("setupCat").value || "Voice Chat";
+      if (!name) return;
+
+      const roomId = "room_" + Date.now();
+      const room = {
+        id: roomId,
+        name,
+        topic,
+        notice,
+        country,
+        cat,
+        bgUrl: "",
+        photoUrl: "",
+        giftEffect: true,
+        vipEffect: true,
+        members: [state.name],
+        seats: Array.from({ length: 8 }, () => ({ occupant: null })),
+        chat: [{ sender: "System", text: `${state.name} ሩሙን ከፍቷል።` }]
+      };
+      state.rooms.unshift(room);
+      state.activeRoomId = roomId;
+      state.minimized = false;
+      saveState();
+      renderRooms();
+      closeModal();
+      openVoiceStage(roomId);
+    }
+
+    function getActiveRoom() {
+      return state.rooms.find(r => r.id === state.activeRoomId) || null;
+    }
+
+    function openVoiceStage(roomId) {
+      const room = state.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      state.activeRoomId = roomId;
+      state.minimized = false;
+      if (!Array.isArray(room.members)) room.members = [];
+      if (!room.members.includes(state.name)) room.members.push(state.name);
+      if (!Array.isArray(room.seats) || room.seats.length !== 8) {
+        room.seats = Array.from({ length: 8 }, () => ({ occupant: null }));
+      }
+      if (!Array.isArray(room.chat)) room.chat = [];
+      saveState();
+      renderRooms();
+      renderFloatingMini();
+
+      const stage = document.getElementById("voiceStage");
+      stage.style.backgroundImage = room.bgUrl
+        ? `linear-gradient(rgba(15,6,32,0.58), rgba(9,3,20,0.82)), url("${room.bgUrl}")`
+        : "radial-gradient(circle at top, #4c1d95, #17082e 65%, #090314 100%)";
+
+      const photoBox = document.getElementById("vrPhotoBox");
+      photoBox.innerHTML = room.photoUrl ? `<img src="${room.photoUrl}" alt="room" />` : "🎙️";
+      document.getElementById("vrNameText").textContent = room.name;
+      document.getElementById("vrTopicText").textContent = `${room.topic} • 👥 ${room.members.length}`;
+      document.getElementById("vrNoticeBar").textContent = `📢 ${room.notice}`;
+
+      if (room.vipEffect) {
+        showToast(`👑 VIP Entry: ${state.name} entered ${room.name}`);
+      }
+
+      renderRoomSeats(room);
+      renderRoomChat(room);
+      stage.classList.add("open");
+    }
+
+    function renderRoomSeats(room) {
+      document.getElementById("hostSeatWrap").innerHTML = `
+        <div class="seat-box" style="min-width:96px;border-color:#fde047;">
+          <div class="seat-circle">👑</div>
+          <span class="gold-mic">🎤 HOST</span>
+          <div class="seat-lbl">${state.name}</div>
+        </div>
+      `;
+
+      document.getElementById("seats8Grid").innerHTML = room.seats.map((s, idx) => `
+        <div class="seat-box" onclick="toggleSeat(${idx})">
+          <div class="seat-circle">${s.occupant ? "🙂" : "➕"}</div>
+          <span class="gold-mic">🎤</span>
+          <div class="seat-lbl">${s.occupant ? s.occupant : "Seat " + (idx + 1)}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleSeat(idx) {
+      const room = getActiveRoom();
+      if (!room) return;
+      const seat = room.seats[idx];
+      if (seat.occupant === state.name) {
+        seat.occupant = null;
+      } else {
+        seat.occupant = state.name;
+      }
+      saveState();
+      renderRoomSeats(room);
+    }
+
+    function renderRoomChat(room) {
+      const box = document.getElementById("vrChatBox");
+      box.innerHTML = room.chat.map(m => `<div style="margin-bottom:4px;"><b>${m.sender}:</b> ${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleChatInput() {
+      const row = document.getElementById("chatInputRow");
+      row.classList.toggle("open");
+      if (row.classList.contains("open")) {
+        setTimeout(() => document.getElementById("vrChatInput").focus(), 50);
+      }
+    }
+
+    function sendRoomMessage() {
+      const room = getActiveRoom();
+      const inp = document.getElementById("vrChatInput");
+      const txt = (inp.value || "").trim();
+      if (!room || !txt) return;
+      room.chat.push({ sender: state.name, text: txt });
+      inp.value = "";
+      saveState();
+      renderRoomChat(room);
+    }
+
+    function sendRoomGift() {
+      const room = getActiveRoom();
+      if (!room) return;
+      if (state.coins < 5000) { openInfo("Low Coins", "በቂ Coins የለዎትም።"); return; }
+      state.coins -= 5000;
+      room.chat.push({ sender: "🎁 Gift Box", text: `${state.name} sent a Gift!` });
+      state.history.unshift({ title: "Gift in " + room.name, amt: "-5K Coins", time: "Just now" });
+      saveState();
+      syncMeUI();
+      renderRoomChat(room);
+      if (room.giftEffect) {
+        showToast(`🎁 ${state.name} sent a Gift in ${room.name}!`);
+      }
+    }
+
+    function openRoomGamesModal() {
+      openSheet(`
+        <div class="sheet-top"><b>🎮 21 Games</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="game-grid-2">
+          ${games21.map(([name, ico, bg], idx) => `
+            <div class="g-tile-lg" onclick="closeModal();playGame(${idx})">
+              <div class="g-icon-lg" style="background:${bg};">${ico}</div>
+              <div class="g-name-lg">${name}</div>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function openRoomSettingsMenu() {
+      const room = getActiveRoom();
+      if (!room) return;
+      openSheet(`
+        <div class="sheet-top"><b>⊞ Room Options</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('bgFileInput').click()">🖼️ ባክግራውንድ ከፋይል ቀይር</button>
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('roomPhotoInput').click()">📷 የሩም ፎቶ ቀይር</button>
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="editRoomNoticePrompt()">📢 የሩሙን ማስታወቂያ ቀይር</button>
+        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="editRoomTitlePrompt()">✏️ የሩሙን ርዕስ ቀይር</button>
+        <div class="grid-2">
+          <button class="act-btn btn-grad" onclick="toggleGiftEffect()">🎁 Gift Effect: ${room.giftEffect ? "ON" : "OFF"}</button>
+          <button class="act-btn btn-gold" onclick="toggleVipEffect()">👑 VIP Entry: ${room.vipEffect ? "ON" : "OFF"}</button>
+        </div>
+      `);
+    }
+
+    function handleBgUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const room = getActiveRoom();
+      if (!file || !room) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        room.bgUrl = reader.result;
+        saveState();
+        closeModal();
+        openVoiceStage(room.id);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleRoomPhotoUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const room = getActiveRoom();
+      if (!file || !room) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        room.photoUrl = reader.result;
+        saveState();
+        renderRooms();
+        closeModal();
+        openVoiceStage(room.id);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function editRoomNoticePrompt() {
+      const room = getActiveRoom();
+      if (!room) return;
+      openSheet(`
+        <div class="sheet-top"><b>📢 ማስታወቂያ ቀይር</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="editNoticeInp" class="inp" value="${room.notice}" />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="saveRoomNotice()">Save Notice</button>
+      `);
+    }
+    function saveRoomNotice() {
+      const room = getActiveRoom();
+      const val = (document.getElementById("editNoticeInp").value || "").trim();
+      if (room && val) {
+        room.notice = val;
+        saveState();
+        document.getElementById("vrNoticeBar").textContent = `📢 ${room.notice}`;
+      }
+      closeModal();
+    }
+
+    function editRoomTitlePrompt() {
+      const room = getActiveRoom();
+      if (!room) return;
+      openSheet(`
+        <div class="sheet-top"><b>✏️ የሩም ርዕስ ቀይር</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="editTitleInp" class="inp" value="${room.name}" />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="saveRoomTitle()">Save Title</button>
+      `);
+    }
+    function saveRoomTitle() {
+      const room = getActiveRoom();
+      const val = (document.getElementById("editTitleInp").value || "").trim();
+      if (room && val) {
+        room.name = val;
+        saveState();
+        renderRooms();
+        document.getElementById("vrNameText").textContent = room.name;
+      }
+      closeModal();
+    }
+
+    function toggleGiftEffect() {
+      const room = getActiveRoom();
+      if (!room) return;
+      room.giftEffect = !room.giftEffect;
+      saveState();
+      openRoomSettingsMenu();
+    }
+
+    function toggleVipEffect() {
+      const room = getActiveRoom();
+      if (!room) return;
+      room.vipEffect = !room.vipEffect;
+      saveState();
+      openRoomSettingsMenu();
+    }
+
+    function openExitOptions() {
+      openSheet(`
+        <div class="sheet-top"><b>ሩም አማራጭ</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="grid-2">
+          <button class="act-btn btn-gold" onclick="minimizeRoom()">🔽 Minimize</button>
+          <button class="act-btn btn-grad" onclick="exitRoomCompletely()">🚪 Exit Room</button>
+        </div>
+      `);
+    }
+
+    function minimizeRoom() {
+      state.minimized = true;
+      saveState();
+      closeModal();
+      document.getElementById("voiceStage").classList.remove("open");
+      renderFloatingMini();
+    }
+
+    function exitRoomCompletely() {
+      const room = getActiveRoom();
+      if (room && Array.isArray(room.members)) {
+        room.members = room.members.filter(m => m !== state.name);
+      }
+      state.activeRoomId = null;
+      state.minimized = false;
+      saveState();
+      closeModal();
+      document.getElementById("voiceStage").classList.remove("open");
+      renderFloatingMini();
+      renderRooms();
+    }
+
+    function restoreMinimizedRoom() {
+      if (window._wasDragged) { window._wasDragged = false; return; }
+      if (!state.activeRoomId) return;
+      state.minimized = false;
+      saveState();
+      renderFloatingMini();
+      openVoiceStage(state.activeRoomId);
+    }
+
+    function renderFloatingMini() {
+      const mini = document.getElementById("floatingMini");
+      const inner = document.getElementById("floatingInner");
+      const room = getActiveRoom();
+      if (room && state.minimized) {
+        inner.innerHTML = room.photoUrl ? `<img src="${room.photoUrl}" alt="mini" />` : "🎙️";
+        mini.classList.add("active");
+      } else {
+        mini.classList.remove("active");
+      }
+    }
+
+    (function enableDragMini() {
+      const el = document.getElementById("floatingMini");
+      let startX = 0, startY = 0, origX = 0, origY = 0, dragging = false;
+
+      el.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        window._wasDragged = false;
+        const rect = el.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = rect.left;
+        origY = rect.top;
+        el.style.left = rect.left + "px";
+        el.style.top = rect.top + "px";
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) window._wasDragged = true;
+        const maxX = window.innerWidth - el.offsetWidth - 8;
+        const maxY = window.innerHeight - el.offsetHeight - 8;
+        const nx = Math.max(8, Math.min(maxX, origX + dx));
+        const ny = Math.max(8, Math.min(maxY, origY + dy));
+        el.style.left = nx + "px";
+        el.style.top = ny + "px";
+      });
+
+      el.addEventListener("pointerup", () => { dragging = false; });
+    })();
 
     function syncMeUI() {
       document.getElementById("meCoins").textContent = "🪙 " + fmt(state.coins);
@@ -352,14 +823,11 @@
 
     function renderEventBanner() {
       const slot = document.getElementById("eventBannerSlot");
-      if (!state.eventBanner) {
-        slot.innerHTML = "";
-        return;
-      }
+      if (!state.eventBanner) { slot.innerHTML = ""; return; }
       slot.innerHTML = `
         <div class="created-event-banner">
           <b>🎪 ${state.eventBanner.title}</b>
-          <span>${state.eventBanner.detail || "Active Room Event"}</span>
+          <span>${state.eventBanner.detail || ""}</span>
         </div>
       `;
     }
@@ -393,8 +861,8 @@
       if (!list.length) {
         container.innerHTML = `
           <div class="empty-box">
-            <b>ክፍል አልተከፈተም</b>
-            <span>ከላይ "+ ክፍል / Event" ን በመንካት የመጀመሪያውን ክፍል ይክፈቱ።</span>
+            <b>ምንም ክፍል የለም</b>
+            <span>ከላይ ያለውን 🏠 ምልክት በመንካት ክፍል ይክፈቱ።</span>
           </div>
         `;
         return;
@@ -403,113 +871,26 @@
       container.innerHTML = list.map((r, idx) => {
         const count = r.members ? r.members.length : 0;
         const isViral = state.category === "Popular" && idx === 0 && count > 0;
+        const thumbContent = r.photoUrl ? `<img src="${r.photoUrl}" alt="r" />` : "🎙️";
         return `
           <div class="room-card ${isViral ? "viral" : ""}">
             <div class="frame-ring">
-              <div class="room-thumb">${r.ico || "🎙️"}</div>
-              <div class="lv-tag">LV.${r.lv || 1}</div>
+              <div class="room-thumb">${thumbContent}</div>
+              <div class="lv-tag">LV.1</div>
             </div>
             <div class="room-info">
               <div class="room-top">
                 <div class="room-title">${r.name}</div>
                 <span class="cat-pill">${r.cat}</span>
-                ${isViral ? `<span class="viral-pill">🔥 TOP VIRAL</span>` : ""}
+                ${isViral ? `<span class="viral-pill">🔥 VIRAL</span>` : ""}
               </div>
-              <div class="room-sub">🌍 ${r.country}</div>
+              <div class="room-sub">🌍 ${r.country} • ${r.topic || ""}</div>
               <div class="room-foot"><span>👥 ${count} ሰዎች በክፍሉ ውስጥ</span></div>
             </div>
-            <button class="enter-btn" onclick="enterRoom('${r.id}')">Enter</button>
+            <button class="enter-btn" onclick="openVoiceStage('${r.id}')">Enter</button>
           </div>
         `;
       }).join("");
-    }
-
-    function openCreateMenu() {
-      openSheet(`
-        <div class="sheet-top"><b>➕ ክፍል ወይም Event ክፈት</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="newRoomName" class="inp" placeholder="የክፍሉ ስም..." />
-        <select id="newRoomCountry" class="inp">
-          ${countries.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("")}
-        </select>
-        <select id="newRoomCat" class="inp">
-          ${categories.filter(c => c !== "Popular").map(c => `<option value="${c}">${c}</option>`).join("")}
-        </select>
-        <input id="newEventText" class="inp" placeholder="Event Banner (ካለ ይጻፉ - አማራጭ)" />
-        <button class="act-btn btn-grad" style="width:100%;" onclick="createRoomAndEvent()">ክፍሉን ክፈት እና ግባ</button>
-      `);
-    }
-
-    function createRoomAndEvent() {
-      const name = (document.getElementById("newRoomName").value || "").trim();
-      const country = document.getElementById("newRoomCountry").value || "Ethiopia";
-      const cat = document.getElementById("newRoomCat").value || "Voice Chat";
-      const evText = (document.getElementById("newEventText").value || "").trim();
-      if (!name) return;
-
-      if (evText) {
-        state.eventBanner = { title: evText, detail: `${name} • ${country}` };
-      }
-
-      const roomId = "room_" + Date.now();
-      const newRoom = {
-        id: roomId,
-        name,
-        country,
-        cat,
-        lv: 1,
-        ico: cat === "PK Battle" ? "⚔️" : (cat === "VIP" ? "👑" : "🎙️"),
-        members: [state.name]
-      };
-      state.rooms.unshift(newRoom);
-      saveState();
-      renderEventBanner();
-      renderRooms();
-      closeModal();
-      enterRoom(roomId);
-    }
-
-    function enterRoom(roomId) {
-      const room = state.rooms.find(r => r.id === roomId);
-      if (!room) return;
-      if (!Array.isArray(room.members)) room.members = [];
-      if (!room.members.includes(state.name)) {
-        room.members.push(state.name);
-        saveState();
-        renderRooms();
-      }
-
-      openSheet(`
-        <div class="sheet-top">
-          <b>${room.ico} ${room.name}</b>
-          <button class="close-x" onclick="closeModal()">✕</button>
-        </div>
-        <div class="box-stat">
-          <div><b>Category:</b> ${room.cat} • <b>Country:</b> ${room.country}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">👥 በክፍሉ ውስጥ ያሉ (${room.members.length}): ${room.members.join(", ")}</div>
-        </div>
-        <div class="grid-2">
-          <button class="act-btn btn-grad" onclick="sendGiftInRoom('${room.id}')">🎁 Gift (5K)</button>
-          <button class="act-btn btn-soft" onclick="leaveRoom('${room.id}')">🚪 ክፍል ለቀቅ</button>
-        </div>
-      `);
-    }
-
-    function leaveRoom(roomId) {
-      const room = state.rooms.find(r => r.id === roomId);
-      if (room && Array.isArray(room.members)) {
-        room.members = room.members.filter(m => m !== state.name);
-        saveState();
-        renderRooms();
-      }
-      closeModal();
-    }
-
-    function sendGiftInRoom(roomId) {
-      if (state.coins < 5000) { openInfo("Low Coins", "በቂ Coins የለዎትም።"); return; }
-      state.coins -= 5000;
-      state.history.unshift({ title: "Room Gift", amt: "-5K Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal();
-      openInfo("Gift Sent", "🎁 ስጦታ ተልኳል! (-5K Coins)");
     }
 
     function renderGames2() {
@@ -531,7 +912,6 @@
         <div class="box-stat" style="text-align:center;">
           <div style="font-size:42px;margin-bottom:6px;">${ico}</div>
           <div style="font-weight:900;font-size:15px;">${name}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Entertainment Game</div>
         </div>
         <button class="act-btn btn-gold" style="width:100%;" onclick="claimGameBonus('${name}')">▶ Play (+2.5K Coins)</button>
       `);
@@ -693,6 +1073,7 @@
     renderGames2();
     renderMessages();
     renderMeMenu();
+    renderFloatingMini();
   </script>
 </body>
 </html>
