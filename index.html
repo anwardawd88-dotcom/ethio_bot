@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party UI</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f111a; color: #ffffff; min-height: 100vh; padding-bottom: 74px; }
+    .header { padding: 14px 16px; background: #181c2a; border-bottom: 1px solid #262c42; font-weight: 700; }
+    .content { padding: 14px 16px; display: none; }
+    .content.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .card { background: #181c2a; border: 1px solid #262c42; border-radius: 12px; padding: 12px; }
+    .name { font-weight: 700; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: #b8c0dc; }
+    .btn { margin-top: 10px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: #3b82f6; color: #fff; font-weight: 600; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #181c2a; border-top: 1px solid #262c42; display: flex; }
+    .nav-btn { flex: 1; padding: 12px 6px; background: none; border: 0; color: #9aa3c2; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { color: #ffffff; border-top: 2px solid #3b82f6; }
+  </style>
+</head>
+<body>
+  <div class="header">Party Mini App</div>
+
+  <div id="tab-party" class="content active">
+    <div class="card">
+      <div class="name">Room #1088 — Sample Party</div>
+      <div class="meta">Sample seats with players</div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="name">Selam</div><div class="meta">Seat 1 • VIP 5 • 2.4M</div></div>
+      <div class="card"><div class="name">Dawit</div><div class="meta">Seat 2 • VIP 4 • 1.8M</div></div>
+      <div class="card"><div class="name">Hana</div><div class="meta">Seat 3 • VIP 7 • 5.1M</div></div>
+      <div class="card"><div class="name">Yonas</div><div class="meta">Seat 4 • VIP 2 • 950K</div></div>
+    </div>
+  </div>
+
+  <div id="tab-game" class="content">
+    <div class="card">
+      <div class="name">Dice</div>
+      <div class="meta" id="dice-out">Roll: -</div>
+      <button class="btn" onclick="rollDice()">Roll Dice</button>
+    </div>
+    <div class="card" style="margin-top:10px;">
+      <div class="name">Lucky Number</div>
+      <div class="meta" id="lucky-out">Number: -</div>
+      <button class="btn" onclick="pickLucky()">Pick Number</button>
+    </div>
+  </div>
+
+  <div id="tab-profile" class="content">
+    <div class="card">
+      <div class="name" id="p-name">Player</div>
+      <div class="meta">Coins: 1,000</div>
+      <div class="meta">Diamonds: 100</div>
+      <div class="meta">VIP: None</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('party', this)">Party</button>
+    <button class="nav-btn" onclick="switchTab('game', this)">Game</button>
+    <button class="nav-btn" onclick="switchTab('profile', this)">Profile</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById("p-name").textContent = u.first_name;
+      }
+    }
+    function switchTab(name, btn) {
+      document.querySelectorAll(".content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+    function rollDice() {
+      const r = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("dice-out").textContent = "Roll: " + r;
+    }
+    function pickLucky() {
+      const n = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("lucky-out").textContent = "Number: " + n;
+    }
+  </script>
+</body>
+</html>
