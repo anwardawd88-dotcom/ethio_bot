@@ -110,7 +110,7 @@
     .count-badge { background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.6); color: #fef08a; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; }
     .vr-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
 
-    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 10px 14px 8px; }
+    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 8px 14px 6px; }
 
     .gift-marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 80; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; box-shadow: 0 10px 26px rgba(0,0,0,0.45); padding: 7px 14px; }
     .gift-marquee-wrap.active { display: block; }
@@ -120,26 +120,27 @@
       100% { transform: translateX(-120%); }
     }
 
-    .host-row { display: flex; justify-content: center; margin: 6px 0 14px; }
-    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 16px; margin-bottom: 12px; }
+    .host-row { display: flex; justify-content: center; margin: 4px 0 12px; }
+    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 14px; margin-bottom: 10px; }
     .seat-item { text-align: center; cursor: pointer; }
-    .seat-circle-wrap { position: relative; width: 52px; height: 52px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
-    .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: rgba(24, 10, 52, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; }
-    .gold-mute-badge { position: absolute; right: -2px; bottom: -2px; width: 19px; height: 19px; border-radius: 50%; background: linear-gradient(135deg, #fef08a, #f59e0b); color: #241000; border: 1.5px solid #fff; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .seat-circle-wrap { width: 52px; height: 52px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: rgba(24, 10, 52, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
     .seat-sub-label { font-size: 10.5px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-id-label { font-size: 9.5px; font-weight: 800; color: #e9d5ff; }
     .seat-gift-count { font-size: 10px; font-weight: 950; color: #fde047; margin-top: 1px; }
 
-    .room-notice-box { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; border-radius: 14px; padding: 8px 11px; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
-    .rule-msg-card { background: rgba(124, 58, 237, 0.34); border: 1px solid rgba(253, 224, 71, 0.42); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; color: #fef9c3; font-size: 11.5px; line-height: 1.45; }
-    .room-chat-box { background: rgba(10, 4, 22, 0.62); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 9px; height: 105px; overflow-y: auto; font-size: 12px; }
-    .chat-send-bar { display: none; gap: 6px; padding: 8px 12px 0; background: rgba(10, 5, 22, 0.92); flex-shrink: 0; }
+    .room-notice-box { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; border-radius: 14px; padding: 7px 11px; font-size: 11.5px; font-weight: 800; margin-bottom: 7px; }
+    .rule-msg-card { background: rgba(124, 58, 237, 0.34); border: 1px solid rgba(253, 224, 71, 0.42); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; color: #fef9c3; font-size: 11px; line-height: 1.4; }
+    .room-chat-box { background: rgba(10, 4, 22, 0.62); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 8px; height: 92px; overflow-y: auto; font-size: 11.5px; }
+    .chat-send-bar { display: none; gap: 6px; padding: 6px 12px 0; background: rgba(10, 5, 22, 0.92); flex-shrink: 0; }
     .chat-send-bar.open { display: flex; }
 
-    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 18px; background: rgba(12, 6, 26, 0.94); border-top: 1px solid rgba(250, 204, 21, 0.35); flex-shrink: 0; }
-    .vr-chat-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(253, 224, 71, 0.38); background: rgba(124, 58, 237, 0.48); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .vr-gift-btn-lg { flex: 1; height: 50px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
-    .vr-game-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(250,204,21,0.5); background: rgba(124,58,237,0.55); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .four-rect-btn-lg { width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    /* MOVED HIGHER UP FROM BOTTOM SCREEN EDGE */
+    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin: 0 10px 44px; border-radius: 18px; background: rgba(14, 7, 30, 0.92); border: 1px solid rgba(250, 204, 21, 0.45); box-shadow: 0 8px 20px rgba(0,0,0,0.45); flex-shrink: 0; }
+    .vr-chat-btn-lg { height: 48px; padding: 0 11px; border-radius: 14px; border: 1px solid rgba(253, 224, 71, 0.38); background: rgba(124, 58, 237, 0.5); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+    .vr-gift-btn-lg { flex: 1; height: 48px; border-radius: 14px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
+    .vr-game-btn-lg { height: 48px; padding: 0 11px; border-radius: 14px; border: 1px solid rgba(250,204,21,0.5); background: rgba(124,58,237,0.58); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+    .four-rect-btn-lg { width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
     .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
     .floating-mini.active { display: block; }
@@ -299,8 +300,9 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "livo_live_v6_state";
+    const STORAGE_KEY = "livo_live_v7_state";
     const APP_RULES_TEXT = "📜 የ LIVO LIVE ህግ፡ እርስ በርስ መከባበር፣ ስድብና አፀያፊ ቃላት አለመጠቀም፣ የሩሙን ህግ ማክበር ግዴታ ነው።";
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
     const defaultState = {
       activeTab: "tab-party",
@@ -343,7 +345,7 @@
 
     const countries = ["All", "Ethiopia", "UAE", "Saudi Arabia", "Kenya", "USA", "UK", "Qatar"];
     const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
-    const giftTiers = [1000, 10000, 100000, 1000000, 10000000, 100000000, 500000000];
+    const giftTiers = [1000, 10000, 100000, 1000000, 10000000, 80000000, 100000000, 500000000];
     const games21 = [
       ["Jungle Hunter", "🌴", "#15803d"], ["Chubby Poko", "🐼", "#9333ea"],
       ["Golden Train", "🚂", "#d97706"], ["Greedy Cat", "🐱", "#db2777"],
@@ -414,7 +416,7 @@
 
     function openRoomSetupSheet() {
       openSheet(`
-        <div class="sheet-top"><b>🏠 ሩም ክፈት</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="sheet-top"><b>🏠 ሩም ክፈት (ID: ${state.id})</b><button class="close-x" onclick="closeModal()">✕</button></div>
         <input id="setupName" class="inp" placeholder="የሩም ስም..." />
         <input id="setupTopic" class="inp" placeholder="የሩሙ ቶፒክ..." />
         <input id="setupNotice" class="inp" placeholder="የሩሙ ማስታወቂያ (ከወንበር ስር ይታያል)..." />
@@ -431,33 +433,63 @@
       const country = document.getElementById("setupCountry").value || "Ethiopia";
       const cat = document.getElementById("setupCat").value || "Voice Chat";
       if (!name) return;
-      const roomId = "room_" + Date.now();
-      state.rooms.unshift({
+      // Room ID matches user ID
+      const roomId = "room_uid_" + String(state.id);
+      const existingIdx = state.rooms.findIndex(r => r.id === roomId);
+      const newRoom = {
         id: roomId,
-        ownerId: state.id,
+        roomCodeId: String(state.id),
+        ownerId: String(state.id),
         hostName: state.name,
+        hostOccupantId: null,
         hostGifts: 0,
-        hostMuted: false,
+        hostGiftUpdatedAt: null,
         name, topic, notice, country, cat,
         bgUrl: "", coverUrl: "", members: [],
-        seats: Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, muted: false, gifts: 0 })),
+        seats: Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, gifts: 0, giftUpdatedAt: null })),
         publicChat: [],
         personalRules: {}
-      });
+      };
+      if (existingIdx >= 0) state.rooms[existingIdx] = newRoom;
+      else state.rooms.unshift(newRoom);
       saveState(); renderRooms(); closeModal(); openVoiceStage(roomId);
     }
 
     function getActiveRoom() { return state.rooms.find(r => r.id === state.activeRoomId) || null; }
 
+    function refreshRoomGiftExpiry(room) {
+      if (!room) return;
+      const now = Date.now();
+      if (room.hostGifts && room.hostGiftUpdatedAt && (now - room.hostGiftUpdatedAt >= TWENTY_FOUR_HOURS_MS)) {
+        room.hostGifts = 0;
+        room.hostGiftUpdatedAt = null;
+      }
+      if (Array.isArray(room.seats)) {
+        room.seats.forEach(s => {
+          if (s.gifts && s.giftUpdatedAt && (now - s.giftUpdatedAt >= TWENTY_FOUR_HOURS_MS)) {
+            s.gifts = 0;
+            s.giftUpdatedAt = null;
+          }
+        });
+      }
+    }
+
+    function getDisplayedGiftValue(room, rawGifts) {
+      if (!room || !rawGifts) return 0;
+      const isOwnHome = String(room.ownerId) === String(state.id);
+      return isOwnHome ? rawGifts : 0;
+    }
+
     function openVoiceStage(roomId) {
       const room = state.rooms.find(r => r.id === roomId);
       if (!room) return;
+      refreshRoomGiftExpiry(room);
       state.activeRoomId = roomId;
       state.minimized = false;
       if (!Array.isArray(room.members)) room.members = [];
       if (!room.members.includes(state.name)) room.members.push(state.name);
       if (!Array.isArray(room.seats) || room.seats.length !== 8) {
-        room.seats = Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, muted: false, gifts: 0 }));
+        room.seats = Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null, gifts: 0, giftUpdatedAt: null }));
       }
       if (!Array.isArray(room.publicChat)) room.publicChat = [];
       if (!room.personalRules || typeof room.personalRules !== "object") room.personalRules = {};
@@ -471,7 +503,7 @@
         : "radial-gradient(circle at top, #5b21b6, #240b4c 60%, #0d041c 100%)";
 
       document.getElementById("vrCoverBox").innerHTML = room.coverUrl ? `<img src="${room.coverUrl}" alt="cover" />` : "🎙️";
-      document.getElementById("vrNameText").textContent = room.name;
+      document.getElementById("vrNameText").textContent = `${room.name} (ID:${room.roomCodeId || room.ownerId})`;
       document.getElementById("vrTopicText").textContent = room.topic;
       document.getElementById("vrMemberCount").textContent = "👤 " + room.members.length;
       document.getElementById("vrNoticeBox").textContent = "📢 " + room.notice;
@@ -480,46 +512,69 @@
     }
 
     function render9Seats(room) {
-      const hostMuteIcon = room.hostMuted ? "🔇" : "🎤";
-      const hGifts = room.hostGifts || 0;
+      refreshRoomGiftExpiry(room);
+      const hostHasUser = Boolean(room.hostOccupantId);
+      const hostDisplayName = hostHasUser ? room.hostName : "Host (Empty)";
+      const hostDisplayId = hostHasUser ? `ID: ${room.hostOccupantId}` : `Owner ID: ${room.ownerId}`;
+      const hGifts = getDisplayedGiftValue(room, room.hostGifts || 0);
+
       document.getElementById("hostRow").innerHTML = `
         <div class="seat-item" onclick="handleHostTap()">
-          <div class="seat-circle-wrap" style="width:60px;height:60px;">
-            <div class="seat-circle-in">👑</div>
-            <div class="gold-mute-badge" onclick="event.stopPropagation();toggleHostMute()">${hostMuteIcon}</div>
+          <div class="seat-circle-wrap" style="width:58px;height:58px;">
+            <div class="seat-circle-in">${hostHasUser ? "👑" : "🪑"}</div>
           </div>
-          <div class="seat-sub-label">Host • ${room.hostName || "Owner"}</div>
+          <div class="seat-sub-label">${hostDisplayName}</div>
+          <div class="seat-id-label">${hostDisplayId}</div>
           <div class="seat-gift-count">🎁 ${fmt(hGifts)}</div>
         </div>
       `;
 
       document.getElementById("seatsGrid8").innerHTML = room.seats.map((s, idx) => {
         const seatNum = idx + 1;
-        const isOccupied = Boolean(s.occupant);
+        const isOccupied = Boolean(s.occupantId);
         const label = isOccupied ? s.occupant : String(seatNum);
+        const idLine = isOccupied ? `ID: ${s.occupantId}` : "";
         const icon = isOccupied ? "🙂" : "🪑";
-        const micGlyph = s.muted ? "🔇" : "🎤";
-        const gCount = s.gifts || 0;
+        const gCount = getDisplayedGiftValue(room, s.gifts || 0);
         return `
           <div class="seat-item" onclick="handleSeatTap(${idx})">
             <div class="seat-circle-wrap">
               <div class="seat-circle-in">${icon}</div>
-              <div class="gold-mute-badge" onclick="event.stopPropagation();toggleSeatMute(${idx})">${micGlyph}</div>
             </div>
             <div class="seat-sub-label">${label}</div>
+            <div class="seat-id-label">${idLine}</div>
             <div class="seat-gift-count">🎁 ${fmt(gCount)}</div>
           </div>
         `;
       }).join("");
     }
 
+    function clearUserFromAllPositions(room) {
+      if (String(room.hostOccupantId) === String(state.id)) {
+        room.hostOccupantId = null;
+      }
+      room.seats.forEach(s => {
+        if (String(s.occupantId) === String(state.id)) {
+          s.occupant = null;
+          s.occupantId = null;
+        }
+      });
+    }
+
     function handleHostTap() {
       const room = getActiveRoom(); if (!room) return;
-      if (room.ownerId !== state.id) {
+      if (String(room.ownerId) !== String(state.id)) {
         openInfo("Host Restricted", "Host ወንበር የሩሙ ባለቤት (Owner) ብቻ ነው የሚይዘው። ከታች ካሉት ወንበሮች (1–8) ይምረጡ።");
         return;
       }
-      room.seats.forEach(s => { if (s.occupant === state.name) s.occupant = null; });
+      // Toggle host seat for owner so owner can step down into any seat 1-8
+      if (String(room.hostOccupantId) === String(state.id)) {
+        room.hostOccupantId = null;
+      } else {
+        clearUserFromAllPositions(room);
+        room.hostOccupantId = String(state.id);
+        room.hostName = state.name;
+      }
       saveState(); render9Seats(room);
     }
 
@@ -527,31 +582,15 @@
       const room = getActiveRoom(); if (!room) return;
       const targetSeat = room.seats[idx];
 
-      // If already sitting on this seat, stand up
-      if (targetSeat.occupant === state.name) {
-        targetSeat.occupant = null;
-        saveState(); render9Seats(room);
-        return;
+      // Always vacate host if currently sitting on host, and vacate any other seat
+      const wasOnThisSeat = String(targetSeat.occupantId) === String(state.id);
+      clearUserFromAllPositions(room);
+
+      if (!wasOnThisSeat) {
+        targetSeat.occupant = state.name;
+        targetSeat.occupantId = String(state.id);
       }
 
-      // Remove user from any other seat first so moving 1 -> 2 clears 1
-      room.seats.forEach(s => {
-        if (s.occupant === state.name) s.occupant = null;
-      });
-
-      targetSeat.occupant = state.name;
-      saveState(); render9Seats(room);
-    }
-
-    function toggleHostMute() {
-      const room = getActiveRoom(); if (!room) return;
-      room.hostMuted = !room.hostMuted;
-      saveState(); render9Seats(room);
-    }
-
-    function toggleSeatMute(idx) {
-      const room = getActiveRoom(); if (!room) return;
-      room.seats[idx].muted = !room.seats[idx].muted;
       saveState(); render9Seats(room);
     }
 
@@ -559,7 +598,7 @@
       const box = document.getElementById("vrChatBox");
       const myRule = room.personalRules && room.personalRules[state.id];
       const ruleHtml = myRule ? `<div class="rule-msg-card"><b>System:</b> ${myRule}</div>` : "";
-      const chatHtml = room.publicChat.map(m => `<div style="margin-bottom:5px;"><b>${m.sender}:</b> ${m.text}</div>`).join("");
+      const chatHtml = room.publicChat.map(m => `<div style="margin-bottom:4px;"><b>${m.sender}:</b> ${m.text}</div>`).join("");
       box.innerHTML = ruleHtml + chatHtml;
       box.scrollTop = box.scrollHeight;
     }
@@ -575,15 +614,18 @@
       const inp = document.getElementById("vrChatInput");
       const txt = (inp.value || "").trim();
       if (!room || !txt) return;
-      room.publicChat.push({ sender: state.name, text: txt });
+      room.publicChat.push({ sender: `${state.name} (ID:${state.id})`, text: txt });
       inp.value = ""; saveState(); renderRoomChat(room);
     }
 
     function getSeatedRecipients(room) {
-      const list = [{ key: "host", label: `Host • ${room.hostName || "Owner"}` }];
+      const list = [];
+      if (room.hostOccupantId) {
+        list.push({ key: "host", label: `Host • ${room.hostName} (ID:${room.hostOccupantId})` });
+      }
       room.seats.forEach((s, idx) => {
-        if (s.occupant) {
-          list.push({ key: `seat_${idx}`, label: `Seat ${idx + 1} • ${s.occupant}` });
+        if (s.occupantId) {
+          list.push({ key: `seat_${idx}`, label: `Seat ${idx + 1} • ${s.occupant} (ID:${s.occupantId})` });
         }
       });
       return list;
@@ -593,7 +635,7 @@
       const room = getActiveRoom(); if (!room) return;
       const recipients = getSeatedRecipients(room);
       if (!recipients.length) {
-        openInfo("No Seated User", "ወንበር ላይ ያለ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
+        openInfo("No Seated User", "ወንበር ላይ የተቀመጠ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
         return;
       }
       openSheet(`
@@ -612,9 +654,14 @@
       const room = getActiveRoom(); if (!room) return;
       const targetKey = document.getElementById("giftRecipient").value;
 
-      if (targetKey !== "host") {
+      if (targetKey === "host") {
+        if (!room.hostOccupantId) {
+          openInfo("Not on Seat", "በ Host ወንበር ላይ ሰው ስለሌለ ጊፍት መቀበል አይችልም።");
+          return;
+        }
+      } else {
         const sIdx = parseInt(targetKey.replace("seat_", ""), 10);
-        if (!room.seats[sIdx] || !room.seats[sIdx].occupant) {
+        if (!room.seats[sIdx] || !room.seats[sIdx].occupantId) {
           openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
           return;
         }
@@ -628,12 +675,16 @@
         state.coins -= amt;
       }
 
-      let targetLabel = room.hostName || "Host";
+      const now = Date.now();
+      let targetLabel = "";
       if (targetKey === "host") {
         room.hostGifts = (room.hostGifts || 0) + amt;
+        room.hostGiftUpdatedAt = now;
+        targetLabel = room.hostName;
       } else {
         const sIdx = parseInt(targetKey.replace("seat_", ""), 10);
         room.seats[sIdx].gifts = (room.seats[sIdx].gifts || 0) + amt;
+        room.seats[sIdx].giftUpdatedAt = now;
         targetLabel = room.seats[sIdx].occupant;
       }
 
@@ -723,7 +774,7 @@
       const room = getActiveRoom();
       if (room) {
         if (Array.isArray(room.members)) room.members = room.members.filter(m => m !== state.name);
-        room.seats.forEach(s => { if (s.occupant === state.name) s.occupant = null; });
+        clearUserFromAllPositions(room);
       }
       state.activeRoomId = null; state.minimized = false; saveState(); closeModal();
       document.getElementById("voiceStage").classList.remove("open"); renderFloatingMini(); renderRooms();
@@ -814,11 +865,11 @@
         const thumb = r.coverUrl ? `<img src="${r.coverUrl}" alt="r" />` : "🎙️";
         return `
           <div class="room-card ${isViral ? "viral" : ""}">
-            <div class="frame-ring"><div class="room-thumb">${thumb}</div><div class="lv-tag">LV.1</div></div>
+            <div class="frame-ring"><div class="room-thumb">${thumb}</div><div class="lv-tag">ID:${r.roomCodeId || r.ownerId}</div></div>
             <div class="room-info">
               <div class="room-top"><div class="room-title">${r.name}</div><span class="cat-pill">${r.cat}</span>${isViral ? `<span class="viral-pill">🔥 VIRAL</span>` : ""}</div>
               <div class="room-sub">🌍 ${r.country} • ${r.topic || ""}</div>
-              <div class="room-foot"><span>👥 ${count} ሰዎች</span></div>
+              <div class="room-foot"><span>👥 ${count} ሰዎች • Room/User ID: ${r.roomCodeId || r.ownerId}</span></div>
             </div>
             <button class="enter-btn" onclick="openVoiceStage('${r.id}')">Enter</button>
           </div>
