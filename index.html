@@ -159,6 +159,130 @@
     .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
     .nav-item.active { color: var(--purple); background: #f5f0ff; }
     .nav-item span:first-child { font-size: 18px; }
+  
+    /* GOLDEN ROOSTER GIFT ANIMATION */
+    .rooster-gift-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.34), rgba(18, 7, 38, 0.86));
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .rooster-gift-overlay.active {
+      display: flex;
+      animation: roosterFade 3.4s ease forwards;
+    }
+    @keyframes roosterFade {
+      0% { opacity: 0; }
+      12% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .rooster-stage-card {
+      position: relative;
+      width: 250px;
+      height: 310px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 25%, #fef08a 0%, #f59e0b 42%, #451a03 100%);
+      border: 2.5px solid #fef08a;
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.8), 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 12px;
+      overflow: hidden;
+    }
+    .rooster-halo {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      top: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.75) 0%, rgba(245, 158, 11, 0.15) 65%, transparent 75%);
+      animation: haloPulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes haloPulse {
+      from { transform: scale(0.9); opacity: 0.7; }
+      to { transform: scale(1.15); opacity: 1; }
+    }
+    .rooster-bird-wrap {
+      position: relative;
+      z-index: 3;
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: roosterFlapRise 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes roosterFlapRise {
+      0% { transform: translateY(6px) scale(0.96) rotate(-2deg); }
+      50% { transform: translateY(-6px) scale(1.06) rotate(2deg); }
+      100% { transform: translateY(-2px) scale(1.03) rotate(-1deg); }
+    }
+    .rooster-wing-left, .rooster-wing-right {
+      font-size: 38px;
+      filter: drop-shadow(0 0 10px #fde047);
+    }
+    .rooster-wing-left {
+      transform-origin: right center;
+      animation: wingLeftFlap 0.45s ease-in-out infinite alternate;
+      margin-right: -8px;
+    }
+    .rooster-wing-right {
+      transform-origin: left center;
+      animation: wingRightFlap 0.45s ease-in-out infinite alternate;
+      margin-left: -8px;
+    }
+    @keyframes wingLeftFlap {
+      from { transform: rotate(12deg) scaleX(0.9); }
+      to { transform: rotate(-28deg) scaleX(1.15); }
+    }
+    @keyframes wingRightFlap {
+      from { transform: rotate(-12deg) scaleX(0.9); }
+      to { transform: rotate(28deg) scaleX(1.15); }
+    }
+    .rooster-core-icon {
+      font-size: 74px;
+      filter: drop-shadow(0 6px 14px rgba(120, 53, 15, 0.85));
+    }
+    .rooster-eggs-pile {
+      position: relative;
+      z-index: 2;
+      font-size: 24px;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    }
+    .rooster-caption-box {
+      position: relative;
+      z-index: 4;
+      background: rgba(24, 10, 4, 0.86);
+      border: 1.5px solid #fde047;
+      border-radius: 16px;
+      padding: 7px 12px;
+      text-align: center;
+      color: #fef08a;
+      width: 100%;
+    }
+    .rooster-sparkle {
+      position: absolute;
+      color: #fef9c3;
+      font-size: 16px;
+      animation: sparkleFloat 1.3s ease-out infinite;
+      z-index: 4;
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+      50% { opacity: 1; transform: translateY(-8px) scale(1.2); }
+      100% { transform: translateY(-24px) scale(0.6); opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -370,6 +494,21 @@
       ["🛡️", "Guardian"], ["❓", "Help & Feedback"], ["🎧", "Customer Service"],
       ["⚙️", "Settings"]
     ];
+
+    
+    function triggerGoldenRoosterAnimation(senderName, targetName, amtFormatted) {
+      const overlay = document.getElementById("goldenRoosterOverlay");
+      const cap = document.getElementById("roosterCaptionText");
+      if (!overlay || !cap) return;
+      cap.innerHTML = `<div style="font-size:12.5px;font-weight:950;">🐓 ${senderName} ➔ ${targetName}</div><div style="font-size:15px;font-weight:950;color:#fff;">🎁 ${amtFormatted}</div>`;
+      overlay.classList.remove("active");
+      void overlay.offsetWidth;
+      overlay.classList.add("active");
+      clearTimeout(window._roosterTimer);
+      window._roosterTimer = setTimeout(() => {
+        overlay.classList.remove("active");
+      }, 3400);
+    }
 
     function triggerGiftMarquee(msg) {
       const wrap = document.getElementById("giftMarquee");
@@ -1009,5 +1148,23 @@
 
     renderTopbar(); syncMeUI(); renderFilters(); renderRooms(); renderGames2(); renderMessages(); renderMeMenu(); renderFloatingMini();
   </script>
+
+  <div id="goldenRoosterOverlay" class="rooster-gift-overlay">
+    <div class="rooster-stage-card">
+      <div class="rooster-halo"></div>
+      <span class="rooster-sparkle" style="top:18px;left:24px;animation-delay:0s;">✦</span>
+      <span class="rooster-sparkle" style="top:36px;right:26px;animation-delay:0.35s;">✨</span>
+      <span class="rooster-sparkle" style="bottom:86px;left:20px;animation-delay:0.65s;">✦</span>
+      <span class="rooster-sparkle" style="bottom:94px;right:22px;animation-delay:0.2s;">✨</span>
+      <div class="rooster-bird-wrap">
+        <span class="rooster-wing-left">🪽</span>
+        <span class="rooster-core-icon">🐓</span>
+        <span class="rooster-wing-right">🪽</span>
+      </div>
+      <div class="rooster-eggs-pile">🥚✨🥚✨🥚</div>
+      <div class="rooster-caption-box" id="roosterCaptionText">👑 GOLDEN ROOSTER GIFT</div>
+    </div>
+  </div>
+
 </body>
 </html>
