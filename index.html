@@ -54,7 +54,6 @@
     .empty-box b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
 
     .room-card { display: flex; gap: 11px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .room-card.viral { border-color: #f59e0b; box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16); }
     .frame-ring { position: relative; width: 60px; height: 60px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
     .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; overflow: hidden; }
     .room-thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -63,7 +62,6 @@
     .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
     .room-title { font-size: 14px; font-weight: 900; }
     .cat-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #f3e8ff; color: var(--purple); }
-    .viral-pill { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #b45309; }
     .room-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
     .room-foot { font-size: 11px; font-weight: 800; color: #b45309; }
     .enter-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
@@ -79,13 +77,12 @@
     .m-av { width: 44px; height: 44px; border-radius: 14px; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
 
     .me-head { display: flex; align-items: center; gap: 12px; }
-    .me-photo { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
+    .me-photo { width: 64px; height: 64px; border-radius: 50%; padding: 3px; flex-shrink: 0; }
     .me-photo-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
     .vip-badge { display: inline-block; background: var(--grad-gold); color: #1b0f00; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
     .social-4 { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; background: var(--surface-soft); border-radius: 14px; padding: 10px 4px; margin-top: 12px; border: 1px solid var(--line); }
     .social-4 b { display: block; font-size: 14px; font-weight: 900; }
     .social-4 span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .kok-banner { background: linear-gradient(135deg, #3b0764, #701a75, #b45309); color: #fff; border-radius: 18px; padding: 13px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1px solid rgba(253,224,71,0.5); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .act-btn { border: none; border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 900; cursor: pointer; }
@@ -97,50 +94,64 @@
     .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
     .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    /* ROOM STAGE INSPIRED BY REFERENCE SCREENSHOT */
-    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; background: radial-gradient(circle at 50% 18%, #261447 0%, #100822 52%, #070311 100%); background-size: cover; background-position: center; color: #fff; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .av-frame { position: relative; border-radius: 50%; padding: 3px; display: inline-flex; align-items: center; justify-content: center; }
+    .av-frame.frame-gold { background: linear-gradient(135deg, #fef08a, #f59e0b, #ea580c); box-shadow: 0 0 12px rgba(245, 158, 11, 0.5); }
+    .av-frame.frame-neon { background: linear-gradient(135deg, #a855f7, #ec4899, #f43f5e); box-shadow: 0 0 12px rgba(236, 72, 153, 0.5); }
+    .av-frame.frame-blue { background: linear-gradient(135deg, #38bdf8, #2563eb, #06b6d4); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
+    .av-frame.frame-royal { background: linear-gradient(135deg, #fde047, #f59e0b, #9333ea); box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
+    .av-frame.frame-default { background: linear-gradient(135deg, #94a3b8, #64748b); }
+    .frame-card { border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; background: var(--surface-soft); }
+    .frame-card.selected { border-color: var(--purple); background: #f3e8ff; }
+
+    /* FULL SCREEN VOICE STAGE: ONLY SHOWN WHEN INSIDE A ROOM */
+    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; background: radial-gradient(circle at 50% 18%, #261447 0%, #100822 52%, #070311 100%); background-size: cover; background-position: center; color: #fff; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .voice-stage.open { display: flex; }
 
-    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(14, 8, 28, 0.72); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(14, 8, 28, 0.75); border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; }
     .vr-pill-box { display: flex; align-items: center; gap: 9px; background: rgba(58, 28, 106, 0.65); border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 22px; padding: 5px 12px 5px 6px; min-width: 0; }
-    .vr-cover { width: 38px; height: 38px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #38bdf8, #a855f7, #f59e0b); flex-shrink: 0; }
+    .vr-cover { width: 38px; height: 38px; border-radius: 50%; padding: 2px; background: var(--grad-gold); flex-shrink: 0; }
     .vr-cover-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 15px; }
     .vr-cover-in img { width: 100%; height: 100%; object-fit: cover; }
     .vr-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .count-badge { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; }
     .vr-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.12); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
 
-    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 8px 14px 6px; }
+    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 10px 14px 8px; }
 
-    .gift-marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 80; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; box-shadow: 0 10px 26px rgba(0,0,0,0.45); padding: 7px 14px; }
-    .gift-marquee-wrap.active { display: block; }
-    .gift-marquee-text { display: inline-block; white-space: nowrap; color: #fff; font-size: 12.5px; font-weight: 950; animation: slideAcross 3.2s linear forwards; }
-    @keyframes slideAcross {
-      0% { transform: translateX(100vw); }
-      100% { transform: translateX(-120%); }
-    }
-
-    .host-row { display: flex; justify-content: center; margin: 6px 0 12px; }
-    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10px; row-gap: 12px; margin-bottom: 10px; }
+    .host-row { display: flex; justify-content: center; margin: 6px 0 14px; }
+    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 16px; margin-bottom: 12px; }
     .seat-item { text-align: center; cursor: pointer; }
-    .seat-circle-wrap { width: 52px; height: 52px; margin: 0 auto 3px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #facc15, #6366f1, #ec4899); box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
+    .seat-circle-wrap { width: 54px; height: 54px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #facc15, #6366f1, #ec4899); box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
     .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at top, #1d4ed8, #0f172a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
-    .seat-sub-label { font-size: 10.5px; font-weight: 800; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .seat-id-label { font-size: 9px; font-weight: 800; color: #93c5fd; }
+    .seat-sub-label { font-size: 11px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-id-label { font-size: 9.5px; font-weight: 800; color: #93c5fd; }
     .seat-gift-count { font-size: 10px; font-weight: 950; color: #fde047; margin-top: 1px; }
 
-    .room-notice-box { background: rgba(124, 58, 237, 0.2); border: 1px solid rgba(192, 132, 252, 0.35); color: #e9d5ff; border-radius: 12px; padding: 6px 10px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
-    .rule-msg-card { background: rgba(88, 28, 135, 0.42); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; color: #fef08a; font-size: 11px; line-height: 1.38; }
-    .room-chat-box { background: rgba(8, 5, 18, 0.68); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 8px; height: 84px; overflow-y: auto; font-size: 11.5px; }
+    .room-notice-box { background: rgba(124, 58, 237, 0.22); border: 1px solid rgba(192, 132, 252, 0.35); color: #e9d5ff; border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; margin-bottom: 7px; }
+    .rule-msg-card { background: rgba(88, 28, 135, 0.45); border: 1px solid rgba(250, 204, 21, 0.38); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; color: #fef08a; font-size: 11px; line-height: 1.4; }
+    .room-chat-box { background: rgba(8, 5, 18, 0.68); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 8px; height: 86px; overflow-y: auto; font-size: 11.5px; }
     .chat-send-bar { display: none; gap: 6px; padding: 6px 12px 0; background: rgba(10, 5, 22, 0.94); flex-shrink: 0; }
     .chat-send-bar.open { display: flex; }
 
-    /* LOWER BAR WITH CHAT, GIFT, GAME, MENU */
-    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 18px; background: rgba(12, 7, 24, 0.94); border-top: 1px solid rgba(250, 204, 21, 0.3); flex-shrink: 0; }
-    .vr-chat-btn-lg { height: 48px; padding: 0 11px; border-radius: 15px; border: 1px solid rgba(147, 197, 253, 0.4); background: rgba(37, 99, 235, 0.35); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
-    .vr-gift-btn-lg { flex: 1; height: 48px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
-    .vr-game-btn-lg { height: 48px; padding: 0 11px; border-radius: 15px; border: 1px solid rgba(250,204,21,0.5); background: rgba(147, 51, 234, 0.45); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
-    .four-rect-btn-lg { width: 48px; height: 48px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    /* INSIDE-ROOM ACTION BAR LIFTED ABOVE BOTTOM EDGE */
+    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin: 0 10px 26px; border-radius: 18px; background: rgba(14, 7, 30, 0.94); border: 1px solid rgba(250, 204, 21, 0.5); box-shadow: 0 8px 20px rgba(0,0,0,0.45); flex-shrink: 0; }
+    .vr-chat-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(147, 197, 253, 0.4); background: rgba(37, 99, 235, 0.35); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+    .vr-gift-btn-lg { flex: 1; height: 50px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
+    .vr-game-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(250,204,21,0.5); background: rgba(147, 51, 234, 0.45); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+    .four-rect-btn-lg { width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+    .gift-marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 85; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; padding: 7px 14px; }
+    .gift-marquee-wrap.active { display: block; }
+    .gift-marquee-text { display: inline-block; white-space: nowrap; color: #fff; font-size: 12.5px; font-weight: 950; animation: slideAcross 3.2s linear forwards; }
+    @keyframes slideAcross { 0% { transform: translateX(100vw); } 100% { transform: translateX(-120%); } }
+
+    .rooster-gift-overlay { display: none; position: fixed; inset: 0; z-index: 95; background: radial-gradient(circle at center, rgba(245, 158, 11, 0.34), rgba(18, 7, 38, 0.86)); align-items: center; justify-content: center; pointer-events: none; }
+    .rooster-gift-overlay.active { display: flex; animation: roosterFade 3.2s ease forwards; }
+    @keyframes roosterFade { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+    .rooster-stage-card { width: 240px; height: 290px; border-radius: 26px; background: radial-gradient(circle at 50% 25%, #fef08a 0%, #f59e0b 45%, #451a03 100%); border: 2.5px solid #fef08a; box-shadow: 0 0 38px rgba(250, 204, 21, 0.75); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 12px; }
+    .rooster-core-icon { font-size: 74px; animation: roosterBounce 0.9s ease-in-out infinite alternate; }
+    @keyframes roosterBounce { from { transform: scale(0.95) translateY(3px); } to { transform: scale(1.08) translateY(-6px); } }
+    .rooster-caption-box { background: rgba(24, 10, 4, 0.88); border: 1.5px solid #fde047; border-radius: 14px; padding: 7px 10px; text-align: center; color: #fef08a; width: 100%; }
 
     .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
     .floating-mini.active { display: block; }
@@ -148,10 +159,9 @@
     .floating-inner img { width: 100%; height: 100%; object-fit: cover; }
     @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 75; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
-    .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; animation: slideUp .22s ease; }
-    @keyframes slideUp { from { transform: translateY(40px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+    .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .close-x { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; font-weight: 900; cursor: pointer; }
 
@@ -159,220 +169,6 @@
     .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
     .nav-item.active { color: var(--purple); background: #f5f0ff; }
     .nav-item span:first-child { font-size: 18px; }
-  
-    /* GOLDEN ROOSTER GIFT ANIMATION */
-    .rooster-gift-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.34), rgba(18, 7, 38, 0.86));
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .rooster-gift-overlay.active {
-      display: flex;
-      animation: roosterFade 3.4s ease forwards;
-    }
-    @keyframes roosterFade {
-      0% { opacity: 0; }
-      12% { opacity: 1; }
-      82% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    .rooster-stage-card {
-      position: relative;
-      width: 250px;
-      height: 310px;
-      border-radius: 28px;
-      background: radial-gradient(circle at 50% 25%, #fef08a 0%, #f59e0b 42%, #451a03 100%);
-      border: 2.5px solid #fef08a;
-      box-shadow: 0 0 42px rgba(250, 204, 21, 0.8), 0 18px 40px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 12px;
-      overflow: hidden;
-    }
-    .rooster-halo {
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      top: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.75) 0%, rgba(245, 158, 11, 0.15) 65%, transparent 75%);
-      animation: haloPulse 1.1s ease-in-out infinite alternate;
-    }
-    @keyframes haloPulse {
-      from { transform: scale(0.9); opacity: 0.7; }
-      to { transform: scale(1.15); opacity: 1; }
-    }
-    .rooster-bird-wrap {
-      position: relative;
-      z-index: 3;
-      margin-top: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: roosterFlapRise 1.6s ease-in-out infinite alternate;
-    }
-    @keyframes roosterFlapRise {
-      0% { transform: translateY(6px) scale(0.96) rotate(-2deg); }
-      50% { transform: translateY(-6px) scale(1.06) rotate(2deg); }
-      100% { transform: translateY(-2px) scale(1.03) rotate(-1deg); }
-    }
-    .rooster-wing-left, .rooster-wing-right {
-      font-size: 38px;
-      filter: drop-shadow(0 0 10px #fde047);
-    }
-    .rooster-wing-left {
-      transform-origin: right center;
-      animation: wingLeftFlap 0.45s ease-in-out infinite alternate;
-      margin-right: -8px;
-    }
-    .rooster-wing-right {
-      transform-origin: left center;
-      animation: wingRightFlap 0.45s ease-in-out infinite alternate;
-      margin-left: -8px;
-    }
-    @keyframes wingLeftFlap {
-      from { transform: rotate(12deg) scaleX(0.9); }
-      to { transform: rotate(-28deg) scaleX(1.15); }
-    }
-    @keyframes wingRightFlap {
-      from { transform: rotate(-12deg) scaleX(0.9); }
-      to { transform: rotate(28deg) scaleX(1.15); }
-    }
-    .rooster-core-icon {
-      font-size: 74px;
-      filter: drop-shadow(0 6px 14px rgba(120, 53, 15, 0.85));
-    }
-    .rooster-eggs-pile {
-      position: relative;
-      z-index: 2;
-      font-size: 24px;
-      letter-spacing: 2px;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-    }
-    .rooster-caption-box {
-      position: relative;
-      z-index: 4;
-      background: rgba(24, 10, 4, 0.86);
-      border: 1.5px solid #fde047;
-      border-radius: 16px;
-      padding: 7px 12px;
-      text-align: center;
-      color: #fef08a;
-      width: 100%;
-    }
-    .rooster-sparkle {
-      position: absolute;
-      color: #fef9c3;
-      font-size: 16px;
-      animation: sparkleFloat 1.3s ease-out infinite;
-      z-index: 4;
-    }
-    @keyframes sparkleFloat {
-      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
-      50% { opacity: 1; transform: translateY(-8px) scale(1.2); }
-      100% { transform: translateY(-24px) scale(0.6); opacity: 0; }
-    }
-
-  
-    /* CHAPTER 2: MIC MUTE, ROOM RANKING & GIFT CATEGORIES */
-    .mic-toggle-btn {
-      height: 48px;
-      padding: 0 11px;
-      border-radius: 15px;
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      background: rgba(14, 165, 233, 0.25);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .mic-toggle-btn.muted {
-      border-color: rgba(248, 113, 113, 0.7);
-      background: rgba(220, 38, 38, 0.35);
-      color: #fecaca;
-    }
-    .seat-mic-status {
-      font-size: 9.5px;
-      font-weight: 900;
-      color: #86efac;
-      margin-top: 1px;
-    }
-    .seat-mic-status.muted {
-      color: #fca5a5;
-    }
-    .room-rank-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.32);
-      border-radius: 12px;
-      padding: 6px 10px;
-      margin-bottom: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #fde047;
-    }
-    .gift-cat-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .gift-cat-row::-webkit-scrollbar { display: none; }
-    .gcat-chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .gcat-chip.active {
-      background: var(--grad-brand);
-      color: #fff;
-      border-color: transparent;
-    }
-    .gift-item-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 6px;
-      text-align: center;
-      background: var(--surface-soft);
-      cursor: pointer;
-    }
-    .gift-item-card.selected {
-      border-color: #f59e0b;
-      background: #fef3c7;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
-    }
-
-  
-    /* CHAPTER 3: WALLET CASH, RANKING & ADMIN PANEL */
-    .wallet-sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .wsub-btn { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 12px; padding: 8px 6px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
-    .wsub-btn.active { background: var(--grad-brand); color: #fff; border-color: transparent; }
-    .rank-row-card { display: flex; align-items: center; justify-content: space-between; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 12px; font-weight: 800; }
-
   </style>
 </head>
 <body>
@@ -383,25 +179,6 @@
   </div>
 
   <section id="tab-party" class="page active">
-    
-    <div class="card" id="anuBannerCard" style="background:linear-gradient(135deg,#2e1065,#701a75,#b45309);color:#fff;border:1px solid rgba(253,224,71,0.5);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div>
-          <div style="font-size:13.5px;font-weight:950;">📢 ANU PARTY • Agency & Event Banner</div>
-          <div style="font-size:11px;color:#fef08a;margin-top:2px;">Voice Rooms, Gifts, Ranking & VIP Events</div>
-        </div>
-        <button class="act-btn btn-gold" onclick="openInfo('Agency & Event Banner','🎙️ Join ANU PARTY Voice Rooms, build your Agency & Hosts, send Gifts, and climb Daily/Weekly Rankings!')">Details</button>
-      </div>
-    </div>
-    <div class="row-scroll" id="homeSectionBar" style="margin-bottom:10px;">
-      <div class="chip active" data-hsec="Popular" onclick="setHomeSection('Popular', this)">🔥 Popular</div>
-      <div class="chip" data-hsec="Mine" onclick="setHomeSection('Mine', this)">🎙️ Mine</div>
-      <div class="chip" data-hsec="Room" onclick="setHomeSection('Room', this)">🔊 Room</div>
-      <div class="chip" data-hsec="Ranking" onclick="setHomeSection('Ranking', this)">🏆 Ranking</div>
-      <div class="chip" data-hsec="CP" onclick="setHomeSection('CP', this)">💑 CP</div>
-    </div>
-    <div id="homeExtraPanel" style="margin-bottom:10px;"></div>
-
     <div class="section-title"><span>🌍 Country Filters</span></div>
     <div class="row-scroll" id="countryBar" style="margin-bottom:10px;"></div>
     <div class="section-title"><span>🔥 Room Categories</span></div>
@@ -422,11 +199,13 @@
   <section id="tab-me" class="page">
     <div class="card">
       <div class="me-head">
-        <div class="me-photo"><div class="me-photo-in" id="meAvatar">A</div></div>
+        <div class="me-photo av-frame frame-gold" id="meFrameWrap" onclick="openAvatarFramePicker()" style="cursor:pointer;">
+          <div class="me-photo-in" id="meAvatar">A</div>
+        </div>
         <div style="flex:1;">
           <div style="font-size:16px;font-weight:900;" id="meName">Anu VIP</div>
           <div style="font-size:12px;color:var(--muted);">ID: <span id="meId">0</span> • <span id="meCountry">Ethiopia</span></div>
-          <span class="vip-badge" id="meVip">👑 VIP 6 • LV.18</span>
+          <span class="vip-badge">👑 VIP 6 • LV.18</span>
         </div>
         <button class="act-btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
       </div>
@@ -436,14 +215,6 @@
         <div onclick="openInfo('Followers','❤️ Followers: 2.4K')"><b>2.4K</b><span>Followers</span></div>
         <div onclick="openInfo('Visitors','👁️ Visitors: 6.1K')"><b>6.1K</b><span>Visitors</span></div>
       </div>
-    </div>
-
-    <div class="kok-banner" onclick="openInfo('King of Kings','👑 King of Kings Leaderboard')">
-      <div>
-        <b style="font-size:13.5px;">👑 KING OF KINGS</b>
-        <div style="font-size:11px;color:#fef08a;">Special Frame & Honor Badge</div>
-      </div>
-      <span style="font-weight:900;font-size:12px;">VIEW ▸</span>
     </div>
 
     <div class="card">
@@ -469,13 +240,21 @@
     </div>
 
     <div class="card">
-      <div class="section-title"><span>✨ Club, Center & Tools</span></div>
+      <div class="section-title"><span>✨ Tools & Avatar Frame</span></div>
       <div class="grid-3" id="meMenuGrid"></div>
     </div>
   </section>
 
   <div id="giftMarquee" class="gift-marquee-wrap">
     <div id="giftMarqueeText" class="gift-marquee-text"></div>
+  </div>
+
+  <div id="goldenRoosterOverlay" class="rooster-gift-overlay">
+    <div class="rooster-stage-card">
+      <div class="rooster-core-icon">🐓</div>
+      <div style="font-size:22px;">🥚✨🥚✨🥚</div>
+      <div class="rooster-caption-box" id="roosterCaptionText">GOLDEN ROOSTER</div>
+    </div>
   </div>
 
   <!-- VOICE STAGE -->
@@ -497,8 +276,7 @@
     <div class="vr-scroll-body">
       <div class="host-row" id="hostRow"></div>
       <div class="seats-grid-8" id="seatsGrid8"></div>
-      <div class="room-rank-strip" id="vrRoomRankStrip"><span>🏆 Room Rank #1</span><span id="vrRoomTopEarner">💎 0</span></div>
-      <div class="room-notice-box" id="vrNoticeBox" onclick="openRoomNoticeEditor()" style="cursor:pointer;">📢 Announcement...</div>
+      <div class="room-notice-box" id="vrNoticeBox">📢 Announcement...</div>
       <div class="room-chat-box" id="vrChatBox"></div>
     </div>
 
@@ -509,7 +287,6 @@
 
     <div class="vr-room-bar">
       <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()"><span>💬</span><span>Chat</span></button>
-      <button class="mic-toggle-btn" id="vrMicBtn" onclick="toggleSelfMicMute()"><span>🎙️</span><span>Mic</span></button>
       <button class="vr-gift-btn-lg" onclick="openGiftPicker()">🎁 GIFT</button>
       <button class="vr-game-btn-lg" onclick="openRoomGamesModal()"><span>🎮</span><span>Game</span></button>
       <button class="four-rect-btn-lg" onclick="openRoomEditMenu()">⊞</button>
@@ -535,8 +312,9 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "livo_live_v8_state";
+    const STORAGE_KEY = "livo_live_clean_v1";
     const APP_RULES_TEXT = "📜 የ LIVO LIVE ህግ፡ እርስ በርስ መከባበር፣ ስድብና አፀያፊ ቃላት አለመጠቀም፣ የሩሙን ህግ ማክበር ግዴታ ነው።";
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
     const defaultState = {
       activeTab: "tab-party",
@@ -545,6 +323,7 @@
       id: "0",
       country: "All",
       category: "Popular",
+      avatarFrame: "frame-gold",
       coins: Infinity,
       gems: 85000,
       agentCoins: 500000,
@@ -580,6 +359,13 @@
     const countries = ["All", "Ethiopia", "UAE", "Saudi Arabia", "Kenya", "USA", "UK", "Qatar"];
     const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
     const giftTiers = [1000, 10000, 100000, 1000000, 10000000, 80000000, 100000000, 500000000];
+    const avatarFrames = [
+      { id: "frame-gold", name: "Golden King", badge: "ወርቃማ", bg: "linear-gradient(135deg,#fef08a,#f59e0b,#ea580c)" },
+      { id: "frame-neon", name: "Neon Pink", badge: "ሐምራዊ/ሮዝ", bg: "linear-gradient(135deg,#a855f7,#ec4899,#f43f5e)" },
+      { id: "frame-blue", name: "Cyber Blue", badge: "ሰማያዊ", bg: "linear-gradient(135deg,#38bdf8,#2563eb,#06b6d4)" },
+      { id: "frame-royal", name: "Royal Crown", badge: "ንጉሣዊ", bg: "linear-gradient(135deg,#fde047,#f59e0b,#9333ea)" },
+      { id: "frame-default", name: "Classic Silver", badge: "መደበኛ", bg: "linear-gradient(135deg,#94a3b8,#64748b)" }
+    ];
     const games21 = [
       ["Jungle Hunter", "🌴", "#15803d"], ["Chubby Poko", "🐼", "#9333ea"],
       ["Golden Train", "🚂", "#d97706"], ["Greedy Cat", "🐱", "#db2777"],
@@ -598,28 +384,9 @@
       { name: "Room Activity", sub: "የሩም መልዕክቶች እዚህ ይታያሉ።", time: "Today", ico: "🎤" }
     ];
     const meMenuItems = [
-      ["✅", "Task"], ["📈", "Level"], ["💖", "Fans Club"],
-      ["🎒", "Backpack"], ["👗", "Dress Store"], ["🎙️", "Host Center"],
-      ["🎪", "Event Center"], ["🏢", "Agent Center"], ["➕", "Add Hosts"],
-      ["🤝", "Invite Agents"], ["🪙", "Selling Coins"], ["👑", "VIP"],
-      ["🛡️", "Guardian"], ["❓", "Help & Feedback"], ["🎧", "Customer Service"],
-      ["⚙️", "Settings"]
+      ["🖼️", "Avatar Frame"], ["🏢", "Agent Center"], ["🪙", "Selling Coins"],
+      ["✅", "Task"], ["📈", "Level"], ["👑", "VIP"]
     ];
-
-    
-    function triggerGoldenRoosterAnimation(senderName, targetName, amtFormatted) {
-      const overlay = document.getElementById("goldenRoosterOverlay");
-      const cap = document.getElementById("roosterCaptionText");
-      if (!overlay || !cap) return;
-      cap.innerHTML = `<div style="font-size:12.5px;font-weight:950;">🐓 ${senderName} ➔ ${targetName}</div><div style="font-size:15px;font-weight:950;color:#fff;">🎁 ${amtFormatted}</div>`;
-      overlay.classList.remove("active");
-      void overlay.offsetWidth;
-      overlay.classList.add("active");
-      clearTimeout(window._roosterTimer);
-      window._roosterTimer = setTimeout(() => {
-        overlay.classList.remove("active");
-      }, 3400);
-    }
 
     function triggerGiftMarquee(msg) {
       const wrap = document.getElementById("giftMarquee");
@@ -629,7 +396,19 @@
       void wrap.offsetWidth;
       wrap.classList.add("active");
       clearTimeout(window._marqueeTimer);
-      window._marqueeTimer = setTimeout(() => wrap.classList.remove("active"), 3300);
+      window._marqueeTimer = setTimeout(() => wrap.classList.remove("active"), 3200);
+    }
+
+    function triggerGoldenRoosterAnimation(senderName, targetName, amtFormatted) {
+      const overlay = document.getElementById("goldenRoosterOverlay");
+      const cap = document.getElementById("roosterCaptionText");
+      if (!overlay || !cap) return;
+      cap.innerHTML = `<div style="font-size:12px;font-weight:950;">🐓 ${senderName} ➔ ${targetName}</div><div style="font-size:15px;font-weight:950;color:#fff;">🎁 ${amtFormatted}</div>`;
+      overlay.classList.remove("active");
+      void overlay.offsetWidth;
+      overlay.classList.add("active");
+      clearTimeout(window._roosterTimer);
+      window._roosterTimer = setTimeout(() => overlay.classList.remove("active"), 3200);
     }
 
     function renderTopbar() {
@@ -693,8 +472,8 @@
         name, topic, notice, country, cat,
         bgUrl: "", coverUrl: "", members: [],
         seats: Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null })),
-        // Room-scoped gifts map: { [userId]: totalGiftsReceivedInThisRoom }
         roomUserGifts: {},
+        roomGiftUpdatedAt: {},
         publicChat: [],
         personalRules: {}
       };
@@ -705,22 +484,38 @@
 
     function getActiveRoom() { return state.rooms.find(r => r.id === state.activeRoomId) || null; }
 
+    function refreshRoomGiftExpiry(room) {
+      if (!room) return;
+      if (!room.roomUserGifts || typeof room.roomUserGifts !== "object") room.roomUserGifts = {};
+      if (!room.roomGiftUpdatedAt || typeof room.roomGiftUpdatedAt !== "object") room.roomGiftUpdatedAt = {};
+      const now = Date.now();
+      Object.keys(room.roomUserGifts).forEach(uid => {
+        const ts = room.roomGiftUpdatedAt[uid];
+        if (ts && (now - ts >= TWENTY_FOUR_HOURS_MS)) {
+          room.roomUserGifts[uid] = 0;
+          delete room.roomGiftUpdatedAt[uid];
+        }
+      });
+    }
+
     function getUserGiftsInRoom(room, uid) {
       if (!room || !uid) return 0;
-      if (!room.roomUserGifts || typeof room.roomUserGifts !== "object") room.roomUserGifts = {};
+      refreshRoomGiftExpiry(room);
       return room.roomUserGifts[String(uid)] || 0;
     }
 
     function addUserGiftsInRoom(room, uid, amt) {
       if (!room || !uid) return;
-      if (!room.roomUserGifts || typeof room.roomUserGifts !== "object") room.roomUserGifts = {};
+      refreshRoomGiftExpiry(room);
       const key = String(uid);
       room.roomUserGifts[key] = (room.roomUserGifts[key] || 0) + amt;
+      room.roomGiftUpdatedAt[key] = Date.now();
     }
 
     function openVoiceStage(roomId) {
       const room = state.rooms.find(r => r.id === roomId);
       if (!room) return;
+      refreshRoomGiftExpiry(room);
       state.activeRoomId = roomId;
       state.minimized = false;
       if (!Array.isArray(room.members)) room.members = [];
@@ -728,7 +523,6 @@
       if (!Array.isArray(room.seats) || room.seats.length !== 8) {
         room.seats = Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null }));
       }
-      if (!room.roomUserGifts || typeof room.roomUserGifts !== "object") room.roomUserGifts = {};
       if (!Array.isArray(room.publicChat)) room.publicChat = [];
       if (!room.personalRules || typeof room.personalRules !== "object") room.personalRules = {};
       room.personalRules[state.id] = APP_RULES_TEXT;
@@ -754,10 +548,12 @@
       const hostDisplayName = hostHasUser ? room.hostName : "Host";
       const hostDisplayId = hostHasUser ? `ID: ${room.hostOccupantId}` : `Owner ID: ${room.ownerId}`;
       const hGifts = hostHasUser ? getUserGiftsInRoom(room, room.hostOccupantId) : 0;
+      const myFrame = state.avatarFrame || "frame-gold";
 
+      const hostFrameClass = (hostHasUser && String(room.hostOccupantId) === String(state.id)) ? myFrame : "frame-gold";
       document.getElementById("hostRow").innerHTML = `
         <div class="seat-item" onclick="handleHostTap()">
-          <div class="seat-circle-wrap" style="width:60px;height:60px;">
+          <div class="seat-circle-wrap av-frame ${hostFrameClass}" style="width:60px;height:60px;">
             <div class="seat-circle-in">${hostHasUser ? "👑" : "🪑"}</div>
           </div>
           <div class="seat-sub-label">${hostDisplayName}</div>
@@ -772,11 +568,11 @@
         const label = isOccupied ? s.occupant : `No. ${seatNum}`;
         const idLine = isOccupied ? `ID: ${s.occupantId}` : "";
         const icon = isOccupied ? "🙂" : "🪑";
-        // Gift stays attached to user in THIS room even when user moves between seats
         const gCount = isOccupied ? getUserGiftsInRoom(room, s.occupantId) : 0;
+        const seatFrameClass = (isOccupied && String(s.occupantId) === String(state.id)) ? myFrame : "frame-gold";
         return `
           <div class="seat-item" onclick="handleSeatTap(${idx})">
-            <div class="seat-circle-wrap">
+            <div class="seat-circle-wrap av-frame ${seatFrameClass}">
               <div class="seat-circle-in">${icon}</div>
             </div>
             <div class="seat-sub-label">${label}</div>
@@ -833,9 +629,8 @@
       const box = document.getElementById("vrChatBox");
       const myRule = room.personalRules && room.personalRules[state.id];
       const ruleHtml = myRule ? `<div class="rule-msg-card"><b>System:</b> ${myRule}</div>` : "";
-      const joinHtml = `<div style="margin-bottom:4px;color:#cbd5e1;"><b>${state.name}</b> Joined the Room</div>`;
       const chatHtml = room.publicChat.map(m => `<div style="margin-bottom:4px;"><b>${m.sender}:</b> ${m.text}</div>`).join("");
-      box.innerHTML = ruleHtml + joinHtml + chatHtml;
+      box.innerHTML = ruleHtml + chatHtml;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -889,16 +684,13 @@
     function sendGiftToUid(amt) {
       const room = getActiveRoom(); if (!room) return;
       const targetUid = String(document.getElementById("giftRecipientUid").value);
-
       const isSeatedNow =
         (String(room.hostOccupantId) === targetUid) ||
         room.seats.some(s => String(s.occupantId) === targetUid);
-
       if (!isSeatedNow) {
         openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
         return;
       }
-
       if (!isOwner()) {
         if (state.coins < amt) {
           openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(amt)} ያስፈልጋል)። እባክዎ Recharge ያድርጉ።`);
@@ -916,7 +708,9 @@
       room.publicChat.push({ sender: "🎁 Gift", text: bannerMsg });
       state.history.unshift({ title: `Gift (${fmt(amt)}) -> ${targetName} [${room.name}]`, amt: isOwner() ? "∞" : `-${fmt(amt)}`, time: "Just now" });
 
-      saveState(); syncMeUI(); render9Seats(room); renderRoomChat(room); closeModal(); triggerGiftMarquee(bannerMsg);
+      saveState(); syncMeUI(); render9Seats(room); renderRoomChat(room); closeModal();
+      triggerGiftMarquee(bannerMsg);
+      triggerGoldenRoosterAnimation(state.name, targetName, fmt(amt));
     }
 
     function openRoomGamesModal() {
@@ -1043,6 +837,39 @@
       el.addEventListener("pointerup", () => { dragging = false; });
     })();
 
+    function applyMeAvatarFrame() {
+      const wrap = document.getElementById("meFrameWrap");
+      if (!wrap) return;
+      wrap.classList.remove("frame-default", "frame-gold", "frame-neon", "frame-blue", "frame-royal");
+      wrap.classList.add(state.avatarFrame || "frame-gold");
+    }
+
+    function openAvatarFramePicker() {
+      const current = state.avatarFrame || "frame-gold";
+      openSheet(`
+        <div class="sheet-top"><b>🖼️ Avatar Frame ምረጥ</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="grid-2">
+          ${avatarFrames.map(f => `
+            <div class="frame-card ${current === f.id ? "selected" : ""}" onclick="selectAvatarFrame('${f.id}')">
+              <div style="width:46px;height:46px;margin:0 auto 6px;border-radius:50%;padding:3px;background:${f.bg};display:flex;align-items:center;justify-content:center;">
+                <div style="width:100%;height:100%;border-radius:50%;background:#1e1035;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;">${(state.name || "A")[0].toUpperCase()}</div>
+              </div>
+              <div style="font-size:12px;font-weight:900;">${f.name}</div>
+              <div style="font-size:10.5px;color:var(--muted);">${f.badge}</div>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function selectAvatarFrame(frameId) {
+      state.avatarFrame = frameId;
+      saveState(); applyMeAvatarFrame();
+      const room = getActiveRoom();
+      if (room) render9Seats(room);
+      closeModal();
+    }
+
     function syncMeUI() {
       document.getElementById("meCoins").textContent = "🪙 " + formatCoins(state.coins);
       document.getElementById("meGems").textContent = "💎 " + fmt(state.gems);
@@ -1050,6 +877,7 @@
       document.getElementById("meId").textContent = state.id;
       document.getElementById("meAvatar").textContent = (state.name || "A")[0].toUpperCase();
       document.getElementById("meCountry").textContent = state.country === "All" ? "Ethiopia" : state.country;
+      applyMeAvatarFrame();
     }
 
     function switchTab(btn) {
@@ -1058,609 +886,14 @@
       state.activeTab = btn.getAttribute("data-tab"); saveState();
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById(state.activeTab).classList.add("active");
-      
-    const giftCategoriesData = {
-      "Ordinary": [
-        { name: "Chocolate", ico: "🍫", coins: 1000 },
-        { name: "Emoji", ico: "🤩", coins: 5000 },
-        { name: "Banana Dance", ico: "🍌", coins: 10000 }
-      ],
-      "Love": [
-        { name: "Angel", ico: "👼", coins: 50000 },
-        { name: "Bubble Tree", ico: "🌳", coins: 100000 },
-        { name: "Happy New Year", ico: "🎆", coins: 500000 }
-      ],
-      "VIP": [
-        { name: "BIG BOSS", ico: "🕶️", coins: 1000000 },
-        { name: "Golden Rooster", ico: "🐓", coins: 10000000 }
-      ],
-      "Nobel": [
-        { name: "Royal Crown", ico: "👑", coins: 80000000 },
-        { name: "Imperial Palace", ico: "🏰", coins: 100000000 }
-      ],
-      "Lucky Bag": [
-        { name: "Lucky Bag", ico: "🧧", coins: 100000 },
-        { name: "Mega Jackpot Bag", ico: "💰", coins: 500000000 }
-      ]
-    };
-
-    const giftQuantities = [1, 5, 10, 99, 520, 1314];
-    let selectedGiftCat = "Ordinary";
-    let selectedGiftIdx = 0;
-    let selectedGiftQty = 1;
-    let isSelfMicMuted = false;
-    let roomEffectsEnabled = true;
-    let roomGiftAnimEnabled = true;
-    let roomMusicPlaying = false;
-    let roomHallVoiceOn = true;
-
-    function toggleSelfMicMute() {
-      isSelfMicMuted = !isSelfMicMuted;
-      const btn = document.getElementById("vrMicBtn");
-      if (btn) {
-        btn.classList.toggle("muted", isSelfMicMuted);
-        btn.innerHTML = isSelfMicMuted ? "<span>🔇</span><span>Muted</span>" : "<span>🎙️</span><span>Mic</span>";
-      }
-      const room = getActiveRoom();
-      if (room) render9Seats(room);
-    }
-
-    function updateRoomRankingStrip(room) {
-      const strip = document.getElementById("vrRoomRankStrip");
-      if (!strip || !room) return;
-      const entries = Object.entries(room.roomUserGifts || {})
-        .map(([uid, val]) => ({ uid, val: Number(val || 0) }))
-        .sort((a, b) => b.val - a.val);
-      if (!entries.length || entries[0].val <= 0) {
-        strip.innerHTML = `<span>🏆 Room Ranking: No gifts yet</span><span>💎 0</span>`;
-        return;
-      }
-      const top = entries[0];
-      strip.innerHTML = `<span>🏆 #1 ID: ${top.uid}</span><span>🎁 ${fmt(top.val)} • 💎 ${fmt(top.val)}</span>`;
-    }
-
-    function openRoomNoticeEditor() {
-      const room = getActiveRoom();
-      if (!room) return;
-      if (String(room.ownerId) !== String(state.id)) {
-        openInfo("Announcement", "📢 " + room.notice);
-        return;
-      }
-      openSheet(`
-        <div class="sheet-top"><b>📢 Edit Announcement</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="quickNoticeInput" class="inp" value="${room.notice}" placeholder="አዲስ ማስታወቂያ..." />
-        <button class="act-btn btn-grad" style="width:100%;" onclick="saveQuickNotice()">Save Announcement</button>
-      `);
-    }
-
-    function saveQuickNotice() {
-      const room = getActiveRoom();
-      const val = (document.getElementById("quickNoticeInput").value || "").trim();
-      if (room && val) {
-        room.notice = val;
-        saveState();
-        const box = document.getElementById("vrNoticeBox");
-        if (box) box.textContent = "📢 " + room.notice;
-      }
-      closeModal();
-    }
-
-    // Override render9Seats to include mic status & room ranking strip
-    const _prevRender9Seats = render9Seats;
-    render9Seats = function(room) {
-      _prevRender9Seats(room);
-      updateRoomRankingStrip(room);
-      const seatItems = document.querySelectorAll("#seatsGrid8 .seat-item");
-      seatItems.forEach((el, idx) => {
-        const s = room.seats[idx];
-        if (!s || !s.occupantId) return;
-        const isMe = String(s.occupantId) === String(state.id);
-        const muted = isMe ? isSelfMicMuted : false;
-        const badge = document.createElement("div");
-        badge.className = "seat-mic-status" + (muted ? " muted" : "");
-        badge.textContent = muted ? "🔇 Muted" : "🎙️ Live";
-        el.appendChild(badge);
-      });
-    };
-
-    // Add join notification in room chat when entering a room
-    const _prevOpenVoiceStage = openVoiceStage;
-    openVoiceStage = function(roomId) {
-      const room = state.rooms.find(r => r.id === roomId);
-      if (room) {
-        if (!Array.isArray(room.publicChat)) room.publicChat = [];
-        const joinText = `${state.name} (ID:${state.id}) Joined the Room`;
-        const last = room.publicChat[room.publicChat.length - 1];
-        if (!last || last.text !== joinText) {
-          room.publicChat.push({ sender: "🔔 Join", text: joinText });
-        }
-      }
-      _prevOpenVoiceStage(roomId);
-    };
-
-    // Full Gift Picker with Ordinary, Love, VIP, Nobel, Lucky Bag + Quantity + Diamonds
-    openGiftPicker = function() {
-      const room = getActiveRoom();
-      if (!room) return;
-      const recipients = getSeatedRecipients(room);
-      if (!recipients.length) {
-        openInfo("No Seated User", "ወንበር ላይ የተቀመጠ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
-        return;
-      }
-      const catNames = Object.keys(giftCategoriesData);
-      if (!giftCategoriesData[selectedGiftCat]) selectedGiftCat = "Ordinary";
-      const items = giftCategoriesData[selectedGiftCat];
-      if (!items[selectedGiftIdx]) selectedGiftIdx = 0;
-
-      openSheet(`
-        <div class="sheet-top"><b>🎁 Gift System</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat" style="display:flex;justify-content:space-between;">
-          <span><b>Coins:</b> 🪙 ${formatCoins(state.coins)}</span>
-          <span><b>My Diamonds:</b> 💎 ${fmt(state.gems)}</span>
-        </div>
-        <div class="gift-cat-row">
-          ${catNames.map(c => `<div class="gcat-chip ${selectedGiftCat === c ? "active" : ""}" onclick="selectGiftCategoryModal('${c}')">${c}</div>`).join("")}
-        </div>
-        <div class="grid-3" style="margin-bottom:10px;">
-          ${items.map((g, idx) => `
-            <div class="gift-item-card ${selectedGiftIdx === idx ? "selected" : ""}" onclick="selectGiftItemModal(${idx})">
-              <div style="font-size:22px;">${g.ico}</div>
-              <div style="font-size:11px;font-weight:900;">${g.name}</div>
-              <div style="font-size:10px;color:#b45309;font-weight:800;">🪙 ${fmt(g.coins)}</div>
-            </div>
-          `).join("")}
-        </div>
-        <select id="giftRecipientUid" class="inp">
-          ${recipients.map(r => `<option value="${r.uid}">${r.label}</option>`).join("")}
-        </select>
-        <div style="font-size:11.5px;font-weight:900;margin-bottom:6px;">Quantity:</div>
-        <div class="row-scroll" style="margin-bottom:10px;">
-          ${giftQuantities.map(q => `<div class="chip ${selectedGiftQty === q ? "active" : ""}" onclick="selectGiftQtyModal(${q})">x${q}</div>`).join("")}
-        </div>
-        <button class="act-btn btn-gold" style="width:100%;" onclick="sendCategorizedGift()">🎁 Send (x${selectedGiftQty})</button>
-      `);
-    };
-
-    function selectGiftCategoryModal(cat) {
-      selectedGiftCat = cat;
-      selectedGiftIdx = 0;
-      openGiftPicker();
-    }
-    function selectGiftItemModal(idx) {
-      selectedGiftIdx = idx;
-      openGiftPicker();
-    }
-    function selectGiftQtyModal(q) {
-      selectedGiftQty = q;
-      openGiftPicker();
-    }
-
-    function sendCategorizedGift() {
-      const room = getActiveRoom();
-      if (!room) return;
-      const targetUid = String(document.getElementById("giftRecipientUid").value);
-      const isSeatedNow =
-        (String(room.hostOccupantId) === targetUid) ||
-        room.seats.some(s => String(s.occupantId) === targetUid);
-      if (!isSeatedNow) {
-        openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
-        return;
-      }
-      const giftObj = (giftCategoriesData[selectedGiftCat] || giftCategoriesData.Ordinary)[selectedGiftIdx] || { name: "Gift", ico: "🎁", coins: 1000 };
-      const totalCoins = giftObj.coins * selectedGiftQty;
-
-      if (!isOwner()) {
-        if (state.coins < totalCoins) {
-          openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(totalCoins)} ያስፈልጋል)። እባክዎ Recharge ያድርጉ።`);
-          return;
-        }
-        state.coins -= totalCoins;
-      }
-
-      addUserGiftsInRoom(room, targetUid, totalCoins);
-      if (targetUid === String(state.id)) {
-        state.gems = (Number(state.gems) || 0) + totalCoins;
-      }
-
-      const targetName = (String(room.hostOccupantId) === targetUid)
-        ? room.hostName
-        : ((room.seats.find(s => String(s.occupantId) === targetUid) || {}).occupant || `ID:${targetUid}`);
-
-      const bannerMsg = `${giftObj.ico} ${state.name} sent ${giftObj.name} x${selectedGiftQty} (${fmt(totalCoins)}) to ${targetName} in ${room.name}!`;
-      room.publicChat.push({ sender: "🎁 Gift", text: bannerMsg });
-      state.history.unshift({ title: `${giftObj.name} x${selectedGiftQty} -> ${targetName}`, amt: isOwner() ? "∞" : `-${fmt(totalCoins)}`, time: "Just now" });
-
-      saveState();
-      syncMeUI();
-      render9Seats(room);
-      renderRoomChat(room);
-      closeModal();
-
-      if (roomGiftAnimEnabled) {
-        triggerGiftMarquee(bannerMsg);
-        if (typeof triggerGoldenRoosterAnimation === "function") {
-          triggerGoldenRoosterAnimation(state.name, targetName, `${giftObj.name} x${selectedGiftQty} (${fmt(totalCoins)})`);
-        }
-      }
-    }
-
-    // Room Menu (⊞) with Room Settings, Music, Mute All, Hall Voice, Games, Lucky Bag, Cinema, Clear Chat, Share, Effects, Gift Animation
-    openRoomEditMenu = function() {
-      const room = getActiveRoom();
-      if (!room) return;
-      openSheet(`
-        <div class="sheet-top"><b>⊞ Room Menu</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="grid-3" style="margin-bottom:10px;">
-          <div class="menu-tile" onclick="closeModal();openRoomDetailsEditor()"><span>⚙️</span>Room Settings</div>
-          <div class="menu-tile" onclick="toggleRoomMusic()"><span>🎵</span>Music: ${roomMusicPlaying ? "ON" : "OFF"}</div>
-          <div class="menu-tile" onclick="toggleMuteAllRoom()"><span>🔇</span>Mute All</div>
-          <div class="menu-tile" onclick="toggleHallVoice()"><span>📣</span>Hall Voice: ${roomHallVoiceOn ? "ON" : "OFF"}</div>
-          <div class="menu-tile" onclick="closeModal();openRoomGamesModal()"><span>🎮</span>Games</div>
-          <div class="menu-tile" onclick="sendLuckyBagInRoom()"><span>🧧</span>Lucky Bag</div>
-          <div class="menu-tile" onclick="openInfo('Cinema','🎬 Room Cinema Mode: Watch & share media with everyone in the room.')"><span>🎬</span>Cinema</div>
-          <div class="menu-tile" onclick="clearRoomChatNow()"><span>🧹</span>Clear Chat</div>
-          <div class="menu-tile" onclick="shareRoomLink()"><span>📤</span>Share</div>
-          <div class="menu-tile" onclick="toggleRoomEffects()"><span>✨</span>Effects: ${roomEffectsEnabled ? "ON" : "OFF"}</div>
-          <div class="menu-tile" onclick="toggleRoomGiftAnim()"><span>🎞️</span>Gift Anim: ${roomGiftAnimEnabled ? "ON" : "OFF"}</div>
-        </div>
-        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('bgFileInput').click()">🖼️ ባክግራውንድ ከፋይል ቀይር</button>
-        <button class="act-btn btn-soft" style="width:100%;" onclick="document.getElementById('coverFileInput').click()">📷 ከቨር / ፎቶ ከፋይል ቀይር</button>
-      `);
-    };
-
-    function toggleRoomMusic() {
-      roomMusicPlaying = !roomMusicPlaying;
-      openRoomEditMenu();
-    }
-    function toggleMuteAllRoom() {
-      isSelfMicMuted = true;
-      const btn = document.getElementById("vrMicBtn");
-      if (btn) {
-        btn.classList.add("muted");
-        btn.innerHTML = "<span>🔇</span><span>Muted</span>";
-      }
-      const room = getActiveRoom();
-      if (room) render9Seats(room);
-      openInfo("Mute All", "🔇 All room mics muted.");
-    }
-    function toggleHallVoice() {
-      roomHallVoiceOn = !roomHallVoiceOn;
-      openRoomEditMenu();
-    }
-    function sendLuckyBagInRoom() {
-      const room = getActiveRoom();
-      if (!room) return;
-      room.publicChat.push({ sender: "🧧 Lucky Bag", text: `${state.name} dropped a Lucky Bag in ${room.name}!` });
-      saveState();
-      renderRoomChat(room);
-      closeModal();
-      openInfo("Lucky Bag", "🧧 Lucky Bag sent to room chat!");
-    }
-    function clearRoomChatNow() {
-      const room = getActiveRoom();
-      if (!room) return;
-      room.publicChat = [];
-      saveState();
-      renderRoomChat(room);
-      closeModal();
-    }
-    function shareRoomLink() {
-      const room = getActiveRoom();
-      const infoText = room ? `Room: ${room.name} (ID: ${room.roomCodeId || room.ownerId})` : "ANU PARTY Room";
-      openInfo("Share Room", "📤 Share this room:
-" + infoText + "
-https://anwardawd88-dotcom.github.io/ethio_bot/");
-    }
-    function toggleRoomEffects() {
-      roomEffectsEnabled = !roomEffectsEnabled;
-      openRoomEditMenu();
-    }
-    function toggleRoomGiftAnim() {
-      roomGiftAnimEnabled = !roomGiftAnimEnabled;
-      openRoomEditMenu();
-    }
-
-    
-    if (!Array.isArray(state.withdrawals)) state.withdrawals = [];
-    if (!Array.isArray(state.bannedUsers)) state.bannedUsers = [];
-    if (!state.appSettings) state.appSettings = { maintenance: false, announcement: "Welcome to ANU PARTY!" };
-
-    let currentRankPeriod = "Daily";
-    let currentRankBoard = "User Ranking";
-
-    // Full Ranking Modal (Daily / Weekly / Monthly + User/Room/Gift/Family/Agency)
-    function openFullRankingModal() {
-      const periods = ["Daily", "Weekly", "Monthly"];
-      const boards = ["User Ranking", "Room Ranking", "Gift Ranking", "Family Ranking", "Agency Ranking"];
-      const mult = currentRankPeriod === "Daily" ? 1 : (currentRankPeriod === "Weekly" ? 7 : 30);
-
-      let rows = [];
-      if (currentRankBoard === "Room Ranking") {
-        rows = state.rooms.length
-          ? state.rooms.map((r, i) => ({ name: `${r.name} (ID:${r.roomCodeId || r.ownerId})`, val: fmt((r.members ? r.members.length : 1) * 15000 * mult) }))
-          : [{ name: "No active rooms yet", val: "0" }];
-      } else if (currentRankBoard === "Gift Ranking") {
-        rows = [
-          { name: `${state.name} (ID:${state.id})`, val: "🎁 " + fmt((Number(state.gems) || 0) * mult) },
-          { name: "Top Supporter", val: "🎁 " + fmt(250000 * mult) }
-        ];
-      } else if (currentRankBoard === "Family Ranking") {
-        rows = [
-          { name: "🦁 Lion Family", val: "🏆 " + fmt(1200000 * mult) },
-          { name: "👑 Royal Family", val: "🏆 " + fmt(850000 * mult) }
-        ];
-      } else if (currentRankBoard === "Agency Ranking") {
-        rows = [
-          { name: "🏢 Anu Agency", val: "⭐ " + fmt(3400000 * mult) },
-          { name: "🏢 Big Vee Agency", val: "⭐ " + fmt(2100000 * mult) }
-        ];
-      } else {
-        rows = [
-          { name: `${state.name} (ID:${state.id})`, val: "💎 " + fmt((Number(state.gems) || 85000) * mult) },
-          { name: "Rising Star (ID:102)", val: "💎 " + fmt(190000 * mult) }
-        ];
-      }
-
-      openSheet(`
-        <div class="sheet-top"><b>🏆 Ranking</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="row-scroll" style="margin-bottom:8px;">
-          ${periods.map(p => `<div class="chip ${currentRankPeriod === p ? "active" : ""}" onclick="currentRankPeriod='${p}';openFullRankingModal();">${p}</div>`).join("")}
-        </div>
-        <div class="row-scroll" style="margin-bottom:10px;">
-          ${boards.map(b => `<div class="chip ${currentRankBoard === b ? "active" : ""}" onclick="currentRankBoard='${b}';openFullRankingModal();">${b}</div>`).join("")}
-        </div>
-        ${rows.map((item, idx) => `
-          <div class="rank-row-card">
-            <span>#${idx + 1} • ${item.name}</span>
-            <span style="color:var(--purple);">${item.val}</span>
-          </div>
-        `).join("")}
-      `);
-    }
-
-    // Hook Ranking button in Home Extra Panel
-    const _prevRenderHomeExtraPanel = renderHomeExtraPanel;
-    renderHomeExtraPanel = function() {
-      _prevRenderHomeExtraPanel();
-      if (currentHomeSection === "Ranking") {
-        const panel = document.getElementById("homeExtraPanel");
-        if (panel) {
-          panel.innerHTML = `
-            <div class="card">
-              <div class="section-title"><span>🏆 Ranking (${currentRankPeriod} • ${currentRankBoard})</span></div>
-              <div class="box-stat"><b>Boards:</b> User, Room, Gift, Family, Agency (${currentRankPeriod} / Weekly / Monthly)</div>
-              <button class="act-btn btn-gold" style="width:100%;" onclick="openFullRankingModal()">📊 Open Full Ranking</button>
-            </div>
-          `;
-        }
-      }
-    };
-
-    // Enhanced Wallet (A. Coins, B. Diamonds, C. Cash with 50,000,000 Diamonds = $1 & up to 5 business days info)
-    openWallet = function(mode) {
-      if (mode === "history") {
-        openSheet(`
-          <div class="sheet-top"><b>📜 Wallet History</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          ${state.history.length ? state.history.map(h => `<div class="box-stat" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${h.title}</b><div style="font-size:11px;color:var(--muted);">${h.time}</div></div><b>${h.amt}</b></div>`).join("") : `<div class="box-stat">ምንም ታሪክ የለም።</div>`}
-        `);
-        return;
-      }
-      if (mode === "withdraw" || mode === "cash") {
-        openCashWalletSheet();
-        return;
-      }
-      if (mode === "exchange" || mode === "diamonds") {
-        openDiamondsWalletSheet();
-        return;
-      }
-      // Default: A. Coins
-      openSheet(`
-        <div class="sheet-top"><b>💰 Wallet</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="wallet-sub-tabs">
-          <button class="wsub-btn active" onclick="openWallet('recharge')">🪙 Coins</button>
-          <button class="wsub-btn" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
-          <button class="wsub-btn" onclick="openCashWalletSheet()">💵 Cash</button>
-        </div>
-        <div class="box-stat"><b>My Coins:</b> 🪙 ${formatCoins(state.coins)}</div>
-        <div class="box-stat" style="font-size:11.5px;color:var(--muted);">Buy Coins from a Coin Seller ወይም በ Recharge ኮይን ያስገቡ።</div>
-        <div class="grid-2" style="margin-bottom:8px;">
-          <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
-          <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
-          <button class="act-btn btn-gold" onclick="doRecharge(1000000)">+1M Coins</button>
-          <button class="act-btn btn-gold" onclick="doRecharge(2500000)">+2.5M Coins</button>
-        </div>
-        <button class="act-btn btn-soft" style="width:100%;" onclick="closeModal();openInfo('Coin Seller','🪙 Buy Coins from an authorized Coin Seller in ANU PARTY.')">🛒 Buy Coins from a Coin Seller</button>
-      `);
-    };
-
-    function openDiamondsWalletSheet() {
-      openSheet(`
-        <div class="sheet-top"><b>💎 Diamonds Wallet</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="wallet-sub-tabs">
-          <button class="wsub-btn" onclick="openWallet('recharge')">🪙 Coins</button>
-          <button class="wsub-btn active" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
-          <button class="wsub-btn" onclick="openCashWalletSheet()">💵 Cash</button>
-        </div>
-        <div class="box-stat"><b>My Diamonds:</b> 💎 ${Number(state.gems || 0).toLocaleString()} (${fmt(Number(state.gems || 0))})</div>
-        <div class="box-stat" style="font-size:11.5px;"><b>Exchange Diamonds:</b> 1 Diamond = 10 Coins</div>
-        <input id="exAmt" class="inp" type="number" placeholder="Diamonds to exchange to Coins" />
-        <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">🔄 Exchange Diamonds</button>
-      `);
-    }
-
-    function openCashWalletSheet() {
-      const myDia = Number(state.gems || 0);
-      const estUsd = (myDia / 50000000).toFixed(4);
-      const pendingCount = state.withdrawals.filter(w => w.status === "Applied Cash Out").length;
-      const settledCount = state.withdrawals.filter(w => w.status === "Cash Settled").length;
-
-      openSheet(`
-        <div class="sheet-top"><b>💵 Cash Out</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="wallet-sub-tabs">
-          <button class="wsub-btn" onclick="openWallet('recharge')">🪙 Coins</button>
-          <button class="wsub-btn" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
-          <button class="wsub-btn active" onclick="openCashWalletSheet()">💵 Cash</button>
-        </div>
-        <div class="box-stat">
-          <div><b>My Diamonds:</b> 💎 ${myDia.toLocaleString()}</div>
-          <div style="font-size:11.5px;color:var(--purple);font-weight:800;margin-top:2px;">Rate: 50,000,000 Diamonds = $1 (Est: $${estUsd})</div>
-        </div>
-        <div class="grid-3" style="margin-bottom:8px;">
-          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>My Withdrawals</small><div><b>${state.withdrawals.length}</b></div></div>
-          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>Applied Cash Out</small><div><b>${pendingCount}</b></div></div>
-          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>Cash Settled</small><div><b>${settledCount}</b></div></div>
-        </div>
-        <input id="wdAmt" class="inp" type="number" placeholder="Diamonds to withdraw (e.g. 50000000)" />
-        <input id="wdMethod" class="inp" placeholder="Payout Method (Telebirr / CBE / Bank / Wallet)" />
-        <button class="act-btn btn-gold" style="width:100%;margin-bottom:8px;" onclick="submitCashOutRequest()">💸 Withdraw (Cash Out)</button>
-        <div class="box-stat" style="font-size:11px;color:var(--muted);line-height:1.45;">
-          ℹ️ <b>50,000,000 Diamonds = $1</b>. የ Withdrawal ጥያቄ ከቀረበ በኋላ <b>እስከ 5 የስራ ቀናት</b> ውስጥ ሊጠናቀቅ ይችላል። እውነተኛ ክፍያ (Cash Settlement) ከ Backend & Payment service ጋር ይሰራል።
-        </div>
-      `);
-    }
-
-    function submitCashOutRequest() {
-      const val = parseInt(document.getElementById("wdAmt").value || "0", 10);
-      const method = (document.getElementById("wdMethod").value || "Telebirr / Bank").trim();
-      if (!val || val <= 0 || val > Number(state.gems || 0)) {
-        openInfo("Error", "ትክክለኛ የ Diamonds መጠን ያስገቡ።");
-        return;
-      }
-      state.gems = Number(state.gems || 0) - val;
-      const usdVal = (val / 50000000).toFixed(2);
-      state.withdrawals.unshift({
-        id: "WD-" + (state.withdrawals.length + 1),
-        diamonds: val,
-        usd: "$" + usdVal,
-        method,
-        status: "Applied Cash Out",
-        time: "Just now"
-      });
-      state.history.unshift({ title: `Cash Out (${method}, ~$${usdVal})`, amt: `-${fmt(val)} Diamonds`, time: "Just now" });
-      saveState();
-      syncMeUI();
-      closeModal();
-      openInfo("Applied Cash Out", `ጥያቄዎ ተመዝግቧል (${fmt(val)} Diamonds ≈ $${usdVal})።
-Status: Applied Cash Out
-የ Withdrawal ጥያቄ እስከ 5 የስራ ቀናት ውስጥ ሊጠናቀቅ ይችላል።`);
-    }
-
-    // Admin Panel Modal (User, Agency, Host, Coin, Diamond, Gift, Room, VIP, Withdrawal, Ban/Unban, Reports, App Settings)
-    function openAdminPanelModal() {
-      openSheet(`
-        <div class="sheet-top"><b>🛡️ ANU PARTY Admin Panel</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat" style="font-size:11.5px;">
-          <b>Admin Overview:</b> Users: 1 • Rooms: ${state.rooms.length} • Withdrawals: ${state.withdrawals.length} • Banned: ${state.bannedUsers.length}
-        </div>
-        <div class="grid-2" style="margin-bottom:8px;">
-          <button class="act-btn btn-soft" onclick="adminGrantCoins()">🪙 +1M Coins to User</button>
-          <button class="act-btn btn-soft" onclick="adminGrantDiamonds()">💎 +1M Diamonds to User</button>
-          <button class="act-btn btn-soft" onclick="adminSettleWithdrawals()">💵 Settle Withdrawals</button>
-          <button class="act-btn btn-soft" onclick="adminToggleBanDemo()">🚫 Ban / Unban User</button>
-        </div>
-        <div class="box-stat" style="font-size:11px;color:var(--muted);line-height:1.45;">
-          <b>Controls Included:</b> User Management, Agency Management, Host Management, Coin Management, Diamond Management, Gift Management, Room Management, VIP Management, Withdrawal Management, Ban & Unban Users, Reports, App Settings.<br/>
-          <i>(Full multi-user database & real cash settlement connect in Chapter 4 Backend.)</i>
-        </div>
-      `);
-    }
-
-    function adminGrantCoins() {
-      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 1000000;
-      state.history.unshift({ title: "Admin Coin Grant", amt: isOwner() ? "∞" : "+1M Coins", time: "Just now" });
-      saveState(); syncMeUI(); openAdminPanelModal();
-    }
-    function adminGrantDiamonds() {
-      state.gems = (Number(state.gems) || 0) + 1000000;
-      state.history.unshift({ title: "Admin Diamond Grant", amt: "+1M Diamonds", time: "Just now" });
-      saveState(); syncMeUI(); openAdminPanelModal();
-    }
-    function adminSettleWithdrawals() {
-      state.withdrawals.forEach(w => { w.status = "Cash Settled"; });
-      saveState(); openAdminPanelModal();
-    }
-    function adminToggleBanDemo() {
-      const target = "User-1";
-      const idx = state.bannedUsers.indexOf(target);
-      if (idx >= 0) state.bannedUsers.splice(idx, 1);
-      else state.bannedUsers.push(target);
-      saveState(); openAdminPanelModal();
-    }
-
-    // Wire Admin Panel tile in Profile
-    const _prevHandleMeTile = handleMeTile;
-    handleMeTile = function(label) {
-      if (label === "Admin Panel") { openAdminPanelModal(); return; }
-      _prevHandleMeTile(label);
-    };
-
-    renderTopbar();
-    }
-
-    
-    let currentHomeSection = "Popular";
-    let currentLang = "Amharic (አማርኛ)";
-
-    function setHomeSection(sec, el) {
-      currentHomeSection = sec;
-      document.querySelectorAll("#homeSectionBar .chip").forEach(c => c.classList.remove("active"));
-      if (el) el.classList.add("active");
-      renderHomeExtraPanel();
-      if (sec === "Popular") { setCategory("Popular"); }
-      else if (sec === "Room") { setCategory("Voice Chat"); }
-    }
-
-    function renderHomeExtraPanel() {
-      const panel = document.getElementById("homeExtraPanel");
-      if (!panel) return;
-      if (currentHomeSection === "Mine") {
-        panel.innerHTML = `
-          <div class="card">
-            <div class="section-title"><span>🎙️ Mine • Audio Posts & Profile</span></div>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-              <div class="m-av">${(state.name || "A")[0].toUpperCase()}</div>
-              <div>
-                <b>${state.name}</b> <span style="font-size:11px;color:var(--muted);">(ID: ${state.id})</span>
-                <div style="font-size:11.5px;color:var(--muted);">Welcome: እንኳን ወደ ክፍሌ በደህና መጡ!</div>
-              </div>
-            </div>
-            <div class="grid-3" style="margin-bottom:8px;">
-              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Recently</b><div>Room & Audio</div></div>
-              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Views</b><div>1.2K</div></div>
-              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Diamonds</b><div>💎 ${fmt(state.gems)}</div></div>
-            </div>
-            <button class="act-btn btn-soft" style="width:100%;" onclick="openInfo('Mine Audio Posts','🎧 Audio Posts: የድምፅ ፖስቶች፣ Follow ዝርዝር እና የእይታ/Diamond ብዛት እዚህ ይታያሉ።')">🎧 View Audio Posts & Follow</button>
-          </div>
-        `;
-      } else if (currentHomeSection === "Ranking") {
-        panel.innerHTML = `
-          <div class="card">
-            <div class="section-title"><span>🏆 Ranking (Daily / Weekly / Monthly)</span></div>
-            <div class="grid-2" style="margin-bottom:8px;">
-              <div class="box-stat" style="margin-bottom:0;"><b>🥇 User & Gift Ranking</b><div style="font-size:11.5px;">${state.name} (ID: ${state.id})</div></div>
-              <div class="box-stat" style="margin-bottom:0;"><b>🏠 Room, Family & Agency</b><div style="font-size:11.5px;">Top Rooms & Agencies</div></div>
-            </div>
-            <button class="act-btn btn-gold" style="width:100%;" onclick="openInfo('Ranking','📅 Daily / Weekly / Monthly Rankings:\n• User Ranking\n• Room Ranking\n• Gift Ranking\n• Family Ranking\n• Agency Ranking')">📊 Open Full Ranking</button>
-          </div>
-        `;
-      } else if (currentHomeSection === "CP") {
-        panel.innerHTML = `
-          <div class="card">
-            <div class="section-title"><span>💑 CP Ranking & Couples</span></div>
-            <div class="box-stat"><b>Couple / CP Bond:</b> የጥንዶች ደረጃ (CP Ranking) እና የግንኙነት ማዕከል።</div>
-            <button class="act-btn btn-grad" style="width:100%;" onclick="openInfo('CP Ranking','💑 የጥንዶች ደረጃ (CP) እና Relationship አገልግሎት።')">💑 View CP Details</button>
-          </div>
-        `;
-      } else {
-        panel.innerHTML = "";
-      }
+      renderTopbar();
     }
 
     function renderFilters() {
       document.getElementById("countryBar").innerHTML = countries.map(c => `<div class="chip ${state.country === c ? "active" : ""}" onclick="setCountry('${c}')">${c}</div>`).join("");
       document.getElementById("catBar").innerHTML = categories.map(cat => `<div class="chip ${state.category === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</div>`).join("");
     }
-    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderHomeExtraPanel(); renderRooms(); }
+    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderRooms(); }
     function setCategory(cat) { state.category = cat; saveState(); renderFilters(); renderRooms(); }
 
     function renderRooms() {
@@ -1671,22 +904,19 @@ Status: Applied Cash Out
         (state.category === "Popular" || r.cat === state.category) &&
         (!q || r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))
       );
-      if (state.category === "Popular") list = [...list].sort((a, b) => (b.members ? b.members.length : 0) - (a.members ? a.members.length : 0));
-
       const container = document.getElementById("roomsList");
       if (!list.length) {
         container.innerHTML = `<div class="empty-box"><b>ክፍል የለም</b><span>ከላይ 🏠 ን በመንካት ሩም ይክፈቱ።</span></div>`;
         return;
       }
-      container.innerHTML = list.map((r, idx) => {
+      container.innerHTML = list.map(r => {
         const count = r.members ? r.members.length : 0;
-        const isViral = state.category === "Popular" && idx === 0 && count > 0;
         const thumb = r.coverUrl ? `<img src="${r.coverUrl}" alt="r" />` : "🎙️";
         return `
-          <div class="room-card ${isViral ? "viral" : ""}">
+          <div class="room-card">
             <div class="frame-ring"><div class="room-thumb">${thumb}</div><div class="lv-tag">ID:${r.roomCodeId || r.ownerId}</div></div>
             <div class="room-info">
-              <div class="room-top"><div class="room-title">${r.name}</div><span class="cat-pill">${r.cat}</span>${isViral ? `<span class="viral-pill">🔥 VIRAL</span>` : ""}</div>
+              <div class="room-top"><div class="room-title">${r.name}</div><span class="cat-pill">${r.cat}</span></div>
               <div class="room-sub">🌍 ${r.country} • ${r.topic || ""}</div>
               <div class="room-foot"><span>👥 ${count} ሰዎች • Room/User ID: ${r.roomCodeId || r.ownerId}</span></div>
             </div>
@@ -1715,7 +945,7 @@ Status: Applied Cash Out
     }
 
     function claimGameBonus(name) {
-      if (!isOwner()) state.coins += 2500;
+      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 2500;
       state.history.unshift({ title: "Game: " + name, amt: "+2.5K Coins", time: "Just now" });
       saveState(); syncMeUI(); closeModal();
       openInfo("Reward", `${name} — +2,500 Coins ተጨምሯል።`);
@@ -1735,60 +965,7 @@ Status: Applied Cash Out
     }
 
     function handleMeTile(label) {
-      if (label === "Coin Seller") {
-        openInfo("Coin Seller (የCoin ሻጭ)", "🪙 የተፈቀደላቸው Coin Sellers ዝርዝር እና Coin ግዢ መረጃ።");
-        return;
-      }
-      if (label === "Invite Friends") {
-        openInfo("Invite Friends (ጓደኛ መጋበዝ)", "🎁 ጓደኞችዎን በ Referral Link ይጋብዙ እና ሽልማት ያግኙ።\nInvite Code: ANU-" + state.id);
-        return;
-      }
-      if (label === "Medal") {
-        openInfo("Medal (ሜዳሊያ)", "🏅 የተገኙ ሜዳሊያዎች እና Honor Badges።");
-        return;
-      }
-      if (label === "SVIP") {
-        openInfo("SVIP (VIP አገልግሎት)", "👑 VIP & SVIP Privileges: Special Entry, Frame, Badge & Priority Support።");
-        return;
-      }
-      if (label === "Level") {
-        openInfo("Level (የተጠቃሚ ደረጃ)", "📈 Current Level: LV.18 • Wealth & Charm Level progress።");
-        return;
-      }
-      if (label === "Store") {
-        openAvatarFramePicker();
-        return;
-      }
-      if (label === "My Items") {
-        openInfo("My Items (የእኔ እቃዎች)", "🎒 የእርስዎ Frames፣ Badges፣ Entrance Effects እና Items።");
-        return;
-      }
-      if (label === "CP & Relationship") {
-        openInfo("CP & Relationship (የጥንዶች አገልግሎት)", "💑 Partner / CP Binding እና Relationship Level።");
-        return;
-      }
-      if (label === "Family") {
-        openInfo("Family (የቤተሰብ ስርዓት)", "👨‍👩‍👧‍👦 Create or join a Family, family tasks & family ranking።");
-        return;
-      }
-      if (label === "Language") {
-        currentLang = currentLang.startsWith("Amharic") ? "English" : "Amharic (አማርኛ)";
-        openInfo("Language (ቋንቋ መቀየሪያ)", "🌐 Selected Language: " + currentLang);
-        return;
-      }
-      if (label === "Feedback") {
-        openInfo("Feedback (አስተያየት)", "💬 አስተያየትዎን ወይም ሪፖርትዎን ለአስተዳዳሪ ይላኩ።");
-        return;
-      }
-      if (label === "Settings") {
-        openInfo("Settings (ሴቲንግ)", "⚙️ Account, Privacy, Notifications & Cache settings።");
-        return;
-      }
-      if (label === "Admin Panel") {
-        openInfo("Admin Panel (የአስተዳዳሪ ስርዓት)", "🛡️ User, Agency, Host, Coin, Diamond, Gift, Room, VIP, Withdrawal, Ban & Reports management.\n(Note: Full live moderation & database actions connect to backend API.)");
-        return;
-      }
-
+      if (label === "Avatar Frame") { openAvatarFramePicker(); return; }
       if (label === "Agent Center" || label === "Selling Coins") {
         openSheet(`
           <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
@@ -1804,7 +981,7 @@ Status: Applied Cash Out
     function transferAgentCoins() {
       if (state.agentCoins < 50000) return;
       state.agentCoins -= 50000;
-      if (!isOwner()) state.coins += 50000;
+      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 50000;
       state.history.unshift({ title: "Agent Transfer", amt: "+50K Coins", time: "Just now" });
       saveState(); syncMeUI(); closeModal(); openInfo("Done", "+50K Coins ተላልፏል።");
     }
@@ -1845,13 +1022,10 @@ Status: Applied Cash Out
     }
 
     function doRecharge(amt) {
-      if (isOwner()) {
-        state.coins = Infinity;
-      } else {
-        state.coins = (typeof state.coins === "number" ? state.coins : 0) + amt;
-      }
+      if (isOwner()) state.coins = Infinity;
+      else state.coins = (typeof state.coins === "number" ? state.coins : 0) + amt;
       state.history.unshift({ title: "Recharge", amt: isOwner() ? "∞" : "+" + fmt(amt) + " Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Success", `Recharge ተጠናቋል።`);
+      saveState(); syncMeUI(); closeModal(); openInfo("Success", "Recharge ተጠናቋል።");
     }
 
     function doWithdraw() {
@@ -1870,7 +1044,7 @@ Status: Applied Cash Out
       state.gems -= val;
       if (!isOwner()) state.coins = (typeof state.coins === "number" ? state.coins : 0) + gained;
       state.history.unshift({ title: "Exchange", amt: isOwner() ? "∞" : `+${fmt(gained)} Coins`, time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Exchanged", `Exchange ተጠናቋል።`);
+      saveState(); syncMeUI(); closeModal(); openInfo("Exchanged", "Exchange ተጠናቋል።");
     }
 
     function openEditProfile() {
@@ -1908,23 +1082,5 @@ Status: Applied Cash Out
 
     renderTopbar(); syncMeUI(); renderFilters(); renderRooms(); renderGames2(); renderMessages(); renderMeMenu(); renderFloatingMini();
   </script>
-
-  <div id="goldenRoosterOverlay" class="rooster-gift-overlay">
-    <div class="rooster-stage-card">
-      <div class="rooster-halo"></div>
-      <span class="rooster-sparkle" style="top:18px;left:24px;animation-delay:0s;">✦</span>
-      <span class="rooster-sparkle" style="top:36px;right:26px;animation-delay:0.35s;">✨</span>
-      <span class="rooster-sparkle" style="bottom:86px;left:20px;animation-delay:0.65s;">✦</span>
-      <span class="rooster-sparkle" style="bottom:94px;right:22px;animation-delay:0.2s;">✨</span>
-      <div class="rooster-bird-wrap">
-        <span class="rooster-wing-left">🪽</span>
-        <span class="rooster-core-icon">🐓</span>
-        <span class="rooster-wing-right">🪽</span>
-      </div>
-      <div class="rooster-eggs-pile">🥚✨🥚✨🥚</div>
-      <div class="rooster-caption-box" id="roosterCaptionText">👑 GOLDEN ROOSTER GIFT</div>
-    </div>
-  </div>
-
 </body>
 </html>
