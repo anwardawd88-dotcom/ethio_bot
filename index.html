@@ -4,428 +4,297 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>LIVO LIVE</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-light: #f6f3fc;
-      --surface: #ffffff;
-      --surface-soft: #faf7ff;
+      --bg: #f5f2fc;
+      --card: #ffffff;
+      --soft: #faf7ff;
       --ink: #171126;
       --muted: #685e82;
-      --line: #e7dff7;
+      --line: #e6def7;
       --purple: #7c3aed;
-      --purple-deep: #3b0d6e;
       --pink: #ec4899;
       --gold: #f59e0b;
-      --gold-bright: #fde047;
-      --orange: #f97316;
       --grad-brand: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f97316 100%);
       --grad-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
-      --grad-3d: linear-gradient(160deg, #2d0b59 0%, #16062c 65%, #0c0318 100%);
-      --shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-light); color: var(--ink); min-height: 100vh; padding-bottom: 84px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 84px; }
 
-    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-    .brand-name { font-size: 22px; font-weight: 950; letter-spacing: 0.6px; line-height: 1; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .page-heading { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; color: var(--purple-deep); }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .home-btn { width: 38px; height: 38px; border-radius: 12px; border: none; background: var(--grad-brand); color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .brand-badge { width: 36px; height: 36px; border-radius: 11px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+    .brand-name { font-size: 20px; font-weight: 950; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-title { font-size: 19px; font-weight: 900; color: #2e1065; }
+    .top-btns { display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--line); background: var(--soft); font-size: 15px; font-weight: 900; cursor: pointer; }
+    .home-btn { width: 36px; height: 36px; border-radius: 11px; border: none; background: var(--grad-brand); color: #fff; font-size: 16px; cursor: pointer; }
 
-    .search-bar-wrap { display: none; padding: 10px 14px 4px; }
-    .search-bar-wrap.open { display: block; }
+    .search-wrap { display: none; padding: 10px 14px 2px; }
+    .search-wrap.open { display: block; }
 
-    .page { display: none; padding: 12px 14px; animation: fadeIn .2s ease; }
+    .page { display: none; padding: 12px 14px; }
     .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .section-title { font-size: 13.5px; font-weight: 900; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .row-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 12px; }
+    .row-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
     .row-scroll::-webkit-scrollbar { display: none; }
-    .chip { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .chip { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--grad-brand); color: #fff; border-color: transparent; }
 
-    .empty-box { background: var(--surface); border: 1px dashed var(--line); border-radius: 18px; padding: 26px 16px; text-align: center; color: var(--muted); }
+    .empty-box { background: #fff; border: 1px dashed var(--line); border-radius: 18px; padding: 26px 14px; text-align: center; color: var(--muted); }
     .empty-box b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
 
-    .room-card { display: flex; gap: 11px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .frame-ring { position: relative; width: 60px; height: 60px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
-    .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; overflow: hidden; }
-    .room-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .lv-tag { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); background: #1e1035; color: var(--gold-bright); font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold); white-space: nowrap; }
-    .room-info { flex: 1; min-width: 0; }
-    .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
-    .room-title { font-size: 14px; font-weight: 900; }
-    .cat-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #f3e8ff; color: var(--purple); }
-    .room-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .room-foot { font-size: 11px; font-weight: 800; color: #b45309; }
-    .enter-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+    .room-card { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; }
+    .room-av { width: 54px; height: 54px; border-radius: 16px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; overflow: hidden; flex-shrink: 0; }
+    .room-av img { width: 100%; height: 100%; object-fit: cover; }
+    .room-meta { flex: 1; min-width: 0; }
+    .room-name { font-size: 14px; font-weight: 900; }
+    .room-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .enter-btn { border: none; border-radius: 12px; background: var(--grad-brand); color: #fff; padding: 8px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
 
-    .game-arena { background: var(--grad-3d); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 22px; padding: 14px; color: #fff; box-shadow: 0 14px 32px rgba(45, 11, 89, 0.28); }
-    .game-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
-    .g-tile-lg { background: linear-gradient(180deg, rgba(124,58,237,0.36), rgba(20,7,40,0.95)); border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 18px; padding: 14px 10px; text-align: center; cursor: pointer; box-shadow: 0 5px 0 #1b0736, 0 8px 16px rgba(0,0,0,0.38); }
-    .g-icon-lg { width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-    .g-name-lg { font-size: 12.5px; font-weight: 900; color: #fff; }
-
-    .msg-item { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-    .msg-item:last-child { border-bottom: none; }
-    .m-av { width: 44px; height: 44px; border-radius: 14px; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-
-    .me-head { display: flex; align-items: center; gap: 12px; }
-    .me-photo { width: 64px; height: 64px; border-radius: 50%; padding: 3px; flex-shrink: 0; }
-    .me-photo-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    .vip-badge { display: inline-block; background: var(--grad-gold); color: #1b0f00; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
-    .social-4 { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; background: var(--surface-soft); border-radius: 14px; padding: 10px 4px; margin-top: 12px; border: 1px solid var(--line); }
-    .social-4 b { display: block; font-size: 14px; font-weight: 900; }
-    .social-4 span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .act-btn { border: none; border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .game-tile { background: linear-gradient(160deg, #2b0b57, #120526); color: #fff; border: 1px solid rgba(250,204,21,0.4); border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; }
+    .game-tile span { display: block; font-size: 28px; margin-bottom: 6px; }
+
+    .me-top { display: flex; align-items: center; gap: 12px; }
+    .me-av { width: 60px; height: 60px; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 3px solid var(--gold); }
+    .stat-box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .btn { border: none; border-radius: 12px; padding: 10px 8px; font-size: 12px; font-weight: 900; cursor: pointer; }
     .btn-grad { background: var(--grad-brand); color: #fff; }
-    .btn-gold { background: var(--grad-gold); color: #1a1002; }
-    .btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
-    .menu-tile { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .menu-tile span { display: block; font-size: 18px; margin-bottom: 4px; }
-    .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .btn-gold { background: var(--grad-gold); color: #1b0f00; }
+    .btn-soft { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
     .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
 
-    .av-frame { position: relative; border-radius: 50%; padding: 3px; display: inline-flex; align-items: center; justify-content: center; }
-    .av-frame.frame-gold { background: linear-gradient(135deg, #fef08a, #f59e0b, #ea580c); box-shadow: 0 0 12px rgba(245, 158, 11, 0.5); }
-    .av-frame.frame-neon { background: linear-gradient(135deg, #a855f7, #ec4899, #f43f5e); box-shadow: 0 0 12px rgba(236, 72, 153, 0.5); }
-    .av-frame.frame-blue { background: linear-gradient(135deg, #38bdf8, #2563eb, #06b6d4); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
-    .av-frame.frame-royal { background: linear-gradient(135deg, #fde047, #f59e0b, #9333ea); box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
-    .av-frame.frame-default { background: linear-gradient(135deg, #94a3b8, #64748b); }
-    .frame-card { border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; background: var(--surface-soft); }
-    .frame-card.selected { border-color: var(--purple); background: #f3e8ff; }
-
-    /* FULL SCREEN VOICE STAGE: ONLY SHOWN WHEN INSIDE A ROOM */
-    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; background: radial-gradient(circle at 50% 18%, #261447 0%, #100822 52%, #070311 100%); background-size: cover; background-position: center; color: #fff; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    /* VOICE ROOM STAGE */
+    .voice-stage { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; background: radial-gradient(circle at 50% 18%, #261447 0%, #100822 55%, #070311 100%); background-size: cover; background-position: center; color: #fff; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .voice-stage.open { display: flex; }
 
-    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(14, 8, 28, 0.75); border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; }
-    .vr-pill-box { display: flex; align-items: center; gap: 9px; background: rgba(58, 28, 106, 0.65); border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 22px; padding: 5px 12px 5px 6px; min-width: 0; }
-    .vr-cover { width: 38px; height: 38px; border-radius: 50%; padding: 2px; background: var(--grad-gold); flex-shrink: 0; }
-    .vr-cover-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 15px; }
-    .vr-cover-in img { width: 100%; height: 100%; object-fit: cover; }
+    .vr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(12, 7, 26, 0.78); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .vr-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .vr-cover { width: 38px; height: 38px; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #facc15; flex-shrink: 0; }
+    .vr-cover img { width: 100%; height: 100%; object-fit: cover; }
     .vr-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .count-badge { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; }
-    .vr-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.12); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
+    .vr-count { background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.45); color: #fde047; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; }
+    .vr-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-weight: 900; cursor: pointer; }
 
-    .vr-scroll-body { flex: 1; overflow-y: auto; padding: 10px 14px 8px; }
+    .vr-body { flex: 1; overflow-y: auto; padding: 10px 14px 8px; }
+    .host-wrap { display: flex; justify-content: center; margin: 6px 0 14px; }
+    .seats-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 16px; margin-bottom: 12px; }
+    .seat-cell { text-align: center; cursor: pointer; }
+    .seat-ring { width: 54px; height: 54px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #facc15, #6366f1, #ec4899); }
+    .seat-core { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at top, #1d4ed8, #0f172a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+    .seat-name { font-size: 11px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-id { font-size: 9.5px; font-weight: 800; color: #93c5fd; }
+    .seat-gift { font-size: 10px; font-weight: 950; color: #fde047; margin-top: 1px; }
 
-    .host-row { display: flex; justify-content: center; margin: 6px 0 14px; }
-    .seats-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; row-gap: 16px; margin-bottom: 12px; }
-    .seat-item { text-align: center; cursor: pointer; }
-    .seat-circle-wrap { width: 54px; height: 54px; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #facc15, #6366f1, #ec4899); box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
-    .seat-circle-in { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at top, #1d4ed8, #0f172a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
-    .seat-sub-label { font-size: 11px; font-weight: 900; color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .seat-id-label { font-size: 9.5px; font-weight: 800; color: #93c5fd; }
-    .seat-gift-count { font-size: 10px; font-weight: 950; color: #fde047; margin-top: 1px; }
+    .vr-notice { background: rgba(124,58,237,0.22); border: 1px solid rgba(192,132,252,0.35); color: #e9d5ff; border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; margin-bottom: 7px; }
+    .vr-rule { background: rgba(88,28,135,0.45); border: 1px solid rgba(250,204,21,0.38); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; color: #fef08a; font-size: 11px; }
+    .vr-chat { background: rgba(8,5,18,0.68); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 8px; height: 86px; overflow-y: auto; font-size: 11.5px; }
+    .chat-bar { display: none; gap: 6px; padding: 6px 12px 0; background: rgba(10,5,22,0.94); }
+    .chat-bar.open { display: flex; }
 
-    .room-notice-box { background: rgba(124, 58, 237, 0.22); border: 1px solid rgba(192, 132, 252, 0.35); color: #e9d5ff; border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; margin-bottom: 7px; }
-    .rule-msg-card { background: rgba(88, 28, 135, 0.45); border: 1px solid rgba(250, 204, 21, 0.38); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; color: #fef08a; font-size: 11px; line-height: 1.4; }
-    .room-chat-box { background: rgba(8, 5, 18, 0.68); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 8px; height: 86px; overflow-y: auto; font-size: 11.5px; }
-    .chat-send-bar { display: none; gap: 6px; padding: 6px 12px 0; background: rgba(10, 5, 22, 0.94); flex-shrink: 0; }
-    .chat-send-bar.open { display: flex; }
+    .vr-actions { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin: 0 10px 26px; border-radius: 18px; background: rgba(14,7,30,0.94); border: 1px solid rgba(250,204,21,0.5); }
+    .vr-act-btn { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .vr-gift-btn { flex: 1; height: 50px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; }
+    .vr-menu-btn { width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; cursor: pointer; }
 
-    /* INSIDE-ROOM ACTION BAR LIFTED ABOVE BOTTOM EDGE */
-    .vr-room-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin: 0 10px 26px; border-radius: 18px; background: rgba(14, 7, 30, 0.94); border: 1px solid rgba(250, 204, 21, 0.5); box-shadow: 0 8px 20px rgba(0,0,0,0.45); flex-shrink: 0; }
-    .vr-chat-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(147, 197, 253, 0.4); background: rgba(37, 99, 235, 0.35); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
-    .vr-gift-btn-lg { flex: 1; height: 50px; border-radius: 15px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14px; font-weight: 950; cursor: pointer; box-shadow: 0 5px 16px rgba(245,158,11,0.4); }
-    .vr-game-btn-lg { height: 50px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(250,204,21,0.5); background: rgba(147, 51, 234, 0.45); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
-    .four-rect-btn-lg { width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 85; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; padding: 7px 14px; }
+    .marquee-wrap.active { display: block; }
+    .marquee-txt { display: inline-block; white-space: nowrap; color: #fff; font-size: 12.5px; font-weight: 950; animation: slideBanner 3.2s linear forwards; }
+    @keyframes slideBanner { 0% { transform: translateX(100vw); } 100% { transform: translateX(-120%); } }
 
-    .gift-marquee-wrap { display: none; position: fixed; top: 68px; left: 10px; right: 10px; z-index: 85; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); border: 2px solid #fef08a; padding: 7px 14px; }
-    .gift-marquee-wrap.active { display: block; }
-    .gift-marquee-text { display: inline-block; white-space: nowrap; color: #fff; font-size: 12.5px; font-weight: 950; animation: slideAcross 3.2s linear forwards; }
-    @keyframes slideAcross { 0% { transform: translateX(100vw); } 100% { transform: translateX(-120%); } }
+    .mini-room { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 60px; height: 60px; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; align-items: center; justify-content: center; border: 3px solid var(--gold); cursor: pointer; overflow: hidden; }
+    .mini-room.active { display: flex; }
+    .mini-room img { width: 100%; height: 100%; object-fit: cover; }
 
-    .rooster-gift-overlay { display: none; position: fixed; inset: 0; z-index: 95; background: radial-gradient(circle at center, rgba(245, 158, 11, 0.34), rgba(18, 7, 38, 0.86)); align-items: center; justify-content: center; pointer-events: none; }
-    .rooster-gift-overlay.active { display: flex; animation: roosterFade 3.2s ease forwards; }
-    @keyframes roosterFade { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
-    .rooster-stage-card { width: 240px; height: 290px; border-radius: 26px; background: radial-gradient(circle at 50% 25%, #fef08a 0%, #f59e0b 45%, #451a03 100%); border: 2.5px solid #fef08a; box-shadow: 0 0 38px rgba(250, 204, 21, 0.75); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 12px; }
-    .rooster-core-icon { font-size: 74px; animation: roosterBounce 0.9s ease-in-out infinite alternate; }
-    @keyframes roosterBounce { from { transform: scale(0.95) translateY(3px); } to { transform: scale(1.08) translateY(-6px); } }
-    .rooster-caption-box { background: rgba(24, 10, 4, 0.88); border: 1.5px solid #fde047; border-radius: 14px; padding: 7px 10px; text-align: center; color: #fef08a; width: 100%; }
-
-    .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
-    .floating-mini.active { display: block; }
-    .floating-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; animation: spin360 5s linear infinite; }
-    .floating-inner img { width: 100%; height: 100%; object-fit: cover; }
-    @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .modal { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(15,8,28,0.68); align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
-    .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; }
+    .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 16px; }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-x { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; font-weight: 900; cursor: pointer; }
+    .close-x { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); font-weight: 900; cursor: pointer; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); background: #ffffff; border-top: 1px solid var(--line); padding: 7px 6px 10px; box-shadow: 0 -6px 20px rgba(23,17,38,0.06); }
-    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
-    .nav-item.active { color: var(--purple); background: #f5f0ff; }
-    .nav-item span:first-child { font-size: 18px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--line); padding: 7px 6px 10px; }
+    .nav-btn { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
+    .nav-btn.active { color: var(--purple); background: #f5f0ff; }
+    .nav-btn span:first-child { font-size: 18px; }
   </style>
 </head>
 <body>
   <header class="topbar" id="topbar"></header>
 
-  <div class="search-bar-wrap" id="searchWrap">
+  <div class="search-wrap" id="searchWrap">
     <input id="roomSearch" class="inp" style="margin-bottom:0;" placeholder="ክፍል ወይም ሀገር ፈልግ..." oninput="renderRooms()" />
   </div>
 
   <section id="tab-party" class="page active">
-    <div class="section-title"><span>🌍 Country Filters</span></div>
-    <div class="row-scroll" id="countryBar" style="margin-bottom:10px;"></div>
-    <div class="section-title"><span>🔥 Room Categories</span></div>
-    <div class="row-scroll" id="catBar" style="margin-bottom:12px;"></div>
+    <div class="row-scroll" id="countryBar"></div>
+    <div class="row-scroll" id="catBar"></div>
     <div id="roomsList"></div>
   </section>
 
   <section id="tab-game" class="page">
-    <div class="game-arena">
-      <div class="game-grid-2" id="gameGrid2"></div>
-    </div>
+    <div class="grid-2" id="gamesGrid"></div>
   </section>
 
   <section id="tab-message" class="page">
-    <div class="card"><div id="msgList"></div></div>
+    <div class="card" id="msgList"></div>
   </section>
 
   <section id="tab-me" class="page">
     <div class="card">
-      <div class="me-head">
-        <div class="me-photo av-frame frame-gold" id="meFrameWrap" onclick="openAvatarFramePicker()" style="cursor:pointer;">
-          <div class="me-photo-in" id="meAvatar">A</div>
-        </div>
+      <div class="me-top">
+        <div class="me-av" id="meAv">A</div>
         <div style="flex:1;">
           <div style="font-size:16px;font-weight:900;" id="meName">Anu VIP</div>
           <div style="font-size:12px;color:var(--muted);">ID: <span id="meId">0</span> • <span id="meCountry">Ethiopia</span></div>
-          <span class="vip-badge">👑 VIP 6 • LV.18</span>
         </div>
-        <button class="act-btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
-      </div>
-      <div class="social-4">
-        <div onclick="openInfo('Friends','👥 Friends: 128')"><b>128</b><span>Friends</span></div>
-        <div onclick="openInfo('Following','➕ Following: 340')"><b>340</b><span>Following</span></div>
-        <div onclick="openInfo('Followers','❤️ Followers: 2.4K')"><b>2.4K</b><span>Followers</span></div>
-        <div onclick="openInfo('Visitors','👁️ Visitors: 6.1K')"><b>6.1K</b><span>Visitors</span></div>
+        <button class="btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">
-        <span>💰 Wallet & Income</span>
-        <span style="font-size:11.5px;color:var(--purple);cursor:pointer;" onclick="openWallet('history')">History ▸</span>
-      </div>
       <div class="grid-2" style="margin-bottom:8px;">
-        <div class="box-stat" style="margin-bottom:0;">
-          <small style="color:var(--muted);font-weight:700;">Coins Balance</small>
-          <div style="font-size:15px;font-weight:900;color:#b45309;margin-top:2px;" id="meCoins">🪙 ∞</div>
-        </div>
-        <div class="box-stat" style="margin-bottom:0;">
-          <small style="color:var(--muted);font-weight:700;">Gems / Income</small>
-          <div style="font-size:15px;font-weight:900;color:var(--purple);margin-top:2px;" id="meGems">💎 85K</div>
-        </div>
+        <div class="stat-box" style="margin-bottom:0;"><small style="color:var(--muted);">Coins</small><div style="font-size:15px;font-weight:900;color:#b45309;" id="meCoins">🪙 ∞</div></div>
+        <div class="stat-box" style="margin-bottom:0;"><small style="color:var(--muted);">Gems</small><div style="font-size:15px;font-weight:900;color:var(--purple);" id="meGems">💎 85K</div></div>
       </div>
       <div class="grid-3">
-        <button class="act-btn btn-grad" onclick="openWallet('recharge')">💳 Recharge</button>
-        <button class="act-btn btn-gold" onclick="openWallet('withdraw')">💸 Withdraw</button>
-        <button class="act-btn btn-soft" onclick="openWallet('exchange')">🔄 Exchange</button>
+        <button class="btn btn-grad" onclick="openWallet('recharge')">💳 Recharge</button>
+        <button class="btn btn-gold" onclick="openWallet('withdraw')">💸 Withdraw</button>
+        <button class="btn btn-soft" onclick="openWallet('exchange')">🔄 Exchange</button>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="section-title"><span>✨ Tools & Avatar Frame</span></div>
-      <div class="grid-3" id="meMenuGrid"></div>
     </div>
   </section>
 
-  <div id="giftMarquee" class="gift-marquee-wrap">
-    <div id="giftMarqueeText" class="gift-marquee-text"></div>
+  <div id="marqueeWrap" class="marquee-wrap">
+    <div id="marqueeTxt" class="marquee-txt"></div>
   </div>
 
-  <div id="goldenRoosterOverlay" class="rooster-gift-overlay">
-    <div class="rooster-stage-card">
-      <div class="rooster-core-icon">🐓</div>
-      <div style="font-size:22px;">🥚✨🥚✨🥚</div>
-      <div class="rooster-caption-box" id="roosterCaptionText">GOLDEN ROOSTER</div>
-    </div>
-  </div>
-
-  <!-- VOICE STAGE -->
   <div id="voiceStage" class="voice-stage">
     <div class="vr-top">
-      <div class="vr-pill-box">
-        <div class="vr-cover"><div class="vr-cover-in" id="vrCoverBox">🎙️</div></div>
+      <div class="vr-info">
+        <div class="vr-cover" id="vrCover">🎙️</div>
         <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrNameText">Room</div>
-          <div style="font-size:10.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrTopicText">ID: 0</div>
+          <div style="font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrTitle">Room</div>
+          <div style="font-size:10.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="vrSub">ID: 0</div>
         </div>
       </div>
       <div class="vr-right">
-        <div class="count-badge" id="vrMemberCount">👤 0</div>
-        <button class="vr-x" onclick="openExitOptions()">✕</button>
+        <div class="vr-count" id="vrCount">👤 0</div>
+        <button class="vr-close" onclick="openExitSheet()">✕</button>
       </div>
     </div>
 
-    <div class="vr-scroll-body">
-      <div class="host-row" id="hostRow"></div>
-      <div class="seats-grid-8" id="seatsGrid8"></div>
-      <div class="room-notice-box" id="vrNoticeBox">📢 Announcement...</div>
-      <div class="room-chat-box" id="vrChatBox"></div>
+    <div class="vr-body">
+      <div class="host-wrap" id="hostWrap"></div>
+      <div class="seats-8" id="seats8"></div>
+      <div class="vr-notice" id="vrNotice">📢 Announcement...</div>
+      <div class="vr-chat" id="vrChat"></div>
     </div>
 
-    <div class="chat-send-bar" id="chatSendBar">
-      <input id="vrChatInput" class="inp" style="margin-bottom:0;color:#171126;" placeholder="መልዕክት ይጻፉ..." />
-      <button class="act-btn btn-gold" onclick="sendRoomMessage()">Send</button>
+    <div class="chat-bar" id="chatBar">
+      <input id="chatInp" class="inp" style="margin-bottom:0;color:#171126;" placeholder="መልዕክት ይጻፉ..." />
+      <button class="btn btn-gold" onclick="sendChat()">Send</button>
     </div>
 
-    <div class="vr-room-bar">
-      <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()"><span>💬</span><span>Chat</span></button>
-      <button class="vr-gift-btn-lg" onclick="openGiftPicker()">🎁 GIFT</button>
-      <button class="vr-game-btn-lg" onclick="openRoomGamesModal()"><span>🎮</span><span>Game</span></button>
-      <button class="four-rect-btn-lg" onclick="openRoomEditMenu()">⊞</button>
+    <div class="vr-actions">
+      <button class="vr-act-btn" onclick="toggleChatBar()">💬 Chat</button>
+      <button class="vr-gift-btn" onclick="openGiftSheet()">🎁 GIFT</button>
+      <button class="vr-act-btn" onclick="openGamesSheet()">🎮 Game</button>
+      <button class="vr-menu-btn" onclick="openRoomMenu()">⊞</button>
     </div>
   </div>
 
-  <div id="floatingMini" class="floating-mini" onclick="restoreMinimizedRoom()">
-    <div class="floating-inner" id="floatingInner">🎙️</div>
-  </div>
+  <div id="miniRoom" class="mini-room" onclick="restoreRoom()">🎙️</div>
 
-  <input type="file" id="bgFileInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)" />
-  <input type="file" id="coverFileInput" accept="image/*" style="display:none;" onchange="handleCoverUpload(event)" />
+  <input type="file" id="bgInput" accept="image/*" style="display:none;" onchange="pickBg(event)" />
+  <input type="file" id="coverInput" accept="image/*" style="display:none;" onchange="pickCover(event)" />
 
   <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
-    <div class="sheet" id="sheetBody"></div>
+    <div class="sheet" id="sheet"></div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="tab-party" onclick="switchTab(this)"><span>🎉</span><span>PARTY</span></button>
-    <button class="nav-item" data-tab="tab-game" onclick="switchTab(this)"><span>🎮</span><span>GAME</span></button>
-    <button class="nav-item" data-tab="tab-message" onclick="switchTab(this)"><span>💬</span><span>MESSAGE</span></button>
-    <button class="nav-item" data-tab="tab-me" onclick="switchTab(this)"><span>👤</span><span>ME</span></button>
+    <button class="nav-btn active" data-tab="tab-party" onclick="switchTab(this)"><span>🎉</span><span>PARTY</span></button>
+    <button class="nav-btn" data-tab="tab-game" onclick="switchTab(this)"><span>🎮</span><span>GAME</span></button>
+    <button class="nav-btn" data-tab="tab-message" onclick="switchTab(this)"><span>💬</span><span>MESSAGE</span></button>
+    <button class="nav-btn" data-tab="tab-me" onclick="switchTab(this)"><span>👤</span><span>ME</span></button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "livo_live_clean_v1";
-    const APP_RULES_TEXT = "📜 የ LIVO LIVE ህግ፡ እርስ በርስ መከባበር፣ ስድብና አፀያፊ ቃላት አለመጠቀም፣ የሩሙን ህግ ማክበር ግዴታ ነው።";
-    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const KEY = "livo_fresh_v1";
+    const RULE_TEXT = "📜 የ LIVO LIVE ህግ፡ እርስ በርስ መከባበር፣ ስድብና አፀያፊ ቃላት አለመጠቀም፣ የሩሙን ህግ ማክበር ግዴታ ነው።";
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
-    const defaultState = {
-      activeTab: "tab-party",
-      nextUserId: 1,
+    const initState = {
+      tab: "tab-party",
+      nextId: 1,
       name: "Anu VIP",
       id: "0",
       country: "All",
-      category: "Popular",
-      avatarFrame: "frame-gold",
+      cat: "Popular",
       coins: Infinity,
       gems: 85000,
-      agentCoins: 500000,
       rooms: [],
       activeRoomId: null,
-      minimized: false,
+      mini: false,
       history: []
     };
 
-    let state = loadState();
-    function loadState() {
+    let st = loadSt();
+    function loadSt() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const merged = Object.assign({}, defaultState, parsed);
-        if (merged.id === "0" || merged.coins === null) merged.coins = Infinity;
-        return merged;
-      } catch (e) {
-        return Object.assign({}, defaultState);
-      }
+        const raw = localStorage.getItem(KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        const m = Object.assign({}, initState, p);
+        if (m.id === "0" || m.coins === null) m.coins = Infinity;
+        return m;
+      } catch (e) { return Object.assign({}, initState); }
     }
-    function saveState() {
+    function saveSt() {
       try {
-        const copy = Object.assign({}, state, { coins: state.coins === Infinity ? "INF" : state.coins });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+        const c = Object.assign({}, st, { coins: st.coins === Infinity ? "INF" : st.coins });
+        localStorage.setItem(KEY, JSON.stringify(c));
       } catch (e) {}
     }
 
-    const isOwner = () => String(state.id) === "0";
-    const formatCoins = n => (n === Infinity || n === "INF" || isOwner()) ? "∞" : (n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n));
+    const isOwner = () => String(st.id) === "0";
+    const fmtCoins = n => (n === Infinity || n === "INF" || isOwner()) ? "∞" : (n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n));
     const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n);
 
     const countries = ["All", "Ethiopia", "UAE", "Saudi Arabia", "Kenya", "USA", "UK", "Qatar"];
-    const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
-    const giftTiers = [1000, 10000, 100000, 1000000, 10000000, 80000000, 100000000, 500000000];
-    const avatarFrames = [
-      { id: "frame-gold", name: "Golden King", badge: "ወርቃማ", bg: "linear-gradient(135deg,#fef08a,#f59e0b,#ea580c)" },
-      { id: "frame-neon", name: "Neon Pink", badge: "ሐምራዊ/ሮዝ", bg: "linear-gradient(135deg,#a855f7,#ec4899,#f43f5e)" },
-      { id: "frame-blue", name: "Cyber Blue", badge: "ሰማያዊ", bg: "linear-gradient(135deg,#38bdf8,#2563eb,#06b6d4)" },
-      { id: "frame-royal", name: "Royal Crown", badge: "ንጉሣዊ", bg: "linear-gradient(135deg,#fde047,#f59e0b,#9333ea)" },
-      { id: "frame-default", name: "Classic Silver", badge: "መደበኛ", bg: "linear-gradient(135deg,#94a3b8,#64748b)" }
-    ];
-    const games21 = [
-      ["Jungle Hunter", "🌴", "#15803d"], ["Chubby Poko", "🐼", "#9333ea"],
-      ["Golden Train", "🚂", "#d97706"], ["Greedy Cat", "🐱", "#db2777"],
-      ["Bali Trip", "🏝️", "#0891b2"], ["Zeus", "⚡", "#4f46e5"],
-      ["Crash", "🚀", "#dc2626"], ["Crush Race", "🏎️", "#ea580c"],
-      ["World Cup", "⚽", "#16a34a"], ["Crash Cricket", "🏏", "#2563eb"],
-      ["Plinko", "🟡", "#ca8a04"], ["Boss Fishing", "🐟", "#0284c7"],
-      ["Lucky Number", "🎲", "#7c3aed"], ["Teen Patti", "🃏", "#be123c"],
-      ["Dragon vs Tiger", "🐉", "#b91c1c"], ["Gilded Spin", "🎡", "#eab308"],
-      ["Fruit Ferris Wheel", "🍓", "#e11d48"], ["Knife Master", "🗡️", "#475569"],
-      ["Bullfight", "🐂", "#991b1b"], ["Russian Roulette", "🎯", "#6d28d9"],
-      ["Sic Bo", "🎲", "#c2410c"]
-    ];
-    const messages = [
-      { name: "LIVO System", sub: "እንኳን ወደ LIVO LIVE በደህና መጡ!", time: "Now", ico: "📢" },
-      { name: "Room Activity", sub: "የሩም መልዕክቶች እዚህ ይታያሉ።", time: "Today", ico: "🎤" }
-    ];
-    const meMenuItems = [
-      ["🖼️", "Avatar Frame"], ["🏢", "Agent Center"], ["🪙", "Selling Coins"],
-      ["✅", "Task"], ["📈", "Level"], ["👑", "VIP"]
+    const cats = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP"];
+    const giftAmounts = [1000, 10000, 100000, 1000000, 10000000, 80000000, 100000000, 500000000];
+    const games = [
+      ["Jungle Hunter", "🌴"], ["Chubby Poko", "🐼"], ["Golden Train", "🚂"], ["Greedy Cat", "🐱"],
+      ["Bali Trip", "🏝️"], ["Zeus", "⚡"], ["Crash", "🚀"], ["Crush Race", "🏎️"],
+      ["World Cup", "⚽"], ["Crash Cricket", "🏏"], ["Plinko", "🟡"], ["Boss Fishing", "🐟"],
+      ["Lucky Number", "🎲"], ["Teen Patti", "🃏"], ["Dragon vs Tiger", "🐉"], ["Gilded Spin", "🎡"],
+      ["Fruit Ferris Wheel", "🍓"], ["Knife Master", "🗡️"], ["Bullfight", "🐂"], ["Russian Roulette", "🎯"],
+      ["Sic Bo", "🎲"]
     ];
 
-    function triggerGiftMarquee(msg) {
-      const wrap = document.getElementById("giftMarquee");
-      const txt = document.getElementById("giftMarqueeText");
-      txt.textContent = msg;
-      wrap.classList.remove("active");
-      void wrap.offsetWidth;
-      wrap.classList.add("active");
-      clearTimeout(window._marqueeTimer);
-      window._marqueeTimer = setTimeout(() => wrap.classList.remove("active"), 3200);
+    function showMarquee(text) {
+      const w = document.getElementById("marqueeWrap");
+      const t = document.getElementById("marqueeTxt");
+      t.textContent = text;
+      w.classList.remove("active");
+      void w.offsetWidth;
+      w.classList.add("active");
+      clearTimeout(window._mTimer);
+      window._mTimer = setTimeout(() => w.classList.remove("active"), 3200);
     }
 
-    function triggerGoldenRoosterAnimation(senderName, targetName, amtFormatted) {
-      const overlay = document.getElementById("goldenRoosterOverlay");
-      const cap = document.getElementById("roosterCaptionText");
-      if (!overlay || !cap) return;
-      cap.innerHTML = `<div style="font-size:12px;font-weight:950;">🐓 ${senderName} ➔ ${targetName}</div><div style="font-size:15px;font-weight:950;color:#fff;">🎁 ${amtFormatted}</div>`;
-      overlay.classList.remove("active");
-      void overlay.offsetWidth;
-      overlay.classList.add("active");
-      clearTimeout(window._roosterTimer);
-      window._roosterTimer = setTimeout(() => overlay.classList.remove("active"), 3200);
-    }
-
-    function renderTopbar() {
+    function renderTop() {
       const tb = document.getElementById("topbar");
       const sw = document.getElementById("searchWrap");
-      if (state.activeTab === "tab-party") {
-        tb.innerHTML = `
-          <div class="brand"><div class="brand-badge">L</div><div class="brand-name">LIVO LIVE</div></div>
-          <div class="top-actions">
-            <button class="icon-btn" onclick="toggleSearch()">🔍</button>
-            <button class="home-btn" onclick="onHomeClick()">🏠</button>
-          </div>
-        `;
+      if (st.tab === "tab-party") {
+        tb.innerHTML = `<div class="brand"><div class="brand-badge">L</div><div class="brand-name">LIVO LIVE</div></div><div class="top-btns"><button class="icon-btn" onclick="toggleSearch()">🔍</button><button class="home-btn" onclick="onHome()">🏠</button></div>`;
       } else {
         sw.classList.remove("open");
-        const headingText = state.activeTab === "tab-game" ? "GAME CENTER" : (state.activeTab === "tab-message" ? "MESSAGE" : "ME");
-        tb.innerHTML = `<div class="page-heading">${headingText}</div><div></div>`;
+        const title = st.tab === "tab-game" ? "GAME CENTER" : (st.tab === "tab-message" ? "MESSAGE" : "ME");
+        tb.innerHTML = `<div class="page-title">${title}</div><div></div>`;
       }
     }
 
@@ -435,652 +304,381 @@
       if (sw.classList.contains("open")) setTimeout(() => document.getElementById("roomSearch").focus(), 50);
     }
 
-    function onHomeClick() {
-      if (state.activeRoomId && state.rooms.some(r => r.id === state.activeRoomId)) {
-        state.minimized = false; saveState(); openVoiceStage(state.activeRoomId); return;
+    function onHome() {
+      if (st.activeRoomId && st.rooms.some(r => r.id === st.activeRoomId)) {
+        st.mini = false; saveSt(); enterRoom(st.activeRoomId); return;
       }
-      openRoomSetupSheet();
+      openCreateRoomSheet();
     }
 
-    function openRoomSetupSheet() {
+    function openCreateRoomSheet() {
       openSheet(`
-        <div class="sheet-top"><b>🏠 ሩም ክፈት (ID: ${state.id})</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="setupName" class="inp" placeholder="የሩም ስም..." />
-        <input id="setupTopic" class="inp" placeholder="የሩሙ ቶፒክ..." />
-        <input id="setupNotice" class="inp" placeholder="Announcement / ማስታወቂያ..." />
-        <select id="setupCountry" class="inp">${countries.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("")}</select>
-        <select id="setupCat" class="inp">${categories.filter(c => c !== "Popular").map(c => `<option value="${c}">${c}</option>`).join("")}</select>
-        <button class="act-btn btn-grad" style="width:100%;" onclick="createRoom()">ሩሙን ክፈት እና ግባ</button>
+        <div class="sheet-top"><b>🏠 ሩም ክፈት (ID: ${st.id})</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="rName" class="inp" placeholder="የሩም ስም..." />
+        <input id="rTopic" class="inp" placeholder="የሩሙ ቶፒክ..." />
+        <input id="rNotice" class="inp" placeholder="Announcement / ማስታወቂያ..." />
+        <select id="rCountry" class="inp">${countries.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("")}</select>
+        <select id="rCat" class="inp">${cats.filter(c => c !== "Popular").map(c => `<option value="${c}">${c}</option>`).join("")}</select>
+        <button class="btn btn-grad" style="width:100%;" onclick="createRoom()">ሩሙን ክፈት እና ግባ</button>
       `);
     }
 
     function createRoom() {
-      const name = (document.getElementById("setupName").value || "").trim();
-      const topic = (document.getElementById("setupTopic").value || "Welcome").trim();
-      const notice = (document.getElementById("setupNotice").value || "Announcement: Welcome to LIVO LIVE!").trim();
-      const country = document.getElementById("setupCountry").value || "Ethiopia";
-      const cat = document.getElementById("setupCat").value || "Voice Chat";
+      const name = (document.getElementById("rName").value || "").trim();
       if (!name) return;
-      const roomId = "room_uid_" + String(state.id);
-      const existingIdx = state.rooms.findIndex(r => r.id === roomId);
-      const newRoom = {
-        id: roomId,
-        roomCodeId: String(state.id),
-        ownerId: String(state.id),
-        hostName: state.name,
-        hostOccupantId: null,
-        name, topic, notice, country, cat,
-        bgUrl: "", coverUrl: "", members: [],
+      const topic = (document.getElementById("rTopic").value || "Welcome").trim();
+      const notice = (document.getElementById("rNotice").value || "Announcement: Welcome!").trim();
+      const country = document.getElementById("rCountry").value || "Ethiopia";
+      const cat = document.getElementById("rCat").value || "Voice Chat";
+      const roomId = "room_" + String(st.id);
+      const room = {
+        id: roomId, ownerId: String(st.id), hostName: st.name, hostOccupantId: null,
+        name, topic, notice, country, cat, bgUrl: "", coverUrl: "", members: [],
         seats: Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null })),
-        roomUserGifts: {},
-        roomGiftUpdatedAt: {},
-        publicChat: [],
-        personalRules: {}
+        roomUserGifts: {}, roomGiftTime: {}, chat: [], rules: {}
       };
-      if (existingIdx >= 0) state.rooms[existingIdx] = newRoom;
-      else state.rooms.unshift(newRoom);
-      saveState(); renderRooms(); closeModal(); openVoiceStage(roomId);
+      const idx = st.rooms.findIndex(r => r.id === roomId);
+      if (idx >= 0) st.rooms[idx] = room; else st.rooms.unshift(room);
+      saveSt(); renderRooms(); closeModal(); enterRoom(roomId);
     }
 
-    function getActiveRoom() { return state.rooms.find(r => r.id === state.activeRoomId) || null; }
+    function activeRoom() { return st.rooms.find(r => r.id === st.activeRoomId) || null; }
 
-    function refreshRoomGiftExpiry(room) {
+    function cleanExpiredGifts(room) {
       if (!room) return;
-      if (!room.roomUserGifts || typeof room.roomUserGifts !== "object") room.roomUserGifts = {};
-      if (!room.roomGiftUpdatedAt || typeof room.roomGiftUpdatedAt !== "object") room.roomGiftUpdatedAt = {};
+      if (!room.roomUserGifts) room.roomUserGifts = {};
+      if (!room.roomGiftTime) room.roomGiftTime = {};
       const now = Date.now();
       Object.keys(room.roomUserGifts).forEach(uid => {
-        const ts = room.roomGiftUpdatedAt[uid];
-        if (ts && (now - ts >= TWENTY_FOUR_HOURS_MS)) {
+        if (room.roomGiftTime[uid] && (now - room.roomGiftTime[uid] >= DAY_MS)) {
           room.roomUserGifts[uid] = 0;
-          delete room.roomGiftUpdatedAt[uid];
+          delete room.roomGiftTime[uid];
         }
       });
     }
 
-    function getUserGiftsInRoom(room, uid) {
+    function getRoomGift(room, uid) {
       if (!room || !uid) return 0;
-      refreshRoomGiftExpiry(room);
+      cleanExpiredGifts(room);
       return room.roomUserGifts[String(uid)] || 0;
     }
 
-    function addUserGiftsInRoom(room, uid, amt) {
+    function addRoomGift(room, uid, amt) {
       if (!room || !uid) return;
-      refreshRoomGiftExpiry(room);
-      const key = String(uid);
-      room.roomUserGifts[key] = (room.roomUserGifts[key] || 0) + amt;
-      room.roomGiftUpdatedAt[key] = Date.now();
+      cleanExpiredGifts(room);
+      const k = String(uid);
+      room.roomUserGifts[k] = (room.roomUserGifts[k] || 0) + amt;
+      room.roomGiftTime[k] = Date.now();
     }
 
-    function openVoiceStage(roomId) {
-      const room = state.rooms.find(r => r.id === roomId);
+    function enterRoom(roomId) {
+      const room = st.rooms.find(r => r.id === roomId);
       if (!room) return;
-      refreshRoomGiftExpiry(room);
-      state.activeRoomId = roomId;
-      state.minimized = false;
-      if (!Array.isArray(room.members)) room.members = [];
-      if (!room.members.includes(state.name)) room.members.push(state.name);
-      if (!Array.isArray(room.seats) || room.seats.length !== 8) {
-        room.seats = Array.from({ length: 8 }, () => ({ occupant: null, occupantId: null }));
-      }
-      if (!Array.isArray(room.publicChat)) room.publicChat = [];
-      if (!room.personalRules || typeof room.personalRules !== "object") room.personalRules = {};
-      room.personalRules[state.id] = APP_RULES_TEXT;
-
-      saveState(); renderRooms(); renderFloatingMini();
+      cleanExpiredGifts(room);
+      st.activeRoomId = roomId; st.mini = false;
+      if (!room.members.includes(st.name)) room.members.push(st.name);
+      if (!room.rules) room.rules = {};
+      room.rules[st.id] = RULE_TEXT;
+      saveSt(); renderRooms(); renderMini();
 
       const stage = document.getElementById("voiceStage");
       stage.style.backgroundImage = room.bgUrl
         ? `linear-gradient(rgba(16,8,34,0.48), rgba(7,3,17,0.84)), url("${room.bgUrl}")`
-        : "radial-gradient(circle at 50% 18%, #261447 0%, #100822 52%, #070311 100%)";
+        : "radial-gradient(circle at 50% 18%, #261447 0%, #100822 55%, #070311 100%)";
 
-      document.getElementById("vrCoverBox").innerHTML = room.coverUrl ? `<img src="${room.coverUrl}" alt="cover" />` : "🎙️";
-      document.getElementById("vrNameText").textContent = room.name;
-      document.getElementById("vrTopicText").textContent = `ID: ${room.roomCodeId || room.ownerId} • ${room.topic}`;
-      document.getElementById("vrMemberCount").textContent = "👤 " + room.members.length;
-      document.getElementById("vrNoticeBox").textContent = "📢 " + room.notice;
-      render9Seats(room); renderRoomChat(room);
+      document.getElementById("vrCover").innerHTML = room.coverUrl ? `<img src="${room.coverUrl}" alt="c" />` : "🎙️";
+      document.getElementById("vrTitle").textContent = room.name;
+      document.getElementById("vrSub").textContent = `ID: ${room.ownerId} • ${room.topic}`;
+      document.getElementById("vrCount").textContent = "👤 " + room.members.length;
+      document.getElementById("vrNotice").textContent = "📢 " + room.notice;
+      renderSeats(room); renderChat(room);
       stage.classList.add("open");
     }
 
-    function render9Seats(room) {
-      const hostHasUser = Boolean(room.hostOccupantId);
-      const hostDisplayName = hostHasUser ? room.hostName : "Host";
-      const hostDisplayId = hostHasUser ? `ID: ${room.hostOccupantId}` : `Owner ID: ${room.ownerId}`;
-      const hGifts = hostHasUser ? getUserGiftsInRoom(room, room.hostOccupantId) : 0;
-      const myFrame = state.avatarFrame || "frame-gold";
-
-      const hostFrameClass = (hostHasUser && String(room.hostOccupantId) === String(state.id)) ? myFrame : "frame-gold";
-      document.getElementById("hostRow").innerHTML = `
-        <div class="seat-item" onclick="handleHostTap()">
-          <div class="seat-circle-wrap av-frame ${hostFrameClass}" style="width:60px;height:60px;">
-            <div class="seat-circle-in">${hostHasUser ? "👑" : "🪑"}</div>
-          </div>
-          <div class="seat-sub-label">${hostDisplayName}</div>
-          <div class="seat-id-label">${hostDisplayId}</div>
-          <div class="seat-gift-count">🎁 ${fmt(hGifts)}</div>
+    function renderSeats(room) {
+      const hOn = Boolean(room.hostOccupantId);
+      const hGifts = hOn ? getRoomGift(room, room.hostOccupantId) : 0;
+      document.getElementById("hostWrap").innerHTML = `
+        <div class="seat-cell" onclick="tapHost()">
+          <div class="seat-ring" style="width:60px;height:60px;"><div class="seat-core">${hOn ? "👑" : "🪑"}</div></div>
+          <div class="seat-name">${hOn ? room.hostName : "Host"}</div>
+          <div class="seat-id">${hOn ? `ID: ${room.hostOccupantId}` : `Owner ID: ${room.ownerId}`}</div>
+          <div class="seat-gift">🎁 ${fmt(hGifts)}</div>
         </div>
       `;
 
-      document.getElementById("seatsGrid8").innerHTML = room.seats.map((s, idx) => {
-        const seatNum = idx + 1;
-        const isOccupied = Boolean(s.occupantId);
-        const label = isOccupied ? s.occupant : `No. ${seatNum}`;
-        const idLine = isOccupied ? `ID: ${s.occupantId}` : "";
-        const icon = isOccupied ? "🙂" : "🪑";
-        const gCount = isOccupied ? getUserGiftsInRoom(room, s.occupantId) : 0;
-        const seatFrameClass = (isOccupied && String(s.occupantId) === String(state.id)) ? myFrame : "frame-gold";
+      document.getElementById("seats8").innerHTML = room.seats.map((s, i) => {
+        const occ = Boolean(s.occupantId);
+        const g = occ ? getRoomGift(room, s.occupantId) : 0;
         return `
-          <div class="seat-item" onclick="handleSeatTap(${idx})">
-            <div class="seat-circle-wrap av-frame ${seatFrameClass}">
-              <div class="seat-circle-in">${icon}</div>
-            </div>
-            <div class="seat-sub-label">${label}</div>
-            <div class="seat-id-label">${idLine}</div>
-            <div class="seat-gift-count">🎁 ${fmt(gCount)}</div>
+          <div class="seat-cell" onclick="tapSeat(${i})">
+            <div class="seat-ring"><div class="seat-core">${occ ? "🙂" : "🪑"}</div></div>
+            <div class="seat-name">${occ ? s.occupant : `No. ${i + 1}`}</div>
+            <div class="seat-id">${occ ? `ID: ${s.occupantId}` : ""}</div>
+            <div class="seat-gift">🎁 ${fmt(g)}</div>
           </div>
         `;
       }).join("");
     }
 
-    function clearUserFromAllPositions(room) {
-      if (String(room.hostOccupantId) === String(state.id)) {
-        room.hostOccupantId = null;
-      }
+    function clearSeatPositions(room) {
+      if (String(room.hostOccupantId) === String(st.id)) room.hostOccupantId = null;
       room.seats.forEach(s => {
-        if (String(s.occupantId) === String(state.id)) {
-          s.occupant = null;
-          s.occupantId = null;
-        }
+        if (String(s.occupantId) === String(st.id)) { s.occupant = null; s.occupantId = null; }
       });
     }
 
-    function handleHostTap() {
-      const room = getActiveRoom(); if (!room) return;
-      if (String(room.ownerId) !== String(state.id)) {
-        openInfo("Host Restricted", "Host ወንበር የሩሙ ባለቤት (Owner) ብቻ ነው የሚይዘው። ከታች ካሉት ወንበሮች (No. 1–8) ይምረጡ።");
-        return;
+    function tapHost() {
+      const room = activeRoom(); if (!room) return;
+      if (String(room.ownerId) !== String(st.id)) {
+        openInfo("Host Restricted", "Host ወንበር የሩሙ ባለቤት ብቻ ነው የሚይዘው።"); return;
       }
-      if (String(room.hostOccupantId) === String(state.id)) {
-        room.hostOccupantId = null;
-      } else {
-        clearUserFromAllPositions(room);
-        room.hostOccupantId = String(state.id);
-        room.hostName = state.name;
-      }
-      saveState(); render9Seats(room);
+      if (String(room.hostOccupantId) === String(st.id)) room.hostOccupantId = null;
+      else { clearSeatPositions(room); room.hostOccupantId = String(st.id); room.hostName = st.name; }
+      saveSt(); renderSeats(room);
     }
 
-    function handleSeatTap(idx) {
-      const room = getActiveRoom(); if (!room) return;
-      const targetSeat = room.seats[idx];
-      const wasOnThisSeat = String(targetSeat.occupantId) === String(state.id);
-      clearUserFromAllPositions(room);
-
-      if (!wasOnThisSeat) {
-        targetSeat.occupant = state.name;
-        targetSeat.occupantId = String(state.id);
-      }
-
-      saveState(); render9Seats(room);
+    function tapSeat(i) {
+      const room = activeRoom(); if (!room) return;
+      const target = room.seats[i];
+      const same = String(target.occupantId) === String(st.id);
+      clearSeatPositions(room);
+      if (!same) { target.occupant = st.name; target.occupantId = String(st.id); }
+      saveSt(); renderSeats(room);
     }
 
-    function renderRoomChat(room) {
-      const box = document.getElementById("vrChatBox");
-      const myRule = room.personalRules && room.personalRules[state.id];
-      const ruleHtml = myRule ? `<div class="rule-msg-card"><b>System:</b> ${myRule}</div>` : "";
-      const chatHtml = room.publicChat.map(m => `<div style="margin-bottom:4px;"><b>${m.sender}:</b> ${m.text}</div>`).join("");
-      box.innerHTML = ruleHtml + chatHtml;
+    function renderChat(room) {
+      const box = document.getElementById("vrChat");
+      const rText = room.rules && room.rules[st.id] ? `<div class="vr-rule"><b>System:</b> ${room.rules[st.id]}</div>` : "";
+      const cText = room.chat.map(m => `<div style="margin-bottom:4px;"><b>${m.u}:</b> ${m.t}</div>`).join("");
+      box.innerHTML = rText + cText;
       box.scrollTop = box.scrollHeight;
     }
 
-    function toggleChatSendBar() {
-      const bar = document.getElementById("chatSendBar");
-      bar.classList.toggle("open");
-      if (bar.classList.contains("open")) setTimeout(() => document.getElementById("vrChatInput").focus(), 50);
+    function toggleChatBar() {
+      const b = document.getElementById("chatBar");
+      b.classList.toggle("open");
+      if (b.classList.contains("open")) setTimeout(() => document.getElementById("chatInp").focus(), 50);
     }
 
-    function sendRoomMessage() {
-      const room = getActiveRoom();
-      const inp = document.getElementById("vrChatInput");
-      const txt = (inp.value || "").trim();
-      if (!room || !txt) return;
-      room.publicChat.push({ sender: `${state.name} (ID:${state.id})`, text: txt });
-      inp.value = ""; saveState(); renderRoomChat(room);
+    function sendChat() {
+      const room = activeRoom(); const inp = document.getElementById("chatInp");
+      const t = (inp.value || "").trim();
+      if (!room || !t) return;
+      room.chat.push({ u: `${st.name} (ID:${st.id})`, t });
+      inp.value = ""; saveSt(); renderChat(room);
     }
 
-    function getSeatedRecipients(room) {
-      const list = [];
-      if (room.hostOccupantId) {
-        list.push({ uid: String(room.hostOccupantId), label: `Host • ${room.hostName} (ID:${room.hostOccupantId})` });
-      }
-      room.seats.forEach((s, idx) => {
-        if (s.occupantId) {
-          list.push({ uid: String(s.occupantId), label: `No. ${idx + 1} • ${s.occupant} (ID:${s.occupantId})` });
-        }
+    function getSeated() {
+      const arr = [];
+      const room = activeRoom(); if (!room) return arr;
+      if (room.hostOccupantId) arr.push({ uid: String(room.hostOccupantId), label: `Host • ${room.hostName} (ID:${room.hostOccupantId})` });
+      room.seats.forEach((s, i) => {
+        if (s.occupantId) arr.push({ uid: String(s.occupantId), label: `No. ${i + 1} • ${s.occupant} (ID:${s.occupantId})` });
       });
-      return list;
+      return arr;
     }
 
-    function openGiftPicker() {
-      const room = getActiveRoom(); if (!room) return;
-      const recipients = getSeatedRecipients(room);
-      if (!recipients.length) {
-        openInfo("No Seated User", "ወንበር ላይ የተቀመጠ ሰው የለም። ወንበር ላይ ከሌለ ሰው ጊፍት መቀበል አይችልም።");
-        return;
-      }
+    function openGiftSheet() {
+      const room = activeRoom(); if (!room) return;
+      const list = getSeated();
+      if (!list.length) { openInfo("No Seated User", "ወንበር ላይ የተቀመጠ ሰው የለም።"); return; }
       openSheet(`
-        <div class="sheet-top"><b>🎁 Gift (1K - 500M)</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat"><b>Balance:</b> 🪙 ${formatCoins(state.coins)}</div>
-        <select id="giftRecipientUid" class="inp">
-          ${recipients.map(r => `<option value="${r.uid}">${r.label}</option>`).join("")}
-        </select>
-        <div class="grid-2">
-          ${giftTiers.map(amt => `<button class="act-btn btn-gold" onclick="sendGiftToUid(${amt})">🎁 ${fmt(amt)}</button>`).join("")}
-        </div>
+        <div class="sheet-top"><b>🎁 Gift</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="stat-box"><b>Coins:</b> 🪙 ${fmtCoins(st.coins)}</div>
+        <select id="gTarget" class="inp">${list.map(x => `<option value="${x.uid}">${x.label}</option>`).join("")}</select>
+        <div class="grid-2">${giftAmounts.map(a => `<button class="btn btn-gold" onclick="sendGift(${a})">🎁 ${fmt(a)}</button>`).join("")}</div>
       `);
     }
 
-    function sendGiftToUid(amt) {
-      const room = getActiveRoom(); if (!room) return;
-      const targetUid = String(document.getElementById("giftRecipientUid").value);
-      const isSeatedNow =
-        (String(room.hostOccupantId) === targetUid) ||
-        room.seats.some(s => String(s.occupantId) === targetUid);
-      if (!isSeatedNow) {
-        openInfo("Not on Seat", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።");
-        return;
-      }
+    function sendGift(amt) {
+      const room = activeRoom(); if (!room) return;
+      const uid = String(document.getElementById("gTarget").value);
+      const seatedNow = (String(room.hostOccupantId) === uid) || room.seats.some(s => String(s.occupantId) === uid);
+      if (!seatedNow) { openInfo("Not Seated", "ሰውየው ወንበር ላይ ስለሌለ ጊፍት መቀበል አይችልም።"); return; }
       if (!isOwner()) {
-        if (state.coins < amt) {
-          openInfo("Low Coins", `በቂ Coins የለዎትም (${fmt(amt)} ያስፈልጋል)። እባክዎ Recharge ያድርጉ።`);
-          return;
-        }
-        state.coins -= amt;
+        if (st.coins < amt) { openInfo("Low Coins", "በቂ Coins የለዎትም።"); return; }
+        st.coins -= amt;
       }
-
-      addUserGiftsInRoom(room, targetUid, amt);
-      const targetName = (String(room.hostOccupantId) === targetUid)
-        ? room.hostName
-        : ((room.seats.find(s => String(s.occupantId) === targetUid) || {}).occupant || `ID:${targetUid}`);
-
-      const bannerMsg = `🎁 ${state.name} sent ${fmt(amt)} to ${targetName} in ${room.name}!`;
-      room.publicChat.push({ sender: "🎁 Gift", text: bannerMsg });
-      state.history.unshift({ title: `Gift (${fmt(amt)}) -> ${targetName} [${room.name}]`, amt: isOwner() ? "∞" : `-${fmt(amt)}`, time: "Just now" });
-
-      saveState(); syncMeUI(); render9Seats(room); renderRoomChat(room); closeModal();
-      triggerGiftMarquee(bannerMsg);
-      triggerGoldenRoosterAnimation(state.name, targetName, fmt(amt));
+      addRoomGift(room, uid, amt);
+      const tName = (String(room.hostOccupantId) === uid) ? room.hostName : ((room.seats.find(s => String(s.occupantId) === uid) || {}).occupant || `ID:${uid}`);
+      const msg = `🎁 ${st.name} sent ${fmt(amt)} to ${tName} in ${room.name}!`;
+      room.chat.push({ u: "🎁 Gift", t: msg });
+      st.history.unshift({ title: `Gift ${fmt(amt)} -> ${tName}`, amt: isOwner() ? "∞" : `-${fmt(amt)}`, time: "Now" });
+      saveSt(); syncMe(); renderSeats(room); renderChat(room); closeModal(); showMarquee(msg);
     }
 
-    function openRoomGamesModal() {
+    function openGamesSheet() {
       openSheet(`
-        <div class="sheet-top"><b>🎮 21 Games</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="game-grid-2">
-          ${games21.map(([name, ico, bg], idx) => `
-            <div class="g-tile-lg" onclick="closeModal();playGame(${idx})">
-              <div class="g-icon-lg" style="background:${bg};">${ico}</div>
-              <div class="g-name-lg">${name}</div>
-            </div>
-          `).join("")}
-        </div>
+        <div class="sheet-top"><b>🎮 Games</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="grid-2">${games.map(([n, ico], idx) => `<div class="game-tile" onclick="closeModal();playGame(${idx})"><span>${ico}</span><b>${n}</b></div>`).join("")}</div>
       `);
     }
 
-    function openRoomEditMenu() {
-      const room = getActiveRoom(); if (!room) return;
+    function openRoomMenu() {
       openSheet(`
-        <div class="sheet-top"><b>⊞ Room Editor</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('bgFileInput').click()">🖼️ ባክግራውንድ ከፋይል ቀይር</button>
-        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('coverFileInput').click()">📷 ከቨር / ፎቶ ከፋይል ቀይር</button>
-        <button class="act-btn btn-grad" style="width:100%;" onclick="openRoomDetailsEditor()">✏️ ስም፣ ቶፒክ እና ማስታወቂያ ቀይር</button>
+        <div class="sheet-top"><b>⊞ Room Menu</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <button class="btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('bgInput').click()">🖼️ ባክግራውንድ ቀይር</button>
+        <button class="btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('coverInput').click()">📷 ከቨር ቀይር</button>
+        <button class="btn btn-grad" style="width:100%;" onclick="openRoomEdit()">✏️ ስም፣ ቶፒክ እና ማስታወቂያ ቀይር</button>
       `);
     }
 
-    function handleBgUpload(ev) {
-      const file = ev.target.files && ev.target.files[0]; const room = getActiveRoom();
-      if (!file || !room) return;
-      const reader = new FileReader();
-      reader.onload = () => { room.bgUrl = reader.result; saveState(); closeModal(); openVoiceStage(room.id); };
-      reader.readAsDataURL(file);
+    function pickBg(e) {
+      const f = e.target.files && e.target.files[0]; const r = activeRoom();
+      if (!f || !r) return;
+      const rd = new FileReader(); rd.onload = () => { r.bgUrl = rd.result; saveSt(); closeModal(); enterRoom(r.id); }; rd.readAsDataURL(f);
     }
 
-    function handleCoverUpload(ev) {
-      const file = ev.target.files && ev.target.files[0]; const room = getActiveRoom();
-      if (!file || !room) return;
-      const reader = new FileReader();
-      reader.onload = () => { room.coverUrl = reader.result; saveState(); renderRooms(); closeModal(); openVoiceStage(room.id); };
-      reader.readAsDataURL(file);
+    function pickCover(e) {
+      const f = e.target.files && e.target.files[0]; const r = activeRoom();
+      if (!f || !r) return;
+      const rd = new FileReader(); rd.onload = () => { r.coverUrl = rd.result; saveSt(); renderRooms(); closeModal(); enterRoom(r.id); }; rd.readAsDataURL(f);
     }
 
-    function openRoomDetailsEditor() {
-      const room = getActiveRoom(); if (!room) return;
+    function openRoomEdit() {
+      const r = activeRoom(); if (!r) return;
       openSheet(`
         <div class="sheet-top"><b>✏️ ሩም አስተካክል</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="edRoomName" class="inp" value="${room.name}" placeholder="የሩም ስም" />
-        <input id="edRoomTopic" class="inp" value="${room.topic}" placeholder="ቶፒክ" />
-        <input id="edRoomNotice" class="inp" value="${room.notice}" placeholder="ማስታወቂያ" />
-        <button class="act-btn btn-grad" style="width:100%;" onclick="saveRoomDetails()">Save</button>
+        <input id="edN" class="inp" value="${r.name}" />
+        <input id="edT" class="inp" value="${r.topic}" />
+        <input id="edNo" class="inp" value="${r.notice}" />
+        <button class="btn btn-grad" style="width:100%;" onclick="saveRoomEdit()">Save</button>
       `);
     }
 
-    function saveRoomDetails() {
-      const room = getActiveRoom(); if (!room) return;
-      const n = (document.getElementById("edRoomName").value || "").trim();
-      const t = (document.getElementById("edRoomTopic").value || "").trim();
-      const no = (document.getElementById("edRoomNotice").value || "").trim();
-      if (n) room.name = n; if (t) room.topic = t; if (no) room.notice = no;
-      saveState(); renderRooms(); closeModal(); openVoiceStage(room.id);
+    function saveRoomEdit() {
+      const r = activeRoom(); if (!r) return;
+      r.name = (document.getElementById("edN").value || r.name).trim();
+      r.topic = (document.getElementById("edT").value || r.topic).trim();
+      r.notice = (document.getElementById("edNo").value || r.notice).trim();
+      saveSt(); renderRooms(); closeModal(); enterRoom(r.id);
     }
 
-    function openExitOptions() {
+    function openExitSheet() {
       openSheet(`
         <div class="sheet-top"><b>ሩም አማራጭ</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="grid-2">
-          <button class="act-btn btn-gold" onclick="minimizeRoom()">🔽 Minimize</button>
-          <button class="act-btn btn-grad" onclick="exitRoom()">🚪 Exit Room</button>
-        </div>
+        <div class="grid-2"><button class="btn btn-gold" onclick="miniRoom()">🔽 Minimize</button><button class="btn btn-grad" onclick="leaveRoom()">🚪 Exit</button></div>
       `);
     }
 
-    function minimizeRoom() {
-      state.minimized = true; saveState(); closeModal();
-      document.getElementById("voiceStage").classList.remove("open"); renderFloatingMini();
+    function miniRoom() { st.mini = true; saveSt(); closeModal(); document.getElementById("voiceStage").classList.remove("open"); renderMini(); }
+    function leaveRoom() {
+      const r = activeRoom();
+      if (r) { r.members = r.members.filter(m => m !== st.name); clearSeatPositions(r); }
+      st.activeRoomId = null; st.mini = false; saveSt(); closeModal();
+      document.getElementById("voiceStage").classList.remove("open"); renderMini(); renderRooms();
+    }
+    function restoreRoom() { if (!st.activeRoomId) return; st.mini = false; saveSt(); renderMini(); enterRoom(st.activeRoomId); }
+    function renderMini() {
+      const m = document.getElementById("miniRoom"); const r = activeRoom();
+      if (r && st.mini) { m.innerHTML = r.coverUrl ? `<img src="${r.coverUrl}" alt="m" />` : "🎙️"; m.classList.add("active"); }
+      else m.classList.remove("active");
     }
 
-    function exitRoom() {
-      const room = getActiveRoom();
-      if (room) {
-        if (Array.isArray(room.members)) room.members = room.members.filter(m => m !== state.name);
-        clearUserFromAllPositions(room);
-      }
-      state.activeRoomId = null; state.minimized = false; saveState(); closeModal();
-      document.getElementById("voiceStage").classList.remove("open"); renderFloatingMini(); renderRooms();
-    }
-
-    function restoreMinimizedRoom() {
-      if (window._wasDragged) { window._wasDragged = false; return; }
-      if (!state.activeRoomId) return;
-      state.minimized = false; saveState(); renderFloatingMini(); openVoiceStage(state.activeRoomId);
-    }
-
-    function renderFloatingMini() {
-      const mini = document.getElementById("floatingMini");
-      const inner = document.getElementById("floatingInner");
-      const room = getActiveRoom();
-      if (room && state.minimized) {
-        inner.innerHTML = room.coverUrl ? `<img src="${room.coverUrl}" alt="mini" />` : "🎙️";
-        mini.classList.add("active");
-      } else {
-        mini.classList.remove("active");
-      }
-    }
-
-    (function enableDragMini() {
-      const el = document.getElementById("floatingMini");
-      let startX = 0, startY = 0, origX = 0, origY = 0, dragging = false;
-      el.addEventListener("pointerdown", (e) => {
-        dragging = true; window._wasDragged = false;
-        const rect = el.getBoundingClientRect();
-        startX = e.clientX; startY = e.clientY; origX = rect.left; origY = rect.top;
-        el.style.left = rect.left + "px"; el.style.top = rect.top + "px"; el.style.right = "auto"; el.style.bottom = "auto";
-        el.setPointerCapture(e.pointerId);
-      });
-      el.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX, dy = e.clientY - startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) window._wasDragged = true;
-        const maxX = window.innerWidth - el.offsetWidth - 8, maxY = window.innerHeight - el.offsetHeight - 8;
-        el.style.left = Math.max(8, Math.min(maxX, origX + dx)) + "px";
-        el.style.top = Math.max(8, Math.min(maxY, origY + dy)) + "px";
-      });
-      el.addEventListener("pointerup", () => { dragging = false; });
-    })();
-
-    function applyMeAvatarFrame() {
-      const wrap = document.getElementById("meFrameWrap");
-      if (!wrap) return;
-      wrap.classList.remove("frame-default", "frame-gold", "frame-neon", "frame-blue", "frame-royal");
-      wrap.classList.add(state.avatarFrame || "frame-gold");
-    }
-
-    function openAvatarFramePicker() {
-      const current = state.avatarFrame || "frame-gold";
-      openSheet(`
-        <div class="sheet-top"><b>🖼️ Avatar Frame ምረጥ</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="grid-2">
-          ${avatarFrames.map(f => `
-            <div class="frame-card ${current === f.id ? "selected" : ""}" onclick="selectAvatarFrame('${f.id}')">
-              <div style="width:46px;height:46px;margin:0 auto 6px;border-radius:50%;padding:3px;background:${f.bg};display:flex;align-items:center;justify-content:center;">
-                <div style="width:100%;height:100%;border-radius:50%;background:#1e1035;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;">${(state.name || "A")[0].toUpperCase()}</div>
-              </div>
-              <div style="font-size:12px;font-weight:900;">${f.name}</div>
-              <div style="font-size:10.5px;color:var(--muted);">${f.badge}</div>
-            </div>
-          `).join("")}
-        </div>
-      `);
-    }
-
-    function selectAvatarFrame(frameId) {
-      state.avatarFrame = frameId;
-      saveState(); applyMeAvatarFrame();
-      const room = getActiveRoom();
-      if (room) render9Seats(room);
-      closeModal();
-    }
-
-    function syncMeUI() {
-      document.getElementById("meCoins").textContent = "🪙 " + formatCoins(state.coins);
-      document.getElementById("meGems").textContent = "💎 " + fmt(state.gems);
-      document.getElementById("meName").textContent = state.name;
-      document.getElementById("meId").textContent = state.id;
-      document.getElementById("meAvatar").textContent = (state.name || "A")[0].toUpperCase();
-      document.getElementById("meCountry").textContent = state.country === "All" ? "Ethiopia" : state.country;
-      applyMeAvatarFrame();
+    function syncMe() {
+      document.getElementById("meCoins").textContent = "🪙 " + fmtCoins(st.coins);
+      document.getElementById("meGems").textContent = "💎 " + fmt(st.gems);
+      document.getElementById("meName").textContent = st.name;
+      document.getElementById("meId").textContent = st.id;
+      document.getElementById("meAv").textContent = (st.name || "A")[0].toUpperCase();
+      document.getElementById("meCountry").textContent = st.country === "All" ? "Ethiopia" : st.country;
     }
 
     function switchTab(btn) {
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      state.activeTab = btn.getAttribute("data-tab"); saveState();
+      st.tab = btn.getAttribute("data-tab"); saveSt();
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(state.activeTab).classList.add("active");
-      renderTopbar();
+      document.getElementById(st.tab).classList.add("active");
+      renderTop();
     }
 
     function renderFilters() {
-      document.getElementById("countryBar").innerHTML = countries.map(c => `<div class="chip ${state.country === c ? "active" : ""}" onclick="setCountry('${c}')">${c}</div>`).join("");
-      document.getElementById("catBar").innerHTML = categories.map(cat => `<div class="chip ${state.category === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</div>`).join("");
+      document.getElementById("countryBar").innerHTML = countries.map(c => `<div class="chip ${st.country === c ? "active" : ""}" onclick="st.country='${c}';saveSt();renderFilters();renderRooms();">${c}</div>`).join("");
+      document.getElementById("catBar").innerHTML = cats.map(c => `<div class="chip ${st.cat === c ? "active" : ""}" onclick="st.cat='${c}';saveSt();renderFilters();renderRooms();">${c}</div>`).join("");
     }
-    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderRooms(); }
-    function setCategory(cat) { state.category = cat; saveState(); renderFilters(); renderRooms(); }
 
     function renderRooms() {
-      const qEl = document.getElementById("roomSearch");
-      const q = (qEl ? qEl.value : "").trim().toLowerCase();
-      let list = state.rooms.filter(r =>
-        (state.country === "All" || r.country === state.country) &&
-        (state.category === "Popular" || r.cat === state.category) &&
-        (!q || r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))
+      const q = ((document.getElementById("roomSearch") && document.getElementById("roomSearch").value) || "").trim().toLowerCase();
+      const list = st.rooms.filter(r =>
+        (st.country === "All" || r.country === st.country) &&
+        (st.cat === "Popular" || r.cat === st.cat) &&
+        (!q || r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q))
       );
-      const container = document.getElementById("roomsList");
-      if (!list.length) {
-        container.innerHTML = `<div class="empty-box"><b>ክፍል የለም</b><span>ከላይ 🏠 ን በመንካት ሩም ይክፈቱ።</span></div>`;
-        return;
-      }
-      container.innerHTML = list.map(r => {
-        const count = r.members ? r.members.length : 0;
-        const thumb = r.coverUrl ? `<img src="${r.coverUrl}" alt="r" />` : "🎙️";
-        return `
-          <div class="room-card">
-            <div class="frame-ring"><div class="room-thumb">${thumb}</div><div class="lv-tag">ID:${r.roomCodeId || r.ownerId}</div></div>
-            <div class="room-info">
-              <div class="room-top"><div class="room-title">${r.name}</div><span class="cat-pill">${r.cat}</span></div>
-              <div class="room-sub">🌍 ${r.country} • ${r.topic || ""}</div>
-              <div class="room-foot"><span>👥 ${count} ሰዎች • Room/User ID: ${r.roomCodeId || r.ownerId}</span></div>
-            </div>
-            <button class="enter-btn" onclick="openVoiceStage('${r.id}')">Enter</button>
+      const box = document.getElementById("roomsList");
+      if (!list.length) { box.innerHTML = `<div class="empty-box"><b>ክፍል የለም</b><span>ከላይ 🏠 ን ነክተው ሩም ይክፈቱ።</span></div>`; return; }
+      box.innerHTML = list.map(r => `
+        <div class="room-card">
+          <div class="room-av">${r.coverUrl ? `<img src="${r.coverUrl}" alt="r" />` : "🎙️"}</div>
+          <div class="room-meta">
+            <div class="room-name">${r.name}</div>
+            <div class="room-sub">🌍 ${r.country} • ID: ${r.ownerId} • 👥 ${r.members.length}</div>
           </div>
-        `;
-      }).join("");
-    }
-
-    function renderGames2() {
-      document.getElementById("gameGrid2").innerHTML = games21.map(([name, ico, bg], idx) => `
-        <div class="g-tile-lg" onclick="playGame(${idx})">
-          <div class="g-icon-lg" style="background:${bg};">${ico}</div>
-          <div class="g-name-lg">${name}</div>
+          <button class="enter-btn" onclick="enterRoom('${r.id}')">Enter</button>
         </div>
       `).join("");
     }
 
+    function renderGames() {
+      document.getElementById("gamesGrid").innerHTML = games.map(([n, ico], idx) => `<div class="game-tile" onclick="playGame(${idx})"><span>${ico}</span><b>${n}</b></div>`).join("");
+    }
     function playGame(idx) {
-      const [name, ico] = games21[idx];
-      openSheet(`
-        <div class="sheet-top"><b>${ico} ${name}</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat" style="text-align:center;"><div style="font-size:42px;margin-bottom:6px;">${ico}</div><div style="font-weight:900;font-size:15px;">${name}</div></div>
-        <button class="act-btn btn-gold" style="width:100%;" onclick="claimGameBonus('${name}')">▶ Play (+2.5K Coins)</button>
-      `);
+      const [n, ico] = games[idx];
+      if (!isOwner()) st.coins = (Number(st.coins) || 0) + 2500;
+      saveSt(); syncMe();
+      openInfo(`${ico} ${n}`, `${n} — +2,500 Coins ተጨምሯል።`);
     }
 
-    function claimGameBonus(name) {
-      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 2500;
-      state.history.unshift({ title: "Game: " + name, amt: "+2.5K Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal();
-      openInfo("Reward", `${name} — +2,500 Coins ተጨምሯል።`);
-    }
-
-    function renderMessages() {
-      document.getElementById("msgList").innerHTML = messages.map(m => `
-        <div class="msg-item" onclick="openInfo('${m.name}','${m.sub}')">
-          <div class="m-av">${m.ico}</div>
-          <div style="flex:1;"><div style="display:flex;justify-content:space-between;"><b style="font-size:13.5px;">${m.name}</b><span style="font-size:11px;color:var(--muted);">${m.time}</span></div><div style="font-size:12px;color:var(--muted);margin-top:2px;">${m.sub}</div></div>
-        </div>
-      `).join("");
-    }
-
-    function renderMeMenu() {
-      document.getElementById("meMenuGrid").innerHTML = meMenuItems.map(([ico, label]) => `<div class="menu-tile" onclick="handleMeTile('${label}')"><span>${ico}</span>${label}</div>`).join("");
-    }
-
-    function handleMeTile(label) {
-      if (label === "Avatar Frame") { openAvatarFramePicker(); return; }
-      if (label === "Agent Center" || label === "Selling Coins") {
-        openSheet(`
-          <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat"><b>Agent Wallet:</b> 🪙 ${fmt(state.agentCoins)}</div>
-          <div class="box-stat"><b>User Wallet:</b> 🪙 ${formatCoins(state.coins)} • 💎 ${fmt(state.gems)}</div>
-          <button class="act-btn btn-grad" style="width:100%;" onclick="transferAgentCoins()">Transfer +50K Coins</button>
-        `);
-        return;
-      }
-      openInfo(label, `${label} — Ready.`);
-    }
-
-    function transferAgentCoins() {
-      if (state.agentCoins < 50000) return;
-      state.agentCoins -= 50000;
-      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 50000;
-      state.history.unshift({ title: "Agent Transfer", amt: "+50K Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Done", "+50K Coins ተላልፏል።");
+    function renderMsgs() {
+      document.getElementById("msgList").innerHTML = `<div style="font-weight:900;margin-bottom:4px;">📢 LIVO System</div><div style="font-size:12.5px;color:var(--muted);">እንኳን ወደ LIVO LIVE በደህና መጡ!</div>`;
     }
 
     function openWallet(mode) {
       if (mode === "recharge") {
         openSheet(`
-          <div class="sheet-top"><b>💳 Recharge Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat"><b>Current Coins:</b> 🪙 ${formatCoins(state.coins)}</div>
+          <div class="sheet-top"><b>💳 Recharge</b><button class="close-x" onclick="closeModal()">✕</button></div>
           <div class="grid-2">
-            <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
-            <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
-            <button class="act-btn btn-gold" onclick="doRecharge(1000000)">+1M Coins</button>
-            <button class="act-btn btn-gold" onclick="doRecharge(2500000)">+2.5M Coins</button>
+            <button class="btn btn-grad" onclick="addCoins(100000)">+100K</button>
+            <button class="btn btn-grad" onclick="addCoins(500000)">+500K</button>
+            <button class="btn btn-gold" onclick="addCoins(1000000)">+1M</button>
+            <button class="btn btn-gold" onclick="addCoins(2500000)">+2.5M</button>
           </div>
         `);
-      } else if (mode === "withdraw") {
-        openSheet(`
-          <div class="sheet-top"><b>💸 Withdraw</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat"><b>Available Gems:</b> 💎 ${fmt(state.gems)} • <b>Fee:</b> 2%</div>
-          <input id="wdAmt" class="inp" type="number" placeholder="Gems amount" />
-          <input id="wdMethod" class="inp" placeholder="Method (Telebirr / CBE / Bank)" />
-          <button class="act-btn btn-gold" style="width:100%;" onclick="doWithdraw()">Submit</button>
-        `);
-      } else if (mode === "exchange") {
-        openSheet(`
-          <div class="sheet-top"><b>🔄 Exchange Gems -> Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          <div class="box-stat"><b>Rate:</b> 1 Gem = 10 Coins • <b>Fee:</b> 0%</div>
-          <input id="exAmt" class="inp" type="number" placeholder="Gems to exchange" />
-          <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">Exchange</button>
-        `);
       } else {
-        openSheet(`
-          <div class="sheet-top"><b>📜 History</b><button class="close-x" onclick="closeModal()">✕</button></div>
-          ${state.history.length ? state.history.map(h => `<div class="box-stat" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${h.title}</b><div style="font-size:11px;color:var(--muted);">${h.time}</div></div><b>${h.amt}</b></div>`).join("") : `<div class="box-stat">ምንም ታሪክ የለም።</div>`}
-        `);
+        openInfo("Wallet", `Coins: 🪙 ${fmtCoins(st.coins)} • Gems: 💎 ${fmt(st.gems)}`);
       }
     }
-
-    function doRecharge(amt) {
-      if (isOwner()) state.coins = Infinity;
-      else state.coins = (typeof state.coins === "number" ? state.coins : 0) + amt;
-      state.history.unshift({ title: "Recharge", amt: isOwner() ? "∞" : "+" + fmt(amt) + " Coins", time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Success", "Recharge ተጠናቋል።");
-    }
-
-    function doWithdraw() {
-      const val = parseInt(document.getElementById("wdAmt").value || "0", 10);
-      const method = (document.getElementById("wdMethod").value || "Telebirr").trim();
-      if (!val || val <= 0 || val > state.gems) { openInfo("Error", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
-      const fee = Math.max(1, Math.round(val * 0.02));
-      state.gems -= val; state.history.unshift({ title: `Withdraw (${method}, Fee ${fee})`, amt: `-${fmt(val)} Gems`, time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Submitted", `${fmt(val)} Gems በ ${method} ተመዝግቧል።`);
-    }
-
-    function doExchange() {
-      const val = parseInt(document.getElementById("exAmt").value || "0", 10);
-      if (!val || val <= 0 || val > state.gems) { openInfo("Error", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
-      const gained = val * 10;
-      state.gems -= val;
-      if (!isOwner()) state.coins = (typeof state.coins === "number" ? state.coins : 0) + gained;
-      state.history.unshift({ title: "Exchange", amt: isOwner() ? "∞" : `+${fmt(gained)} Coins`, time: "Just now" });
-      saveState(); syncMeUI(); closeModal(); openInfo("Exchanged", "Exchange ተጠናቋል።");
+    function addCoins(a) {
+      if (!isOwner()) st.coins = (Number(st.coins) || 0) + a;
+      saveSt(); syncMe(); closeModal();
     }
 
     function openEditProfile() {
       openSheet(`
-        <div class="sheet-top"><b>✏️ Edit Profile</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <input id="editName" class="inp" value="${state.name}" placeholder="Username" />
-        <button class="act-btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="createNewUserId()">➕ አዲስ ተጠቃሚ (Next ID: ${state.nextUserId})</button>
-        <button class="act-btn btn-grad" style="width:100%;" onclick="saveProfile()">Save</button>
+        <div class="sheet-top"><b>✏️ Profile</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="pName" class="inp" value="${st.name}" />
+        <button class="btn btn-soft" style="width:100%;margin-bottom:8px;" onclick="newUser()">➕ አዲስ ተጠቃሚ (Next ID: ${st.nextId})</button>
+        <button class="btn btn-grad" style="width:100%;" onclick="saveProf()">Save</button>
       `);
     }
-    function saveProfile() {
-      const n = (document.getElementById("editName").value || "").trim();
-      if (n) { state.name = n; saveState(); syncMeUI(); }
+    function saveProf() {
+      const n = (document.getElementById("pName").value || "").trim();
+      if (n) { st.name = n; saveSt(); syncMe(); }
       closeModal();
     }
-    function createNewUserId() {
-      const assignedId = String(state.nextUserId);
-      state.nextUserId += 1;
-      state.id = assignedId;
-      state.name = "User " + assignedId;
-      state.coins = 50000;
-      saveState(); syncMeUI(); closeModal();
-      openInfo("New User ID", `አዲስ User ID: ${assignedId} ተሰጥቷል። Coins: 50K`);
+    function newUser() {
+      const id = String(st.nextId); st.nextId += 1; st.id = id; st.name = "User " + id; st.coins = 50000;
+      saveSt(); syncMe(); closeModal(); openInfo("New ID", `አዲስ User ID: ${id} • Coins: 50K`);
     }
 
-    function openInfo(title, body) {
-      openSheet(`
-        <div class="sheet-top"><b>${title}</b><button class="close-x" onclick="closeModal()">✕</button></div>
-        <div class="box-stat" style="white-space:pre-line;font-size:13px;line-height:1.5;">${body}</div>
-        <button class="act-btn btn-grad" style="width:100%;" onclick="closeModal()">እሺ</button>
-      `);
+    function openInfo(title, text) {
+      openSheet(`<div class="sheet-top"><b>${title}</b><button class="close-x" onclick="closeModal()">✕</button></div><div class="stat-box">${text}</div><button class="btn btn-grad" style="width:100%;" onclick="closeModal()">እሺ</button>`);
     }
-    function openSheet(html) { document.getElementById("sheetBody").innerHTML = html; document.getElementById("modal").classList.add("open"); }
+    function openSheet(h) { document.getElementById("sheet").innerHTML = h; document.getElementById("modal").classList.add("open"); }
     function closeModal() { document.getElementById("modal").classList.remove("open"); }
 
-    renderTopbar(); syncMeUI(); renderFilters(); renderRooms(); renderGames2(); renderMessages(); renderMeMenu(); renderFloatingMini();
+    renderTop(); syncMe(); renderFilters(); renderRooms(); renderGames(); renderMsgs(); renderMini();
   </script>
 </body>
 </html>
