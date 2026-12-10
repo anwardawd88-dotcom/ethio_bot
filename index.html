@@ -91,6 +91,26 @@
     }
     .mini-game-name { font-size: 10px; font-weight: 900; color: #fff; line-height: 1.15; }
 
+    /* MESSAGE DM LIST & THREAD */
+    .dm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 11px; margin-bottom: 8px; cursor: pointer;
+    }
+    .dm-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--grad-gold);
+      color: #1b0f00; font-weight: 950; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dm-thread-box {
+      background: #140829; border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; max-height: 240px; overflow-y: auto; margin-bottom: 10px;
+    }
+    .dm-bubble {
+      padding: 8px 11px; border-radius: 12px; margin-bottom: 7px; font-size: 12.5px; max-width: 85%;
+    }
+    .dm-bubble.me { background: var(--grad-brand); color: #fff; margin-left: auto; }
+    .dm-bubble.them { background: var(--card-2); color: #f3e8ff; border: 1px solid var(--line); }
+
     /* ME PROFILE & MENU */
     .me-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .me-avatar {
@@ -237,7 +257,7 @@
   <section id="tab-message" class="page">
     <div class="card">
       <div class="title-sm">💬 MESSAGE</div>
-      <div class="muted-sm">ምንም አዲስ መልዕክት የለም።</div>
+      <div id="dmListBox"></div>
     </div>
   </section>
 
@@ -321,7 +341,7 @@
   </nav>
 
   <script>
-    const KEY = "ethiopia_step4_games_v1";
+    const KEY = "ethiopia_step5_msg_v1";
     const defState = {
       subTab: "popular",
       myUser: "anu",
@@ -332,6 +352,11 @@
       ownedItems: [],
       currentRoomId: null,
       recentIds: [],
+      chats: {
+        Selam: [{ from: "Selam", text: "ሰላም anu! በ Room ውስጥ አለህ?" }],
+        Dawit: [{ from: "Dawit", text: "ዛሬ በ Game Center እንጫወት?" }],
+        lina: [{ from: "lina", text: "Hi! Welcome to Party." }]
+      },
       banner: {
         badge: "DEVELOPER BANNER",
         title: "Welcome to Party!",
@@ -383,6 +408,7 @@
           seats: Array.from({length:8},()=>({user:null,gifts:0})), feed: [], gifts: 0
         }, r));
         m.ownedItems = Array.isArray(m.ownedItems) ? m.ownedItems : [];
+        m.chats = Object.assign({}, defState.chats, m.chats || {});
         return m;
       } catch (e) { return Object.assign({}, defState); }
     }
@@ -394,6 +420,55 @@
       if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
       if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
       return String(n);
+    }
+
+    function renderDmList() {
+      const box = document.getElementById("dmListBox");
+      const names = Object.keys(st.chats || {});
+      box.innerHTML = names.map(peer => {
+        const msgs = st.chats[peer] || [];
+        const last = msgs.length ? msgs[msgs.length - 1].text : "ምንም መልዕክት የለም";
+        return `
+          <div class="dm-row" onclick="openDmThread('${peer.replace(/'/g, "\'")}')">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="dm-avatar">${peer.charAt(0).toUpperCase()}</div>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px;font-weight:900;">${peer}</div>
+                <div class="muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${last}</div>
+              </div>
+            </div>
+            <span class="muted-sm">›</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDmThread(peer) {
+      const msgs = (st.chats && st.chats[peer]) || [];
+      openSheet(`
+        <div class="sheet-top"><b>💬 ${peer}</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="dm-thread-box" id="dmThreadBox">
+          ${msgs.map(m => `
+            <div class="dm-bubble ${m.from === st.myUser ? "me" : "them"}">${m.text}</div>
+          `).join("")}
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="dmReplyInput" class="inp" style="margin-bottom:0;" placeholder="መልዕክት ይጻፉ..." />
+          <button class="btn btn-gold" onclick="sendDm('${peer.replace(/'/g, "\'")}')">Send</button>
+        </div>
+      `);
+      const tb = document.getElementById("dmThreadBox");
+      if (tb) tb.scrollTop = tb.scrollHeight;
+    }
+
+    function sendDm(peer) {
+      const inp = document.getElementById("dmReplyInput");
+      const txt = (inp.value || "").trim();
+      if (!txt) return;
+      st.chats[peer] = st.chats[peer] || [];
+      st.chats[peer].push({ from: st.myUser, text: txt });
+      inp.value = "";
+      saveSt(); renderDmList(); openDmThread(peer);
     }
 
     function renderGamesGrid() {
@@ -734,6 +809,7 @@
     renderBanner();
     setPartySub(st.subTab || "popular");
     renderGamesGrid();
+    renderDmList();
     renderMe();
   </script>
 </body>
