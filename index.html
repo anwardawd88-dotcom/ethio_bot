@@ -7,260 +7,607 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg1: #07050f;
-      --bg2: #16092e;
-      --card: #1d0f3b;
-      --card2: #27154d;
-      --purple: #9333ea;
+      --bg-light: #f6f3fc;
+      --surface: #ffffff;
+      --surface-soft: #faf7ff;
+      --ink: #171126;
+      --muted: #685e82;
+      --line: #e7dff7;
+      --purple: #7c3aed;
+      --purple-deep: #3b0d6e;
       --pink: #ec4899;
-      --gold: #facc15;
-      --cyan: #22d3ee;
-      --text: #ffffff;
-      --muted: #b8add1;
-      --line: rgba(192, 132, 252, 0.25);
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --orange: #f97316;
+      --grad-brand: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f97316 100%);
+      --grad-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
+      --grad-3d: linear-gradient(160deg, #2d0b59 0%, #16062c 65%, #0c0318 100%);
+      --shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, sans-serif; }
-    body { background: radial-gradient(circle at top, #3b0d6e 0%, var(--bg2) 40%, var(--bg1) 85%); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
-    .top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; background: rgba(7, 5, 15, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple)); color: #12061f; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    .title { font-size: 16px; font-weight: 900; color: var(--gold); }
-    .bal-pill { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45); color: var(--gold); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
-    .page { display: none; padding: 14px 16px; animation: fade .22s ease; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg-light); color: var(--ink); min-height: 100vh; padding-bottom: 82px; }
+    .topbar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-badge { width: 36px; height: 36px; border-radius: 12px; background: var(--grad-brand); color: #fff; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(124,58,237,0.3); }
+    .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.4px; background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-pills { display: flex; align-items: center; gap: 6px; }
+    .pill { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; color: var(--purple-deep); cursor: pointer; }
+    .pill.gold { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+
+    .page { display: none; padding: 12px 14px; animation: fadeIn .2s ease; }
     .page.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .inp { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), #eab308); color: #150824; border: none; border-radius: 13px; padding: 10px 14px; font-weight: 900; font-size: 12px; cursor: pointer; }
-    .btn-pur { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border: none; border-radius: 12px; padding: 10px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .btn-dk { background: var(--card2); color: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-    .chip { padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .chip.active { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
-    .room-card { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 17px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
-    .cover { width: 62px; height: 62px; border-radius: 15px; background: linear-gradient(135deg, var(--purple), var(--pink)); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
-    .r-name { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
-    .r-sub { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .r-meta { font-size: 11px; color: var(--gold); font-weight: 700; }
-    .game-box { margin-top: 34px; background: var(--card); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 22px; padding: 38px 20px; text-align: center; }
-    .game-ico { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 22px; background: rgba(147, 51, 234, 0.25); display: flex; align-items: center; justify-content: center; font-size: 36px; }
-    .soon { display: inline-block; margin-top: 12px; padding: 6px 15px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--pink)); color: #140722; font-size: 12px; font-weight: 900; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
-    .p-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .av { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--pink)); color: #140722; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
-    .b-lv { background: rgba(34, 211, 238, 0.18); color: var(--cyan); font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .b-vip { background: var(--gold); color: #140722; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
-    .b-svip { background: var(--pink); color: #fff; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
-    .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: rgba(0,0,0,0.28); border-radius: 12px; padding: 9px 4px; margin-bottom: 10px; }
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .w-box { background: var(--card2); border-radius: 12px; padding: 11px; margin-bottom: 8px; }
-    .m-btn { background: var(--card2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at top, #3b0d6e, #090512 80%); padding: 14px; overflow-y: auto; }
-    .modal.open { display: block; }
-    .seats12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-    .seat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; }
-    .seat.taken { border-color: var(--gold); }
-    .seat.locked { border-color: var(--pink); }
-    .chat { background: rgba(0,0,0,0.45); border-radius: 12px; padding: 10px; height: 110px; overflow-y: auto; font-size: 12px; margin: 8px 0; }
-    .popup { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 18px; }
-    .popup.open { display: flex; }
-    .popup-box { width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--gold); border-radius: 18px; padding: 16px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(9, 5, 18, 0.96); border-top: 1px solid var(--line); padding: 8px 10px 12px; }
-    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 5px; border-radius: 10px; }
-    .nav-btn.active { color: var(--gold); background: rgba(147, 51, 234, 0.22); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .section-title { font-size: 14px; font-weight: 900; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+    .row-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .row-scroll::-webkit-scrollbar { display: none; }
+    .chip { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--grad-brand); color: #fff; border-color: transparent; }
+
+    .banner-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .mini-banner { border-radius: 15px; padding: 10px 8px; color: #fff; text-align: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .b-pk { background: linear-gradient(135deg, #e11d48, #f97316); }
+    .b-ev { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .b-kr { background: linear-gradient(135deg, #d97706, #eab308); color: #1b1002; }
+    .mini-banner b { display: block; font-size: 12px; font-weight: 900; }
+    .mini-banner span { font-size: 10px; opacity: 0.92; font-weight: 700; }
+
+    .room-card { display: flex; gap: 11px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .frame-ring { position: relative; width: 62px; height: 62px; border-radius: 18px; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
+    .room-thumb { width: 100%; height: 100%; border-radius: 15px; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
+    .lv-tag { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); background: #1e1035; color: var(--gold-bright); font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold); white-space: nowrap; }
+    .room-info { flex: 1; min-width: 0; }
+    .room-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .room-title { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #f3e8ff; color: var(--purple); }
+    .room-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+    .room-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: #b45309; }
+    .enter-btn { background: var(--grad-brand); color: #fff; border: none; border-radius: 12px; padding: 8px 12px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+
+    /* GAME CENTER 3D PURPLE & GOLD */
+    .game-arena { background: var(--grad-3d); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 22px; padding: 14px; color: #fff; box-shadow: 0 14px 32px rgba(45, 11, 89, 0.28); }
+    .game-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(250,204,21,0.22); }
+    .game-head h2 { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
+    .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .g-tile { background: linear-gradient(180deg, rgba(124,58,237,0.32), rgba(20,7,40,0.92)); border: 1px solid rgba(250,204,21,0.35); border-radius: 14px; padding: 8px 5px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #1b0736, 0 6px 12px rgba(0,0,0,0.35); transition: transform .12s ease; }
+    .g-tile:active { transform: translateY(2px); }
+    .g-icon { width: 42px; height: 42px; margin: 0 auto 5px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 3px 8px rgba(0,0,0,0.4); }
+    .g-name { font-size: 10px; font-weight: 800; line-height: 1.2; color: #f5f3ff; }
+
+    /* MESSAGE */
+    .msg-item { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .msg-item:last-child { border-bottom: none; }
+    .m-av { width: 46px; height: 46px; border-radius: 15px; background: var(--grad-brand); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+
+    /* ME PAGE */
+    .me-head { display: flex; align-items: center; gap: 12px; }
+    .me-photo { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: var(--grad-gold); flex-shrink: 0; }
+    .me-photo-in { width: 100%; height: 100%; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .vip-badge { display: inline-block; background: var(--grad-gold); color: #1b0f00; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+    .social-4 { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; background: var(--surface-soft); border-radius: 14px; padding: 10px 4px; margin-top: 12px; border: 1px solid var(--line); }
+    .social-4 b { display: block; font-size: 14px; font-weight: 900; }
+    .social-4 span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .kok-banner { background: linear-gradient(135deg, #3b0764, #701a75, #b45309); color: #fff; border-radius: 18px; padding: 13px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1px solid rgba(253,224,71,0.5); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .act-btn { border: none; border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .btn-grad { background: var(--grad-brand); color: #fff; }
+    .btn-gold { background: var(--grad-gold); color: #1a1002; }
+    .btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
+    .menu-tile { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .menu-tile span { display: block; font-size: 18px; margin-bottom: 4px; }
+
+    /* MODAL */
+    .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15, 8, 28, 0.68); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 16px; animation: slideUp .22s ease; }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-x { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 32px; font-weight: 900; cursor: pointer; }
+    .box-stat { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
+
+    /* BOTTOM NAV - 4 TABS */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); background: #ffffff; border-top: 1px solid var(--line); padding: 7px 6px 10px; box-shadow: 0 -6px 20px rgba(23,17,38,0.06); }
+    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 4px; border-radius: 12px; }
+    .nav-item.active { color: var(--purple); background: #f5f0ff; }
+    .nav-item span:first-child { font-size: 18px; }
   </style>
 </head>
 <body>
-  <header class="top">
+  <header class="topbar">
     <div class="brand">
-      <div class="logo">A</div>
-      <div class="title">ANU PARTY</div>
+      <div class="brand-badge">A</div>
+      <div class="brand-name">ANU PARTY</div>
     </div>
-    <div class="bal-pill" id="topD">💎 1.5M</div>
+    <div class="top-pills">
+      <div class="pill gold" id="topCoins" onclick="openWallet('recharge')">🪙 1.5M</div>
+      <div class="pill" id="topGems" onclick="openWallet('exchange')">💎 85K</div>
+    </div>
   </header>
 
-  <section id="p-party" class="page active">
-    <div class="row">
-      <input id="q" class="inp" placeholder="ክፍል ፈልግ..." oninput="drawRooms()" />
-      <button class="btn-gold" onclick="newRoom()">+ ክፍል</button>
+  <!-- 1. PARTY PAGE -->
+  <section id="tab-party" class="page active">
+    <input id="roomSearch" class="inp" placeholder="ክፍል ወይም Host ፈልግ..." oninput="renderRooms()" />
+
+    <div class="banner-strip">
+      <div class="mini-banner b-pk" onclick="openInfo('PK Battle','⚔️ PK Battle Arena
+ቀጥታ የክፍል ውድድር እና የስጦታ ነጥብ ቆጠራ!')">
+        <b>⚔️ PK Battle</b>
+        <span>Live Clash</span>
+      </div>
+      <div class="mini-banner b-ev" onclick="openInfo('Events','🎉 Party Events
+ዕለታዊ ሽልማቶች እና የክፍል ዝግጅቶች!')">
+        <b>🎉 Events</b>
+        <span>Rewards</span>
+      </div>
+      <div class="mini-banner b-kr" onclick="openInfo('King of Kings','👑 King of Kings
+የሳምንቱ ከፍተኛ ደጋፊዎች እና Hosts!')">
+        <b>👑 King</b>
+        <span>Top Ranks</span>
+      </div>
     </div>
-    <div class="chips">
-      <div class="chip active" onclick="setCat(this,'Discover')">Discover</div>
-      <div class="chip" onclick="setCat(this,'Popular')">Popular</div>
-      <div class="chip" onclick="setCat(this,'Recommended')">Recommended</div>
-      <div class="chip" onclick="setCat(this,'Following')">Following</div>
-    </div>
-    <div id="rooms"></div>
+
+    <div class="section-title"><span>🌍 Country Filters</span></div>
+    <div class="row-scroll" id="countryBar" style="margin-bottom:10px;"></div>
+
+    <div class="section-title"><span>🔥 Room Categories</span></div>
+    <div class="row-scroll" id="catBar" style="margin-bottom:12px;"></div>
+
+    <div id="roomsList"></div>
   </section>
 
-  <section id="p-game" class="page">
-    <div class="game-box">
-      <div class="game-ico">🎮</div>
-      <h2>Game Center</h2>
-      <p style="color:var(--muted);font-size:13px;margin-top:6px;">የጌም ቦታው ዝግጁ ነው። ጌሞች በኋላ ይጨመራሉ።</p>
-      <div class="soon">COMING SOON</div>
-    </div>
-  </section>
-
-  <section id="p-me" class="page">
-    <div class="card">
-      <div class="p-top">
-        <div class="av" id="av">A</div>
+  <!-- 2. GAME CENTER PAGE -->
+  <section id="tab-game" class="page">
+    <div class="game-arena">
+      <div class="game-head">
         <div>
-          <div style="font-size:16px;font-weight:900;" id="uname">Anu VIP</div>
-          <div style="font-size:12px;color:var(--muted);">ID: <span id="uid">880124</span> • ኢትዮጵያ</div>
-          <div class="badges">
-            <span class="b-lv">LV. 18</span>
-            <span class="b-vip">VIP 6</span>
-            <span class="b-svip">SVIP</span>
-          </div>
+          <h2>👑 3D GAME CENTER</h2>
+          <div style="font-size:11px;color:#e9d5ff;">Entertainment Mini-Games • 21 Titles</div>
+        </div>
+        <div class="pill gold" id="gameBal">🪙 1.5M</div>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. MESSAGE PAGE -->
+  <section id="tab-message" class="page">
+    <div class="card">
+      <div class="section-title"><span>💬 Messages & Invites</span></div>
+      <div id="msgList"></div>
+    </div>
+  </section>
+
+  <!-- 4. ME PAGE -->
+  <section id="tab-me" class="page">
+    <div class="card">
+      <div class="me-head">
+        <div class="me-photo"><div class="me-photo-in" id="meAvatar">A</div></div>
+        <div style="flex:1;">
+          <div style="font-size:16px;font-weight:900;" id="meName">Anu VIP</div>
+          <div style="font-size:12px;color:var(--muted);">ID: <span id="meId">880124</span> • <span id="meCountry">Ethiopia</span></div>
+          <span class="vip-badge" id="meVip">👑 VIP 6 • LV.18</span>
+        </div>
+        <button class="act-btn btn-soft" onclick="openEditProfile()">✏️ Edit</button>
+      </div>
+      <div class="social-4">
+        <div onclick="openInfo('Friends','👥 Friends: 128 ጓደኞች')"><b>128</b><span>Friends</span></div>
+        <div onclick="openInfo('Following','➕ Following: 340')"><b>340</b><span>Following</span></div>
+        <div onclick="openInfo('Followers','❤️ Followers: 2.4K')"><b>2.4K</b><span>Followers</span></div>
+        <div onclick="openInfo('Visitors','👁️ Visitors: 6.1K')"><b>6.1K</b><span>Visitors</span></div>
+      </div>
+    </div>
+
+    <div class="kok-banner" onclick="openInfo('King of Kings','👑 King of Kings Leaderboard
+#1 Anu VIP • #2 Selam • #3 Dawit')">
+      <div>
+        <b style="font-size:13.5px;">👑 KING OF KINGS</b>
+        <div style="font-size:11px;color:#fef08a;">Special Frame & Honor Badge</div>
+      </div>
+      <span style="font-weight:900;font-size:12px;">VIEW ▸</span>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>💰 Wallet & Income</span>
+        <span style="font-size:11.5px;color:var(--purple);cursor:pointer;" onclick="openWallet('history')">History ▸</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="box-stat" style="margin-bottom:0;">
+          <small style="color:var(--muted);font-weight:700;">Coins Balance</small>
+          <div style="font-size:15px;font-weight:900;color:#b45309;margin-top:2px;" id="meCoins">🪙 1.5M</div>
+        </div>
+        <div class="box-stat" style="margin-bottom:0;">
+          <small style="color:var(--muted);font-weight:700;">Gems / Income</small>
+          <div style="font-size:15px;font-weight:900;color:var(--purple);margin-top:2px;" id="meGems">💎 85K</div>
         </div>
       </div>
-      <div class="stats3">
-        <div><b>1.2K</b><div style="font-size:11px;color:var(--muted);">Followers</div></div>
-        <div><b>340</b><div style="font-size:11px;color:var(--muted);">Following</div></div>
-        <div><b>4.8K</b><div style="font-size:11px;color:var(--muted);">Visitors</div></div>
-      </div>
-      <button class="btn-dk" style="width:100%;" onclick="info('Edit Profile','የመገለጫ መረጃ፣ Frame እና Background እዚህ ይስተካከላል።')">✏️ Edit Profile</button>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <b style="color:var(--gold);">💰 Wallet</b>
-        <span style="font-size:11px;color:var(--muted);cursor:pointer;" onclick="info('Transaction History','+500K Diamond Recharge
--5K Room Gift
-+1.5M Coins')">History ▸</span>
-      </div>
-      <div class="grid2">
-        <div class="w-box"><small style="color:var(--muted);">Diamonds</small><div style="font-weight:900;margin-top:3px;" id="wD">💎 1.5M</div></div>
-        <div class="w-box"><small style="color:var(--muted);">Coins</small><div style="font-weight:900;color:var(--gold);margin-top:3px;" id="wC">🪙 2.4M</div></div>
-      </div>
-      <div class="grid2">
-        <button class="btn-pur" onclick="addD()">💎 Recharge</button>
-        <button class="btn-dk" onclick="addC()">🪙 Buy Coins</button>
+      <div class="grid-3">
+        <button class="act-btn btn-grad" onclick="openWallet('recharge')">💳 Recharge</button>
+        <button class="act-btn btn-gold" onclick="openWallet('withdraw')">💸 Withdraw</button>
+        <button class="act-btn btn-soft" onclick="openWallet('exchange')">🔄 Exchange</button>
       </div>
     </div>
 
     <div class="card">
-      <b style="color:var(--gold);display:block;margin-bottom:8px;">👑 VIP 1 - VIP 10 & SVIP</b>
-      <div class="chips" id="vips"></div>
-      <p id="vinfo" style="font-size:12px;color:var(--muted);margin-bottom:8px;">VIP 1-10 Privileges, Frame, Badge & SVIP</p>
-      <button class="btn-dk" style="width:100%;" onclick="info('VIP / SVIP','VIP 1-10 እና SVIP ጥቅሎች እዚህ ይገኛሉ።')">✨ VIP Purchase</button>
-    </div>
-
-    <div class="card">
-      <b style="color:var(--gold);display:block;margin-bottom:8px;">⚙️ More Features</b>
-      <div class="grid2">
-        <div class="m-btn" onclick="info('My Gifts','የተቀበሏቸው ስጦታዎች')">🎁 My Gifts</div>
-        <div class="m-btn" onclick="info('My Backpack','Frame & Entry Effects')">🎒 Backpack</div>
-        <div class="m-btn" onclick="info('My Friends','ጓደኞች')">👥 Friends</div>
-        <div class="m-btn" onclick="info('My Messages','መልዕክቶች')">💬 Messages</div>
-        <div class="m-btn" onclick="info('My Stories','ስቶሪዎች')">📸 Stories</div>
-        <div class="m-btn" onclick="info('Achievements','ስኬቶች')">🏆 Achievements</div>
-        <div class="m-btn" onclick="info('Language & Settings','ቋንቋ እና ማስተካከያ')">🌐 Settings</div>
-        <div class="m-btn" onclick="info('Privacy & Support','ግላዊነት እና ድጋፍ')">🔒 Privacy</div>
-        <div class="m-btn" onclick="info('About ANU PARTY','ANU PARTY Social Voice UI')">ℹ️ About</div>
-        <div class="m-btn" style="color:#fda4af;" onclick="info('Logout','ውጣ')">🚪 Logout</div>
-      </div>
+      <div class="section-title"><span>✨ Club, Center & Tools</span></div>
+      <div class="grid-3" id="meMenuGrid"></div>
     </div>
   </section>
 
-  <div id="vmod" class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <div><b id="vrTitle">Room</b><div id="vrSub" style="font-size:11px;color:var(--gold);"></div></div>
-      <button class="btn-pur" onclick="closeRoom()">✕ Exit</button>
-    </div>
-    <div id="gAnim" style="display:none;text-align:center;padding:8px;margin-top:8px;border-radius:10px;background:rgba(250,204,21,0.2);color:var(--gold);font-weight:900;"></div>
-    <div class="seats12" id="seats"></div>
-    <div class="grid2" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;">
-      <button class="btn-dk" id="mBtn" onclick="tMic()">🎤 Mic</button>
-      <button class="btn-dk" id="lBtn" onclick="tLock()">🔓 Lock</button>
-      <button class="btn-dk" id="sBtn" onclick="tSpk()">🔊 Spk</button>
-      <button class="btn-dk" onclick="info('Owner Controls','መቀመጫ፣ ተናጋሪ እና ክፍል አስተዳደር')">👑 Owner</button>
-    </div>
-    <div class="grid2" style="margin-bottom:6px;">
-      <button class="btn-pur" onclick="sendGift()">🎁 Gift (5K)</button>
-      <button class="btn-dk" onclick="chgBg()">🎨 BG</button>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <button class="btn-dk" onclick="emo('🔥')">🔥</button>
-      <button class="btn-dk" onclick="emo('❤️')">❤️</button>
-      <button class="btn-dk" onclick="emo('😂')">😂</button>
-      <button class="btn-dk" onclick="emo('💎')">💎</button>
-    </div>
-    <div class="chat" id="chat"></div>
-    <div class="row" style="margin-bottom:0;">
-      <input id="cInp" class="inp" placeholder="ጻፍ..." />
-      <button class="btn-gold" onclick="sendMsg()">ላክ</button>
-    </div>
+  <!-- MODAL -->
+  <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
+    <div class="sheet" id="sheetBody"></div>
   </div>
 
-  <div id="pop" class="popup" onclick="if(event.target.id==='pop')this.classList.remove('open')">
-    <div class="popup-box">
-      <h3 id="popT" style="color:var(--gold);margin-bottom:6px;"></h3>
-      <p id="popB" style="font-size:13px;color:var(--muted);white-space:pre-line;margin-bottom:12px;"></p>
-      <button class="btn-pur" style="width:100%;" onclick="document.getElementById('pop').classList.remove('open')">እሺ</button>
-    </div>
-  </div>
-
-  <nav class="nav">
-    <button class="nav-btn active" onclick="tab(this,'p-party')"><span>🎉</span><span>PARTY</span></button>
-    <button class="nav-btn" onclick="tab(this,'p-game')"><span>🎮</span><span>GAME</span></button>
-    <button class="nav-btn" onclick="tab(this,'p-me')"><span>👤</span><span>ME</span></button>
+  <!-- 4-TAB BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="tab-party" onclick="switchTab(this)">
+      <span>🎉</span><span>PARTY</span>
+    </button>
+    <button class="nav-item" data-tab="tab-game" onclick="switchTab(this)">
+      <span>🎮</span><span>GAME</span>
+    </button>
+    <button class="nav-item" data-tab="tab-message" onclick="switchTab(this)">
+      <span>💬</span><span>MESSAGE</span>
+    </button>
+    <button class="nav-item" data-tab="tab-me" onclick="switchTab(this)">
+      <span>👤</span><span>ME</span>
+    </button>
   </nav>
 
   <script>
+    const STORAGE_KEY = "anu_party_state_v1";
+    const defaultState = {
+      name: "Anu VIP",
+      id: "880124",
+      country: "All",
+      category: "Popular",
+      coins: 1500000,
+      gems: 85000,
+      agentCoins: 500000,
+      history: [
+        { title: "Recharge (Telebirr)", amt: "+500K Coins", time: "Today" },
+        { title: "Exchange Gems -> Coins", amt: "+100K Coins", time: "Yesterday" },
+        { title: "Withdraw Request", amt: "-25K Gems", time: "2d ago" }
+      ]
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState);
+      } catch (e) {
+        return Object.assign({}, defaultState);
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready(); tg.expand();
       const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (u && u.first_name) {
-        document.getElementById("uname").textContent = u.first_name;
-        document.getElementById("av").textContent = u.first_name[0].toUpperCase();
-        if (u.id) document.getElementById("uid").textContent = u.id;
+        state.name = u.first_name;
+        if (u.id) state.id = String(u.id);
+        saveState();
       }
     }
-    let D = 1500000, C = 2400000, cat = "Discover", mic = 1, lk = 0, spk = 1, bgi = 0;
-    const bgs = [
-      "radial-gradient(circle at top, #3b0d6e, #090512 80%)",
-      "radial-gradient(circle at top, #831843, #090512 80%)",
-      "radial-gradient(circle at top, #1e1b4b, #090512 80%)"
-    ];
+
+    const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(n);
+
+    const countries = ["All", "Ethiopia", "UAE", "Saudi", "Kenya", "USA"];
+    const categories = ["Popular", "PK Battle", "Events", "Voice Chat", "VIP Lounge"];
     const rooms = [
-      { id:1, name:"አኑ VIP ፓርቲ", owner:"Anu", online:240, cat:"Discover", ico:"👑" },
-      { id:2, name:"የምሽት ሙዚቃ ክፍል", owner:"Selam", online:510, cat:"Popular", ico:"🎶" },
-      { id:3, name:"SVIP ጨዋታ ክፍል", owner:"Dawit", online:180, cat:"Recommended", ico:"🔥" },
-      { id:4, name:"የጓደኞች ሳሎን", owner:"Sara", online:95, cat:"Following", ico:"💜" }
+      { id: 1, name: "አኑ VIP ፓርቲ ክፍል", host: "Anu", country: "Ethiopia", cat: "Popular", lv: 24, online: 342, ico: "👑" },
+      { id: 2, name: "የምሽት PK ፍልሚያ", host: "Selam", country: "Ethiopia", cat: "PK Battle", lv: 19, online: 528, ico: "⚔️" },
+      { id: 3, name: "Dubai Voice Fiesta", host: "Tariq", country: "UAE", cat: "Voice Chat", lv: 29, online: 615, ico: "🎙️" },
+      { id: 4, name: "Riyadh VIP Event", host: "Nadia", country: "Saudi", cat: "Events", lv: 21, online: 289, ico: "🎉" },
+      { id: 5, name: "Nairobi Lounge", host: "Kevin", country: "Kenya", cat: "VIP Lounge", lv: 16, online: 174, ico: "💎" },
+      { id: 6, name: "Global Party Room", host: "Maya", country: "USA", cat: "Popular", lv: 27, online: 490, ico: "🌟" }
     ];
-    let seats = Array.from({length:12}, (_,i)=>({ n:i===0?"Host":"Seat "+(i+1), occ:i===0, loc:0 }));
-    const fmt = n => n>=1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M" : n>=1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"K" : ""+n;
-    function syncW(){ document.getElementById("topD").textContent="💎 "+fmt(D); document.getElementById("wD").textContent="💎 "+fmt(D); document.getElementById("wC").textContent="🪙 "+fmt(C); }
-    function tab(b,id){ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); }
-    function setCat(el,c){ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active")); el.classList.add("active"); cat=c; drawRooms(); }
-    function drawRooms(){
-      const q=document.getElementById("q").value.trim().toLowerCase();
-      const list=rooms.filter(r=>(cat==="Discover"||r.cat===cat)&&(!q||r.name.toLowerCase().includes(q)||r.owner.toLowerCase().includes(q)));
-      document.getElementById("rooms").innerHTML=list.map(r=>`<div class="room-card" onclick="openRoom(${r.id})"><div class="cover">${r.ico}</div><div style="flex:1;"><div class="r-name">${r.name}</div><div class="r-sub">Owner: ${r.owner} • ${r.cat}</div><div class="r-meta">👥 ${r.online} Online • LIVE</div></div></div>`).join("");
+
+    const games21 = [
+      ["Jungle Hunter", "🌴", "#15803d"], ["Chubby Poko", "🐼", "#9333ea"],
+      ["Golden Train", "🚂", "#d97706"], ["Greedy Cat", "🐱", "#db2777"],
+      ["Bali Trip", "🏝️", "#0891b2"], ["Zeus", "⚡", "#4f46e5"],
+      ["Crash", "🚀", "#dc2626"], ["Crush Race", "🏎️", "#ea580c"],
+      ["World Cup", "⚽", "#16a34a"], ["Crash Cricket", "🏏", "#2563eb"],
+      ["Plinko", "🟡", "#ca8a04"], ["Boss Fishing", "🐟", "#0284c7"],
+      ["Lucky Number", "🎲", "#7c3aed"], ["Teen Patti", "🃏", "#be123c"],
+      ["Dragon vs Tiger", "🐉", "#b91c1c"], ["Gilded Spin", "🎡", "#eab308"],
+      ["Fruit Ferris Wheel", "🍓", "#e11d48"], ["Knife Master", "🗡️", "#475569"],
+      ["Bullfight", "🐂", "#991b1b"], ["Russian Roulette", "🎯", "#6d28d9"],
+      ["Sic Bo", "🎲", "#c2410c"]
+    ];
+
+    const messages = [
+      { name: "ANU System", sub: "እንኳን ወደ ANU PARTY በደህና መጡ! ዕለታዊ ስጦታ ይጠብቅዎታል።", time: "Now", ico: "📢" },
+      { name: "Selam Host", sub: "ወደ የምሽት PK ፍልሚያ ክፍል ተጋብዘዋል!", time: "5m", ico: "🎤" },
+      { name: "Wallet & Agent", sub: "የኮይን ሪቻርጅ እና ዊዝድራው ዝግጁ ነው።", time: "1h", ico: "💰" }
+    ];
+
+    const meMenuItems = [
+      ["✅", "Task"], ["📈", "Level"], ["💖", "Fans Club"],
+      ["🎒", "Backpack"], ["👗", "Dress Store"], ["🎙️", "Host Center"],
+      ["🎪", "Event Center"], ["🏢", "Agent Center"], ["➕", "Add Hosts"],
+      ["🤝", "Invite Agents"], ["🪙", "Selling Coins"], ["👑", "VIP"],
+      ["🛡️", "Guardian"], ["❓", "Help & Feedback"], ["🎧", "Customer Service"],
+      ["⚙️", "Settings"]
+    ];
+
+    function syncBalances() {
+      document.getElementById("topCoins").textContent = "🪙 " + fmt(state.coins);
+      document.getElementById("topGems").textContent = "💎 " + fmt(state.gems);
+      document.getElementById("gameBal").textContent = "🪙 " + fmt(state.coins);
+      document.getElementById("meCoins").textContent = "🪙 " + fmt(state.coins);
+      document.getElementById("meGems").textContent = "💎 " + fmt(state.gems);
+      document.getElementById("meName").textContent = state.name;
+      document.getElementById("meId").textContent = state.id;
+      document.getElementById("meAvatar").textContent = (state.name || "A")[0].toUpperCase();
+      document.getElementById("meCountry").textContent = state.country === "All" ? "Ethiopia" : state.country;
     }
-    function newRoom(){ const n=prompt("የክፍል ስም:"); if(n&&n.trim()){ rooms.unshift({id:Date.now(),name:n.trim(),owner:document.getElementById("uname").textContent,online:1,cat:"Discover",ico:"🎤"}); drawRooms(); } }
-    function openRoom(id){ const r=rooms.find(x=>x.id===id)||rooms[0]; document.getElementById("vrTitle").textContent=r.name; document.getElementById("vrSub").textContent="Owner: "+r.owner+" • 👥 "+r.online; document.getElementById("chat").innerHTML=""; drawSeats(); document.getElementById("vmod").classList.add("open"); }
-    function closeRoom(){ document.getElementById("vmod").classList.remove("open"); }
-    function drawSeats(){ document.getElementById("seats").innerHTML=seats.map((s,i)=>`<div class="seat ${s.occ?"taken":""} ${s.loc?"locked":""}" onclick="tapSeat(${i})"><div>${s.loc?"🔒":(s.occ?"🎤":"➕")}</div><div>${s.loc?"Locked":s.n}</div></div>`).join(""); }
-    function tapSeat(i){ if(i===0)return; const s=seats[i]; if(lk){ s.loc=!s.loc; s.occ=0; s.n="Seat "+(i+1); } else if(!s.loc){ const me=document.getElementById("uname").textContent; if(s.occ&&s.n===me){ s.occ=0; s.n="Seat "+(i+1); } else { s.occ=1; s.n=me; } } drawSeats(); }
-    function tMic(){ mic=!mic; document.getElementById("mBtn").textContent=mic?"🎤 Mic":"🔇 Mute"; }
-    function tLock(){ lk=!lk; document.getElementById("lBtn").textContent=lk?"🔒 Lock":"🔓 Lock"; }
-    function tSpk(){ spk=!spk; document.getElementById("sBtn").textContent=spk?"🔊 Spk":"🔈 Off"; }
-    function chgBg(){ bgi=(bgi+1)%bgs.length; document.getElementById("vmod").style.background=bgs[bgi]; }
-    function addMsg(u,t){ const c=document.getElementById("chat"); c.innerHTML+=`<div><b>${u}:</b> ${t}</div>`; c.scrollTop=c.scrollHeight; }
-    function sendMsg(){ const i=document.getElementById("cInp"); if(!i.value.trim())return; addMsg(document.getElementById("uname").textContent,i.value.trim()); i.value=""; }
-    function emo(e){ addMsg(document.getElementById("uname").textContent,e); }
-    function sendGift(){ if(D<5000)return; D-=5000; syncW(); const g=document.getElementById("gAnim"); g.textContent="🎁 Royal Gift Sent! (-5K 💎)"; g.style.display="block"; addMsg("🎁 Gift",document.getElementById("uname").textContent+" sent a gift!"); setTimeout(()=>g.style.display="none",2000); }
-    function addD(){ D+=100000; syncW(); info("Recharge","+100K 💎 ተጨምሯል።"); }
-    function addC(){ C+=250000; syncW(); info("Buy Coins","+250K 🪙 ተጨምሯል።"); }
-    function info(t,b){ document.getElementById("popT").textContent=t; document.getElementById("popB").textContent=b; document.getElementById("pop").classList.add("open"); }
-    document.getElementById("vips").innerHTML=Array.from({length:10},(_,i)=>`<div class="chip" onclick="document.getElementById('vinfo').textContent='VIP ${i+1}: Badge, Frame & Entry Effect'">VIP ${i+1}</div>`).join("");
-    syncW(); drawRooms();
+
+    function switchTab(btn) {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(target).classList.add("active");
+    }
+
+    function renderFilters() {
+      document.getElementById("countryBar").innerHTML = countries.map(c =>
+        `<div class="chip ${state.country === c ? "active" : ""}" onclick="setCountry('${c}')">${c}</div>`
+      ).join("");
+      document.getElementById("catBar").innerHTML = categories.map(cat =>
+        `<div class="chip ${state.category === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</div>`
+      ).join("");
+    }
+    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderRooms(); }
+    function setCategory(cat) { state.category = cat; saveState(); renderFilters(); renderRooms(); }
+
+    function renderRooms() {
+      const q = (document.getElementById("roomSearch").value || "").trim().toLowerCase();
+      const filtered = rooms.filter(r =>
+        (state.country === "All" || r.country === state.country) &&
+        (state.category === "Popular" || r.cat === state.category) &&
+        (!q || r.name.toLowerCase().includes(q) || r.host.toLowerCase().includes(q))
+      );
+      const list = filtered.length ? filtered : rooms;
+      document.getElementById("roomsList").innerHTML = list.map(r => `
+        <div class="room-card">
+          <div class="frame-ring">
+            <div class="room-thumb">${r.ico}</div>
+            <div class="lv-tag">LV.${r.lv}</div>
+          </div>
+          <div class="room-info">
+            <div class="room-top">
+              <div class="room-title">${r.name}</div>
+              <span class="cat-pill">${r.cat}</span>
+            </div>
+            <div class="room-sub">Host: ${r.host} • 🌍 ${r.country}</div>
+            <div class="room-foot">
+              <span>👥 ${r.online} Online</span>
+              <span>🔥 LIVE</span>
+            </div>
+          </div>
+          <button class="enter-btn" onclick="enterRoom(${r.id})">Enter</button>
+        </div>
+      `).join("");
+    }
+
+    function renderGames() {
+      document.getElementById("gameGrid").innerHTML = games21.map(([name, ico, bg], idx) => `
+        <div class="g-tile" onclick="playGame(${idx})">
+          <div class="g-icon" style="background:${bg};">${ico}</div>
+          <div class="g-name">${name}</div>
+        </div>
+      `).join("");
+    }
+
+    function playGame(idx) {
+      const [name, ico] = games21[idx];
+      openSheet(`
+        <div class="sheet-top">
+          <b>${ico} ${name}</b>
+          <button class="close-x" onclick="closeModal()">✕</button>
+        </div>
+        <div class="box-stat" style="text-align:center;">
+          <div style="font-size:38px;margin-bottom:6px;">${ico}</div>
+          <div style="font-weight:900;font-size:15px;">${name} • 3D Arcade</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Entertainment mode — play a quick fun round and earn +2,500 Coins bonus!</div>
+        </div>
+        <button class="act-btn btn-gold" style="width:100%;" onclick="claimGameBonus('${name}')">▶ Play Round (+2.5K Coins)</button>
+      `);
+    }
+
+    function claimGameBonus(name) {
+      state.coins += 2500;
+      state.history.unshift({ title: "Game Bonus: " + name, amt: "+2.5K Coins", time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Game Reward", `${name} ተጫውተዋል! +2,500 Coins ወደ ቦርሳዎ ተጨምሯል።`);
+    }
+
+    function renderMessages() {
+      document.getElementById("msgList").innerHTML = messages.map(m => `
+        <div class="msg-item" onclick="openInfo('${m.name}','${m.sub}')">
+          <div class="m-av">${m.ico}</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;">
+              <b style="font-size:13.5px;">${m.name}</b>
+              <span style="font-size:11px;color:var(--muted);">${m.time}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${m.sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMeMenu() {
+      document.getElementById("meMenuGrid").innerHTML = meMenuItems.map(([ico, label]) => `
+        <div class="menu-tile" onclick="handleMeTile('${label}')">
+          <span>${ico}</span>${label}
+        </div>
+      `).join("");
+    }
+
+    function handleMeTile(label) {
+      if (label === "Agent Center" || label === "Selling Coins") {
+        openSheet(`
+          <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="box-stat"><b>Agent Wallet:</b> 🪙 ${fmt(state.agentCoins)} Coins</div>
+          <div class="box-stat"><b>User Wallet:</b> 🪙 ${fmt(state.coins)} Coins • 💎 ${fmt(state.gems)} Gems</div>
+          <button class="act-btn btn-grad" style="width:100%;" onclick="transferAgentCoins()">Transfer +50K Coins to User Wallet</button>
+        `);
+        return;
+      }
+      openInfo(label, `${label} — ANU PARTY Feature Ready.`);
+    }
+
+    function transferAgentCoins() {
+      if (state.agentCoins < 50000) return;
+      state.agentCoins -= 50000;
+      state.coins += 50000;
+      state.history.unshift({ title: "Agent Coin Transfer", amt: "+50K Coins", time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Transfer Complete", "+50K Coins ወደ User Wallet ተላልፏል።");
+    }
+
+    function enterRoom(id) {
+      const r = rooms.find(x => x.id === id) || rooms[0];
+      openSheet(`
+        <div class="sheet-top">
+          <b>${r.ico} ${r.name} (LV.${r.lv})</b>
+          <button class="close-x" onclick="closeModal()">✕</button>
+        </div>
+        <div class="box-stat">
+          <div><b>Host:</b> ${r.host} • <b>Country:</b> ${r.country}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">👥 ${r.online} Listeners • Category: ${r.cat}</div>
+        </div>
+        <div class="grid-2">
+          <button class="act-btn btn-grad" onclick="sendRoomGift('${r.name}')">🎁 Send Gift (5K)</button>
+          <button class="act-btn btn-soft" onclick="closeModal()">🎤 Leave Room</button>
+        </div>
+      `);
+    }
+
+    function sendRoomGift(roomName) {
+      if (state.coins < 5000) { openInfo("Low Coins", "በቂ Coins የለዎትም። እባክዎ Recharge ያድርጉ።"); return; }
+      state.coins -= 5000;
+      state.history.unshift({ title: "Gift in " + roomName, amt: "-5K Coins", time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Gift Sent", `🎁 ስጦታ በ ${roomName} ውስጥ ተልኳል! (-5K Coins)`);
+    }
+
+    function openWallet(mode) {
+      if (mode === "recharge") {
+        openSheet(`
+          <div class="sheet-top"><b>💳 Recharge Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="box-stat" style="font-size:12px;color:var(--muted);">Methods: Telebirr • CBE Birr • Chapa • Card</div>
+          <div class="grid-2">
+            <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
+            <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
+            <button class="act-btn btn-gold" onclick="doRecharge(1000000)">+1M Coins</button>
+            <button class="act-btn btn-gold" onclick="doRecharge(2500000)">+2.5M Coins</button>
+          </div>
+        `);
+      } else if (mode === "withdraw") {
+        openSheet(`
+          <div class="sheet-top"><b>💸 Income / Withdraw</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="box-stat"><b>Available Gems:</b> 💎 ${fmt(state.gems)} • <b>Fee:</b> 2%</div>
+          <input id="wdAmt" class="inp" type="number" placeholder="Gems amount (e.g. 10000)" />
+          <input id="wdMethod" class="inp" placeholder="Method (Telebirr / CBE / Bank)" />
+          <button class="act-btn btn-gold" style="width:100%;" onclick="doWithdraw()">Submit Withdrawal</button>
+        `);
+      } else if (mode === "exchange") {
+        openSheet(`
+          <div class="sheet-top"><b>🔄 Exchange Gems to Coins</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          <div class="box-stat"><b>Rate:</b> 1 Gem = 10 Coins • <b>Fee:</b> 0%</div>
+          <input id="exAmt" class="inp" type="number" placeholder="Gems to exchange (e.g. 5000)" />
+          <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">Exchange Now</button>
+        `);
+      } else {
+        openSheet(`
+          <div class="sheet-top"><b>📜 Transaction History</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          ${state.history.map(h => `
+            <div class="box-stat" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><b>${h.title}</b><div style="font-size:11px;color:var(--muted);">${h.time}</div></div>
+              <b>${h.amt}</b>
+            </div>
+          `).join("")}
+        `);
+      }
+    }
+
+    function doRecharge(amt) {
+      state.coins += amt;
+      state.history.unshift({ title: "Coin Recharge", amt: "+" + fmt(amt) + " Coins", time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Recharge Success", `+${fmt(amt)} Coins ተጨምሯል።`);
+    }
+
+    function doWithdraw() {
+      const val = parseInt(document.getElementById("wdAmt").value || "0", 10);
+      const method = (document.getElementById("wdMethod").value || "Telebirr").trim();
+      if (!val || val <= 0 || val > state.gems) { openInfo("Invalid Amount", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
+      const fee = Math.max(1, Math.round(val * 0.02));
+      state.gems -= val;
+      state.history.unshift({ title: `Withdraw (${method}, Fee ${fee})`, amt: `-${fmt(val)} Gems`, time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Withdrawal Requested", `${fmt(val)} Gems በ ${method} በኩል ተመዝግቧል።`);
+    }
+
+    function doExchange() {
+      const val = parseInt(document.getElementById("exAmt").value || "0", 10);
+      if (!val || val <= 0 || val > state.gems) { openInfo("Invalid Amount", "ትክክለኛ የ Gems መጠን ያስገቡ።"); return; }
+      const gained = val * 10;
+      state.gems -= val;
+      state.coins += gained;
+      state.history.unshift({ title: "Gems -> Coins Exchange", amt: `+${fmt(gained)} Coins`, time: "Just now" });
+      saveState(); syncBalances(); closeModal();
+      openInfo("Exchange Complete", `${fmt(val)} Gems ወደ +${fmt(gained)} Coins ተቀይሯል።`);
+    }
+
+    function openEditProfile() {
+      openSheet(`
+        <div class="sheet-top"><b>✏️ Edit Profile</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <input id="editName" class="inp" value="${state.name}" placeholder="Username" />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="saveProfile()">Save Profile</button>
+      `);
+    }
+    function saveProfile() {
+      const n = (document.getElementById("editName").value || "").trim();
+      if (n) { state.name = n; saveState(); syncBalances(); }
+      closeModal();
+    }
+
+    function openInfo(title, body) {
+      openSheet(`
+        <div class="sheet-top"><b>${title}</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="box-stat" style="white-space:pre-line;font-size:13px;line-height:1.5;">${body}</div>
+        <button class="act-btn btn-grad" style="width:100%;" onclick="closeModal()">እሺ</button>
+      `);
+    }
+    function openSheet(html) {
+      document.getElementById("sheetBody").innerHTML = html;
+      document.getElementById("modal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    syncBalances();
+    renderFilters();
+    renderRooms();
+    renderGames();
+    renderMessages();
+    renderMeMenu();
   </script>
 </body>
 </html>
