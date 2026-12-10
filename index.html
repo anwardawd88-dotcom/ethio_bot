@@ -366,6 +366,13 @@
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
     }
 
+  
+    /* CHAPTER 3: WALLET CASH, RANKING & ADMIN PANEL */
+    .wallet-sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .wsub-btn { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 12px; padding: 8px 6px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+    .wsub-btn.active { background: var(--grad-brand); color: #fff; border-color: transparent; }
+    .rank-row-card { display: flex; align-items: center; justify-content: space-between; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 12px; font-weight: 800; }
+
   </style>
 </head>
 <body>
@@ -1352,6 +1359,240 @@ https://anwardawd88-dotcom.github.io/ethio_bot/");
       roomGiftAnimEnabled = !roomGiftAnimEnabled;
       openRoomEditMenu();
     }
+
+    
+    if (!Array.isArray(state.withdrawals)) state.withdrawals = [];
+    if (!Array.isArray(state.bannedUsers)) state.bannedUsers = [];
+    if (!state.appSettings) state.appSettings = { maintenance: false, announcement: "Welcome to ANU PARTY!" };
+
+    let currentRankPeriod = "Daily";
+    let currentRankBoard = "User Ranking";
+
+    // Full Ranking Modal (Daily / Weekly / Monthly + User/Room/Gift/Family/Agency)
+    function openFullRankingModal() {
+      const periods = ["Daily", "Weekly", "Monthly"];
+      const boards = ["User Ranking", "Room Ranking", "Gift Ranking", "Family Ranking", "Agency Ranking"];
+      const mult = currentRankPeriod === "Daily" ? 1 : (currentRankPeriod === "Weekly" ? 7 : 30);
+
+      let rows = [];
+      if (currentRankBoard === "Room Ranking") {
+        rows = state.rooms.length
+          ? state.rooms.map((r, i) => ({ name: `${r.name} (ID:${r.roomCodeId || r.ownerId})`, val: fmt((r.members ? r.members.length : 1) * 15000 * mult) }))
+          : [{ name: "No active rooms yet", val: "0" }];
+      } else if (currentRankBoard === "Gift Ranking") {
+        rows = [
+          { name: `${state.name} (ID:${state.id})`, val: "🎁 " + fmt((Number(state.gems) || 0) * mult) },
+          { name: "Top Supporter", val: "🎁 " + fmt(250000 * mult) }
+        ];
+      } else if (currentRankBoard === "Family Ranking") {
+        rows = [
+          { name: "🦁 Lion Family", val: "🏆 " + fmt(1200000 * mult) },
+          { name: "👑 Royal Family", val: "🏆 " + fmt(850000 * mult) }
+        ];
+      } else if (currentRankBoard === "Agency Ranking") {
+        rows = [
+          { name: "🏢 Anu Agency", val: "⭐ " + fmt(3400000 * mult) },
+          { name: "🏢 Big Vee Agency", val: "⭐ " + fmt(2100000 * mult) }
+        ];
+      } else {
+        rows = [
+          { name: `${state.name} (ID:${state.id})`, val: "💎 " + fmt((Number(state.gems) || 85000) * mult) },
+          { name: "Rising Star (ID:102)", val: "💎 " + fmt(190000 * mult) }
+        ];
+      }
+
+      openSheet(`
+        <div class="sheet-top"><b>🏆 Ranking</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="row-scroll" style="margin-bottom:8px;">
+          ${periods.map(p => `<div class="chip ${currentRankPeriod === p ? "active" : ""}" onclick="currentRankPeriod='${p}';openFullRankingModal();">${p}</div>`).join("")}
+        </div>
+        <div class="row-scroll" style="margin-bottom:10px;">
+          ${boards.map(b => `<div class="chip ${currentRankBoard === b ? "active" : ""}" onclick="currentRankBoard='${b}';openFullRankingModal();">${b}</div>`).join("")}
+        </div>
+        ${rows.map((item, idx) => `
+          <div class="rank-row-card">
+            <span>#${idx + 1} • ${item.name}</span>
+            <span style="color:var(--purple);">${item.val}</span>
+          </div>
+        `).join("")}
+      `);
+    }
+
+    // Hook Ranking button in Home Extra Panel
+    const _prevRenderHomeExtraPanel = renderHomeExtraPanel;
+    renderHomeExtraPanel = function() {
+      _prevRenderHomeExtraPanel();
+      if (currentHomeSection === "Ranking") {
+        const panel = document.getElementById("homeExtraPanel");
+        if (panel) {
+          panel.innerHTML = `
+            <div class="card">
+              <div class="section-title"><span>🏆 Ranking (${currentRankPeriod} • ${currentRankBoard})</span></div>
+              <div class="box-stat"><b>Boards:</b> User, Room, Gift, Family, Agency (${currentRankPeriod} / Weekly / Monthly)</div>
+              <button class="act-btn btn-gold" style="width:100%;" onclick="openFullRankingModal()">📊 Open Full Ranking</button>
+            </div>
+          `;
+        }
+      }
+    };
+
+    // Enhanced Wallet (A. Coins, B. Diamonds, C. Cash with 50,000,000 Diamonds = $1 & up to 5 business days info)
+    openWallet = function(mode) {
+      if (mode === "history") {
+        openSheet(`
+          <div class="sheet-top"><b>📜 Wallet History</b><button class="close-x" onclick="closeModal()">✕</button></div>
+          ${state.history.length ? state.history.map(h => `<div class="box-stat" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${h.title}</b><div style="font-size:11px;color:var(--muted);">${h.time}</div></div><b>${h.amt}</b></div>`).join("") : `<div class="box-stat">ምንም ታሪክ የለም።</div>`}
+        `);
+        return;
+      }
+      if (mode === "withdraw" || mode === "cash") {
+        openCashWalletSheet();
+        return;
+      }
+      if (mode === "exchange" || mode === "diamonds") {
+        openDiamondsWalletSheet();
+        return;
+      }
+      // Default: A. Coins
+      openSheet(`
+        <div class="sheet-top"><b>💰 Wallet</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="wallet-sub-tabs">
+          <button class="wsub-btn active" onclick="openWallet('recharge')">🪙 Coins</button>
+          <button class="wsub-btn" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
+          <button class="wsub-btn" onclick="openCashWalletSheet()">💵 Cash</button>
+        </div>
+        <div class="box-stat"><b>My Coins:</b> 🪙 ${formatCoins(state.coins)}</div>
+        <div class="box-stat" style="font-size:11.5px;color:var(--muted);">Buy Coins from a Coin Seller ወይም በ Recharge ኮይን ያስገቡ።</div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="act-btn btn-grad" onclick="doRecharge(100000)">+100K Coins</button>
+          <button class="act-btn btn-grad" onclick="doRecharge(500000)">+500K Coins</button>
+          <button class="act-btn btn-gold" onclick="doRecharge(1000000)">+1M Coins</button>
+          <button class="act-btn btn-gold" onclick="doRecharge(2500000)">+2.5M Coins</button>
+        </div>
+        <button class="act-btn btn-soft" style="width:100%;" onclick="closeModal();openInfo('Coin Seller','🪙 Buy Coins from an authorized Coin Seller in ANU PARTY.')">🛒 Buy Coins from a Coin Seller</button>
+      `);
+    };
+
+    function openDiamondsWalletSheet() {
+      openSheet(`
+        <div class="sheet-top"><b>💎 Diamonds Wallet</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="wallet-sub-tabs">
+          <button class="wsub-btn" onclick="openWallet('recharge')">🪙 Coins</button>
+          <button class="wsub-btn active" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
+          <button class="wsub-btn" onclick="openCashWalletSheet()">💵 Cash</button>
+        </div>
+        <div class="box-stat"><b>My Diamonds:</b> 💎 ${Number(state.gems || 0).toLocaleString()} (${fmt(Number(state.gems || 0))})</div>
+        <div class="box-stat" style="font-size:11.5px;"><b>Exchange Diamonds:</b> 1 Diamond = 10 Coins</div>
+        <input id="exAmt" class="inp" type="number" placeholder="Diamonds to exchange to Coins" />
+        <button class="act-btn btn-grad" style="width:100%;" onclick="doExchange()">🔄 Exchange Diamonds</button>
+      `);
+    }
+
+    function openCashWalletSheet() {
+      const myDia = Number(state.gems || 0);
+      const estUsd = (myDia / 50000000).toFixed(4);
+      const pendingCount = state.withdrawals.filter(w => w.status === "Applied Cash Out").length;
+      const settledCount = state.withdrawals.filter(w => w.status === "Cash Settled").length;
+
+      openSheet(`
+        <div class="sheet-top"><b>💵 Cash Out</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="wallet-sub-tabs">
+          <button class="wsub-btn" onclick="openWallet('recharge')">🪙 Coins</button>
+          <button class="wsub-btn" onclick="openDiamondsWalletSheet()">💎 Diamonds</button>
+          <button class="wsub-btn active" onclick="openCashWalletSheet()">💵 Cash</button>
+        </div>
+        <div class="box-stat">
+          <div><b>My Diamonds:</b> 💎 ${myDia.toLocaleString()}</div>
+          <div style="font-size:11.5px;color:var(--purple);font-weight:800;margin-top:2px;">Rate: 50,000,000 Diamonds = $1 (Est: $${estUsd})</div>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>My Withdrawals</small><div><b>${state.withdrawals.length}</b></div></div>
+          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>Applied Cash Out</small><div><b>${pendingCount}</b></div></div>
+          <div class="box-stat" style="margin-bottom:0;text-align:center;"><small>Cash Settled</small><div><b>${settledCount}</b></div></div>
+        </div>
+        <input id="wdAmt" class="inp" type="number" placeholder="Diamonds to withdraw (e.g. 50000000)" />
+        <input id="wdMethod" class="inp" placeholder="Payout Method (Telebirr / CBE / Bank / Wallet)" />
+        <button class="act-btn btn-gold" style="width:100%;margin-bottom:8px;" onclick="submitCashOutRequest()">💸 Withdraw (Cash Out)</button>
+        <div class="box-stat" style="font-size:11px;color:var(--muted);line-height:1.45;">
+          ℹ️ <b>50,000,000 Diamonds = $1</b>. የ Withdrawal ጥያቄ ከቀረበ በኋላ <b>እስከ 5 የስራ ቀናት</b> ውስጥ ሊጠናቀቅ ይችላል። እውነተኛ ክፍያ (Cash Settlement) ከ Backend & Payment service ጋር ይሰራል።
+        </div>
+      `);
+    }
+
+    function submitCashOutRequest() {
+      const val = parseInt(document.getElementById("wdAmt").value || "0", 10);
+      const method = (document.getElementById("wdMethod").value || "Telebirr / Bank").trim();
+      if (!val || val <= 0 || val > Number(state.gems || 0)) {
+        openInfo("Error", "ትክክለኛ የ Diamonds መጠን ያስገቡ።");
+        return;
+      }
+      state.gems = Number(state.gems || 0) - val;
+      const usdVal = (val / 50000000).toFixed(2);
+      state.withdrawals.unshift({
+        id: "WD-" + (state.withdrawals.length + 1),
+        diamonds: val,
+        usd: "$" + usdVal,
+        method,
+        status: "Applied Cash Out",
+        time: "Just now"
+      });
+      state.history.unshift({ title: `Cash Out (${method}, ~$${usdVal})`, amt: `-${fmt(val)} Diamonds`, time: "Just now" });
+      saveState();
+      syncMeUI();
+      closeModal();
+      openInfo("Applied Cash Out", `ጥያቄዎ ተመዝግቧል (${fmt(val)} Diamonds ≈ $${usdVal})።
+Status: Applied Cash Out
+የ Withdrawal ጥያቄ እስከ 5 የስራ ቀናት ውስጥ ሊጠናቀቅ ይችላል።`);
+    }
+
+    // Admin Panel Modal (User, Agency, Host, Coin, Diamond, Gift, Room, VIP, Withdrawal, Ban/Unban, Reports, App Settings)
+    function openAdminPanelModal() {
+      openSheet(`
+        <div class="sheet-top"><b>🛡️ ANU PARTY Admin Panel</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="box-stat" style="font-size:11.5px;">
+          <b>Admin Overview:</b> Users: 1 • Rooms: ${state.rooms.length} • Withdrawals: ${state.withdrawals.length} • Banned: ${state.bannedUsers.length}
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="act-btn btn-soft" onclick="adminGrantCoins()">🪙 +1M Coins to User</button>
+          <button class="act-btn btn-soft" onclick="adminGrantDiamonds()">💎 +1M Diamonds to User</button>
+          <button class="act-btn btn-soft" onclick="adminSettleWithdrawals()">💵 Settle Withdrawals</button>
+          <button class="act-btn btn-soft" onclick="adminToggleBanDemo()">🚫 Ban / Unban User</button>
+        </div>
+        <div class="box-stat" style="font-size:11px;color:var(--muted);line-height:1.45;">
+          <b>Controls Included:</b> User Management, Agency Management, Host Management, Coin Management, Diamond Management, Gift Management, Room Management, VIP Management, Withdrawal Management, Ban & Unban Users, Reports, App Settings.<br/>
+          <i>(Full multi-user database & real cash settlement connect in Chapter 4 Backend.)</i>
+        </div>
+      `);
+    }
+
+    function adminGrantCoins() {
+      if (!isOwner()) state.coins = (Number(state.coins) || 0) + 1000000;
+      state.history.unshift({ title: "Admin Coin Grant", amt: isOwner() ? "∞" : "+1M Coins", time: "Just now" });
+      saveState(); syncMeUI(); openAdminPanelModal();
+    }
+    function adminGrantDiamonds() {
+      state.gems = (Number(state.gems) || 0) + 1000000;
+      state.history.unshift({ title: "Admin Diamond Grant", amt: "+1M Diamonds", time: "Just now" });
+      saveState(); syncMeUI(); openAdminPanelModal();
+    }
+    function adminSettleWithdrawals() {
+      state.withdrawals.forEach(w => { w.status = "Cash Settled"; });
+      saveState(); openAdminPanelModal();
+    }
+    function adminToggleBanDemo() {
+      const target = "User-1";
+      const idx = state.bannedUsers.indexOf(target);
+      if (idx >= 0) state.bannedUsers.splice(idx, 1);
+      else state.bannedUsers.push(target);
+      saveState(); openAdminPanelModal();
+    }
+
+    // Wire Admin Panel tile in Profile
+    const _prevHandleMeTile = handleMeTile;
+    handleMeTile = function(label) {
+      if (label === "Admin Panel") { openAdminPanelModal(); return; }
+      _prevHandleMeTile(label);
+    };
 
     renderTopbar();
     }
