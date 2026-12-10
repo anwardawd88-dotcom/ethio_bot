@@ -1,1 +1,266 @@
-PASTE_HERE
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANU PARTY</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg1: #07050f;
+      --bg2: #16092e;
+      --card: #1d0f3b;
+      --card2: #27154d;
+      --purple: #9333ea;
+      --pink: #ec4899;
+      --gold: #facc15;
+      --cyan: #22d3ee;
+      --text: #ffffff;
+      --muted: #b8add1;
+      --line: rgba(192, 132, 252, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #3b0d6e 0%, var(--bg2) 40%, var(--bg1) 85%); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+    .top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; background: rgba(7, 5, 15, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple)); color: #12061f; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .title { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .bal-pill { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45); color: var(--gold); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .page { display: none; padding: 14px 16px; animation: fade .22s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .inp { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #eab308); color: #150824; border: none; border-radius: 13px; padding: 10px 14px; font-weight: 900; font-size: 12px; cursor: pointer; }
+    .btn-pur { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border: none; border-radius: 12px; padding: 10px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .btn-dk { background: var(--card2); color: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .chip { padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .chip.active { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
+    .room-card { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 17px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+    .cover { width: 62px; height: 62px; border-radius: 15px; background: linear-gradient(135deg, var(--purple), var(--pink)); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+    .r-name { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .r-sub { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .r-meta { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .game-box { margin-top: 34px; background: var(--card); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 22px; padding: 38px 20px; text-align: center; }
+    .game-ico { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 22px; background: rgba(147, 51, 234, 0.25); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    .soon { display: inline-block; margin-top: 12px; padding: 6px 15px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--pink)); color: #140722; font-size: 12px; font-weight: 900; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .p-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .av { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--pink)); color: #140722; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .b-lv { background: rgba(34, 211, 238, 0.18); color: var(--cyan); font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .b-vip { background: var(--gold); color: #140722; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+    .b-svip { background: var(--pink); color: #fff; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+    .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: rgba(0,0,0,0.28); border-radius: 12px; padding: 9px 4px; margin-bottom: 10px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .w-box { background: var(--card2); border-radius: 12px; padding: 11px; margin-bottom: 8px; }
+    .m-btn { background: var(--card2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at top, #3b0d6e, #090512 80%); padding: 14px; overflow-y: auto; }
+    .modal.open { display: block; }
+    .seats12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .seat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; }
+    .seat.taken { border-color: var(--gold); }
+    .seat.locked { border-color: var(--pink); }
+    .chat { background: rgba(0,0,0,0.45); border-radius: 12px; padding: 10px; height: 110px; overflow-y: auto; font-size: 12px; margin: 8px 0; }
+    .popup { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 18px; }
+    .popup.open { display: flex; }
+    .popup-box { width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--gold); border-radius: 18px; padding: 16px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(9, 5, 18, 0.96); border-top: 1px solid var(--line); padding: 8px 10px 12px; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 5px; border-radius: 10px; }
+    .nav-btn.active { color: var(--gold); background: rgba(147, 51, 234, 0.22); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div class="title">ANU PARTY</div>
+    </div>
+    <div class="bal-pill" id="topD">💎 1.5M</div>
+  </header>
+
+  <section id="p-party" class="page active">
+    <div class="row">
+      <input id="q" class="inp" placeholder="ክፍል ፈልግ..." oninput="drawRooms()" />
+      <button class="btn-gold" onclick="newRoom()">+ ክፍል</button>
+    </div>
+    <div class="chips">
+      <div class="chip active" onclick="setCat(this,'Discover')">Discover</div>
+      <div class="chip" onclick="setCat(this,'Popular')">Popular</div>
+      <div class="chip" onclick="setCat(this,'Recommended')">Recommended</div>
+      <div class="chip" onclick="setCat(this,'Following')">Following</div>
+    </div>
+    <div id="rooms"></div>
+  </section>
+
+  <section id="p-game" class="page">
+    <div class="game-box">
+      <div class="game-ico">🎮</div>
+      <h2>Game Center</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:6px;">የጌም ቦታው ዝግጁ ነው። ጌሞች በኋላ ይጨመራሉ።</p>
+      <div class="soon">COMING SOON</div>
+    </div>
+  </section>
+
+  <section id="p-me" class="page">
+    <div class="card">
+      <div class="p-top">
+        <div class="av" id="av">A</div>
+        <div>
+          <div style="font-size:16px;font-weight:900;" id="uname">Anu VIP</div>
+          <div style="font-size:12px;color:var(--muted);">ID: <span id="uid">880124</span> • ኢትዮጵያ</div>
+          <div class="badges">
+            <span class="b-lv">LV. 18</span>
+            <span class="b-vip">VIP 6</span>
+            <span class="b-svip">SVIP</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats3">
+        <div><b>1.2K</b><div style="font-size:11px;color:var(--muted);">Followers</div></div>
+        <div><b>340</b><div style="font-size:11px;color:var(--muted);">Following</div></div>
+        <div><b>4.8K</b><div style="font-size:11px;color:var(--muted);">Visitors</div></div>
+      </div>
+      <button class="btn-dk" style="width:100%;" onclick="info('Edit Profile','የመገለጫ መረጃ፣ Frame እና Background እዚህ ይስተካከላል።')">✏️ Edit Profile</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <b style="color:var(--gold);">💰 Wallet</b>
+        <span style="font-size:11px;color:var(--muted);cursor:pointer;" onclick="info('Transaction History','+500K Diamond Recharge
+-5K Room Gift
++1.5M Coins')">History ▸</span>
+      </div>
+      <div class="grid2">
+        <div class="w-box"><small style="color:var(--muted);">Diamonds</small><div style="font-weight:900;margin-top:3px;" id="wD">💎 1.5M</div></div>
+        <div class="w-box"><small style="color:var(--muted);">Coins</small><div style="font-weight:900;color:var(--gold);margin-top:3px;" id="wC">🪙 2.4M</div></div>
+      </div>
+      <div class="grid2">
+        <button class="btn-pur" onclick="addD()">💎 Recharge</button>
+        <button class="btn-dk" onclick="addC()">🪙 Buy Coins</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <b style="color:var(--gold);display:block;margin-bottom:8px;">👑 VIP 1 - VIP 10 & SVIP</b>
+      <div class="chips" id="vips"></div>
+      <p id="vinfo" style="font-size:12px;color:var(--muted);margin-bottom:8px;">VIP 1-10 Privileges, Frame, Badge & SVIP</p>
+      <button class="btn-dk" style="width:100%;" onclick="info('VIP / SVIP','VIP 1-10 እና SVIP ጥቅሎች እዚህ ይገኛሉ።')">✨ VIP Purchase</button>
+    </div>
+
+    <div class="card">
+      <b style="color:var(--gold);display:block;margin-bottom:8px;">⚙️ More Features</b>
+      <div class="grid2">
+        <div class="m-btn" onclick="info('My Gifts','የተቀበሏቸው ስጦታዎች')">🎁 My Gifts</div>
+        <div class="m-btn" onclick="info('My Backpack','Frame & Entry Effects')">🎒 Backpack</div>
+        <div class="m-btn" onclick="info('My Friends','ጓደኞች')">👥 Friends</div>
+        <div class="m-btn" onclick="info('My Messages','መልዕክቶች')">💬 Messages</div>
+        <div class="m-btn" onclick="info('My Stories','ስቶሪዎች')">📸 Stories</div>
+        <div class="m-btn" onclick="info('Achievements','ስኬቶች')">🏆 Achievements</div>
+        <div class="m-btn" onclick="info('Language & Settings','ቋንቋ እና ማስተካከያ')">🌐 Settings</div>
+        <div class="m-btn" onclick="info('Privacy & Support','ግላዊነት እና ድጋፍ')">🔒 Privacy</div>
+        <div class="m-btn" onclick="info('About ANU PARTY','ANU PARTY Social Voice UI')">ℹ️ About</div>
+        <div class="m-btn" style="color:#fda4af;" onclick="info('Logout','ውጣ')">🚪 Logout</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="vmod" class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div><b id="vrTitle">Room</b><div id="vrSub" style="font-size:11px;color:var(--gold);"></div></div>
+      <button class="btn-pur" onclick="closeRoom()">✕ Exit</button>
+    </div>
+    <div id="gAnim" style="display:none;text-align:center;padding:8px;margin-top:8px;border-radius:10px;background:rgba(250,204,21,0.2);color:var(--gold);font-weight:900;"></div>
+    <div class="seats12" id="seats"></div>
+    <div class="grid2" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;">
+      <button class="btn-dk" id="mBtn" onclick="tMic()">🎤 Mic</button>
+      <button class="btn-dk" id="lBtn" onclick="tLock()">🔓 Lock</button>
+      <button class="btn-dk" id="sBtn" onclick="tSpk()">🔊 Spk</button>
+      <button class="btn-dk" onclick="info('Owner Controls','መቀመጫ፣ ተናጋሪ እና ክፍል አስተዳደር')">👑 Owner</button>
+    </div>
+    <div class="grid2" style="margin-bottom:6px;">
+      <button class="btn-pur" onclick="sendGift()">🎁 Gift (5K)</button>
+      <button class="btn-dk" onclick="chgBg()">🎨 BG</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-dk" onclick="emo('🔥')">🔥</button>
+      <button class="btn-dk" onclick="emo('❤️')">❤️</button>
+      <button class="btn-dk" onclick="emo('😂')">😂</button>
+      <button class="btn-dk" onclick="emo('💎')">💎</button>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="row" style="margin-bottom:0;">
+      <input id="cInp" class="inp" placeholder="ጻፍ..." />
+      <button class="btn-gold" onclick="sendMsg()">ላክ</button>
+    </div>
+  </div>
+
+  <div id="pop" class="popup" onclick="if(event.target.id==='pop')this.classList.remove('open')">
+    <div class="popup-box">
+      <h3 id="popT" style="color:var(--gold);margin-bottom:6px;"></h3>
+      <p id="popB" style="font-size:13px;color:var(--muted);white-space:pre-line;margin-bottom:12px;"></p>
+      <button class="btn-pur" style="width:100%;" onclick="document.getElementById('pop').classList.remove('open')">እሺ</button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="tab(this,'p-party')"><span>🎉</span><span>PARTY</span></button>
+    <button class="nav-btn" onclick="tab(this,'p-game')"><span>🎮</span><span>GAME</span></button>
+    <button class="nav-btn" onclick="tab(this,'p-me')"><span>👤</span><span>ME</span></button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready(); tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById("uname").textContent = u.first_name;
+        document.getElementById("av").textContent = u.first_name[0].toUpperCase();
+        if (u.id) document.getElementById("uid").textContent = u.id;
+      }
+    }
+    let D = 1500000, C = 2400000, cat = "Discover", mic = 1, lk = 0, spk = 1, bgi = 0;
+    const bgs = [
+      "radial-gradient(circle at top, #3b0d6e, #090512 80%)",
+      "radial-gradient(circle at top, #831843, #090512 80%)",
+      "radial-gradient(circle at top, #1e1b4b, #090512 80%)"
+    ];
+    const rooms = [
+      { id:1, name:"አኑ VIP ፓርቲ", owner:"Anu", online:240, cat:"Discover", ico:"👑" },
+      { id:2, name:"የምሽት ሙዚቃ ክፍል", owner:"Selam", online:510, cat:"Popular", ico:"🎶" },
+      { id:3, name:"SVIP ጨዋታ ክፍል", owner:"Dawit", online:180, cat:"Recommended", ico:"🔥" },
+      { id:4, name:"የጓደኞች ሳሎን", owner:"Sara", online:95, cat:"Following", ico:"💜" }
+    ];
+    let seats = Array.from({length:12}, (_,i)=>({ n:i===0?"Host":"Seat "+(i+1), occ:i===0, loc:0 }));
+    const fmt = n => n>=1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M" : n>=1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"K" : ""+n;
+    function syncW(){ document.getElementById("topD").textContent="💎 "+fmt(D); document.getElementById("wD").textContent="💎 "+fmt(D); document.getElementById("wC").textContent="🪙 "+fmt(C); }
+    function tab(b,id){ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+    function setCat(el,c){ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active")); el.classList.add("active"); cat=c; drawRooms(); }
+    function drawRooms(){
+      const q=document.getElementById("q").value.trim().toLowerCase();
+      const list=rooms.filter(r=>(cat==="Discover"||r.cat===cat)&&(!q||r.name.toLowerCase().includes(q)||r.owner.toLowerCase().includes(q)));
+      document.getElementById("rooms").innerHTML=list.map(r=>`<div class="room-card" onclick="openRoom(${r.id})"><div class="cover">${r.ico}</div><div style="flex:1;"><div class="r-name">${r.name}</div><div class="r-sub">Owner: ${r.owner} • ${r.cat}</div><div class="r-meta">👥 ${r.online} Online • LIVE</div></div></div>`).join("");
+    }
+    function newRoom(){ const n=prompt("የክፍል ስም:"); if(n&&n.trim()){ rooms.unshift({id:Date.now(),name:n.trim(),owner:document.getElementById("uname").textContent,online:1,cat:"Discover",ico:"🎤"}); drawRooms(); } }
+    function openRoom(id){ const r=rooms.find(x=>x.id===id)||rooms[0]; document.getElementById("vrTitle").textContent=r.name; document.getElementById("vrSub").textContent="Owner: "+r.owner+" • 👥 "+r.online; document.getElementById("chat").innerHTML=""; drawSeats(); document.getElementById("vmod").classList.add("open"); }
+    function closeRoom(){ document.getElementById("vmod").classList.remove("open"); }
+    function drawSeats(){ document.getElementById("seats").innerHTML=seats.map((s,i)=>`<div class="seat ${s.occ?"taken":""} ${s.loc?"locked":""}" onclick="tapSeat(${i})"><div>${s.loc?"🔒":(s.occ?"🎤":"➕")}</div><div>${s.loc?"Locked":s.n}</div></div>`).join(""); }
+    function tapSeat(i){ if(i===0)return; const s=seats[i]; if(lk){ s.loc=!s.loc; s.occ=0; s.n="Seat "+(i+1); } else if(!s.loc){ const me=document.getElementById("uname").textContent; if(s.occ&&s.n===me){ s.occ=0; s.n="Seat "+(i+1); } else { s.occ=1; s.n=me; } } drawSeats(); }
+    function tMic(){ mic=!mic; document.getElementById("mBtn").textContent=mic?"🎤 Mic":"🔇 Mute"; }
+    function tLock(){ lk=!lk; document.getElementById("lBtn").textContent=lk?"🔒 Lock":"🔓 Lock"; }
+    function tSpk(){ spk=!spk; document.getElementById("sBtn").textContent=spk?"🔊 Spk":"🔈 Off"; }
+    function chgBg(){ bgi=(bgi+1)%bgs.length; document.getElementById("vmod").style.background=bgs[bgi]; }
+    function addMsg(u,t){ const c=document.getElementById("chat"); c.innerHTML+=`<div><b>${u}:</b> ${t}</div>`; c.scrollTop=c.scrollHeight; }
+    function sendMsg(){ const i=document.getElementById("cInp"); if(!i.value.trim())return; addMsg(document.getElementById("uname").textContent,i.value.trim()); i.value=""; }
+    function emo(e){ addMsg(document.getElementById("uname").textContent,e); }
+    function sendGift(){ if(D<5000)return; D-=5000; syncW(); const g=document.getElementById("gAnim"); g.textContent="🎁 Royal Gift Sent! (-5K 💎)"; g.style.display="block"; addMsg("🎁 Gift",document.getElementById("uname").textContent+" sent a gift!"); setTimeout(()=>g.style.display="none",2000); }
+    function addD(){ D+=100000; syncW(); info("Recharge","+100K 💎 ተጨምሯል።"); }
+    function addC(){ C+=250000; syncW(); info("Buy Coins","+250K 🪙 ተጨምሯል።"); }
+    function info(t,b){ document.getElementById("popT").textContent=t; document.getElementById("popB").textContent=b; document.getElementById("pop").classList.add("open"); }
+    document.getElementById("vips").innerHTML=Array.from({length:10},(_,i)=>`<div class="chip" onclick="document.getElementById('vinfo').textContent='VIP ${i+1}: Badge, Frame & Entry Effect'">VIP ${i+1}</div>`).join("");
+    syncW(); drawRooms();
+  </script>
+</body>
+</html>
