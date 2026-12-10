@@ -293,6 +293,25 @@
   </div>
 
   <section id="tab-party" class="page active">
+    
+    <div class="card" id="anuBannerCard" style="background:linear-gradient(135deg,#2e1065,#701a75,#b45309);color:#fff;border:1px solid rgba(253,224,71,0.5);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:13.5px;font-weight:950;">📢 ANU PARTY • Agency & Event Banner</div>
+          <div style="font-size:11px;color:#fef08a;margin-top:2px;">Voice Rooms, Gifts, Ranking & VIP Events</div>
+        </div>
+        <button class="act-btn btn-gold" onclick="openInfo('Agency & Event Banner','🎙️ Join ANU PARTY Voice Rooms, build your Agency & Hosts, send Gifts, and climb Daily/Weekly Rankings!')">Details</button>
+      </div>
+    </div>
+    <div class="row-scroll" id="homeSectionBar" style="margin-bottom:10px;">
+      <div class="chip active" data-hsec="Popular" onclick="setHomeSection('Popular', this)">🔥 Popular</div>
+      <div class="chip" data-hsec="Mine" onclick="setHomeSection('Mine', this)">🎙️ Mine</div>
+      <div class="chip" data-hsec="Room" onclick="setHomeSection('Room', this)">🔊 Room</div>
+      <div class="chip" data-hsec="Ranking" onclick="setHomeSection('Ranking', this)">🏆 Ranking</div>
+      <div class="chip" data-hsec="CP" onclick="setHomeSection('CP', this)">💑 CP</div>
+    </div>
+    <div id="homeExtraPanel" style="margin-bottom:10px;"></div>
+
     <div class="section-title"><span>🌍 Country Filters</span></div>
     <div class="row-scroll" id="countryBar" style="margin-bottom:10px;"></div>
     <div class="section-title"><span>🔥 Room Categories</span></div>
@@ -950,11 +969,70 @@
       renderTopbar();
     }
 
+    
+    let currentHomeSection = "Popular";
+    let currentLang = "Amharic (አማርኛ)";
+
+    function setHomeSection(sec, el) {
+      currentHomeSection = sec;
+      document.querySelectorAll("#homeSectionBar .chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderHomeExtraPanel();
+      if (sec === "Popular") { setCategory("Popular"); }
+      else if (sec === "Room") { setCategory("Voice Chat"); }
+    }
+
+    function renderHomeExtraPanel() {
+      const panel = document.getElementById("homeExtraPanel");
+      if (!panel) return;
+      if (currentHomeSection === "Mine") {
+        panel.innerHTML = `
+          <div class="card">
+            <div class="section-title"><span>🎙️ Mine • Audio Posts & Profile</span></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div class="m-av">${(state.name || "A")[0].toUpperCase()}</div>
+              <div>
+                <b>${state.name}</b> <span style="font-size:11px;color:var(--muted);">(ID: ${state.id})</span>
+                <div style="font-size:11.5px;color:var(--muted);">Welcome: እንኳን ወደ ክፍሌ በደህና መጡ!</div>
+              </div>
+            </div>
+            <div class="grid-3" style="margin-bottom:8px;">
+              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Recently</b><div>Room & Audio</div></div>
+              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Views</b><div>1.2K</div></div>
+              <div class="box-stat" style="margin-bottom:0;text-align:center;"><b>Diamonds</b><div>💎 ${fmt(state.gems)}</div></div>
+            </div>
+            <button class="act-btn btn-soft" style="width:100%;" onclick="openInfo('Mine Audio Posts','🎧 Audio Posts: የድምፅ ፖስቶች፣ Follow ዝርዝር እና የእይታ/Diamond ብዛት እዚህ ይታያሉ።')">🎧 View Audio Posts & Follow</button>
+          </div>
+        `;
+      } else if (currentHomeSection === "Ranking") {
+        panel.innerHTML = `
+          <div class="card">
+            <div class="section-title"><span>🏆 Ranking (Daily / Weekly / Monthly)</span></div>
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div class="box-stat" style="margin-bottom:0;"><b>🥇 User & Gift Ranking</b><div style="font-size:11.5px;">${state.name} (ID: ${state.id})</div></div>
+              <div class="box-stat" style="margin-bottom:0;"><b>🏠 Room, Family & Agency</b><div style="font-size:11.5px;">Top Rooms & Agencies</div></div>
+            </div>
+            <button class="act-btn btn-gold" style="width:100%;" onclick="openInfo('Ranking','📅 Daily / Weekly / Monthly Rankings:\n• User Ranking\n• Room Ranking\n• Gift Ranking\n• Family Ranking\n• Agency Ranking')">📊 Open Full Ranking</button>
+          </div>
+        `;
+      } else if (currentHomeSection === "CP") {
+        panel.innerHTML = `
+          <div class="card">
+            <div class="section-title"><span>💑 CP Ranking & Couples</span></div>
+            <div class="box-stat"><b>Couple / CP Bond:</b> የጥንዶች ደረጃ (CP Ranking) እና የግንኙነት ማዕከል።</div>
+            <button class="act-btn btn-grad" style="width:100%;" onclick="openInfo('CP Ranking','💑 የጥንዶች ደረጃ (CP) እና Relationship አገልግሎት።')">💑 View CP Details</button>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = "";
+      }
+    }
+
     function renderFilters() {
       document.getElementById("countryBar").innerHTML = countries.map(c => `<div class="chip ${state.country === c ? "active" : ""}" onclick="setCountry('${c}')">${c}</div>`).join("");
       document.getElementById("catBar").innerHTML = categories.map(cat => `<div class="chip ${state.category === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</div>`).join("");
     }
-    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderRooms(); }
+    function setCountry(c) { state.country = c; saveState(); renderFilters(); renderHomeExtraPanel(); renderRooms(); }
     function setCategory(cat) { state.category = cat; saveState(); renderFilters(); renderRooms(); }
 
     function renderRooms() {
@@ -1029,6 +1107,60 @@
     }
 
     function handleMeTile(label) {
+      if (label === "Coin Seller") {
+        openInfo("Coin Seller (የCoin ሻጭ)", "🪙 የተፈቀደላቸው Coin Sellers ዝርዝር እና Coin ግዢ መረጃ።");
+        return;
+      }
+      if (label === "Invite Friends") {
+        openInfo("Invite Friends (ጓደኛ መጋበዝ)", "🎁 ጓደኞችዎን በ Referral Link ይጋብዙ እና ሽልማት ያግኙ።\nInvite Code: ANU-" + state.id);
+        return;
+      }
+      if (label === "Medal") {
+        openInfo("Medal (ሜዳሊያ)", "🏅 የተገኙ ሜዳሊያዎች እና Honor Badges።");
+        return;
+      }
+      if (label === "SVIP") {
+        openInfo("SVIP (VIP አገልግሎት)", "👑 VIP & SVIP Privileges: Special Entry, Frame, Badge & Priority Support።");
+        return;
+      }
+      if (label === "Level") {
+        openInfo("Level (የተጠቃሚ ደረጃ)", "📈 Current Level: LV.18 • Wealth & Charm Level progress።");
+        return;
+      }
+      if (label === "Store") {
+        openAvatarFramePicker();
+        return;
+      }
+      if (label === "My Items") {
+        openInfo("My Items (የእኔ እቃዎች)", "🎒 የእርስዎ Frames፣ Badges፣ Entrance Effects እና Items።");
+        return;
+      }
+      if (label === "CP & Relationship") {
+        openInfo("CP & Relationship (የጥንዶች አገልግሎት)", "💑 Partner / CP Binding እና Relationship Level።");
+        return;
+      }
+      if (label === "Family") {
+        openInfo("Family (የቤተሰብ ስርዓት)", "👨‍👩‍👧‍👦 Create or join a Family, family tasks & family ranking።");
+        return;
+      }
+      if (label === "Language") {
+        currentLang = currentLang.startsWith("Amharic") ? "English" : "Amharic (አማርኛ)";
+        openInfo("Language (ቋንቋ መቀየሪያ)", "🌐 Selected Language: " + currentLang);
+        return;
+      }
+      if (label === "Feedback") {
+        openInfo("Feedback (አስተያየት)", "💬 አስተያየትዎን ወይም ሪፖርትዎን ለአስተዳዳሪ ይላኩ።");
+        return;
+      }
+      if (label === "Settings") {
+        openInfo("Settings (ሴቲንግ)", "⚙️ Account, Privacy, Notifications & Cache settings።");
+        return;
+      }
+      if (label === "Admin Panel") {
+        openInfo("Admin Panel (የአስተዳዳሪ ስርዓት)", "🛡️ User, Agency, Host, Coin, Diamond, Gift, Room, VIP, Withdrawal, Ban & Reports management.\n(Note: Full live moderation & database actions connect to backend API.)");
+        return;
+      }
+
       if (label === "Agent Center" || label === "Selling Coins") {
         openSheet(`
           <div class="sheet-top"><b>🏢 ${label}</b><button class="close-x" onclick="closeModal()">✕</button></div>
