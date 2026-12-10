@@ -62,6 +62,35 @@
     .btn-gold { background: var(--grad-gold); color: #1b0f00; }
     .btn-soft { background: var(--card-2); color: #fff; border: 1px solid var(--line); }
 
+    /* GAME CENTER */
+    .gc-header {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #b45309 100%);
+      border: 1.5px solid rgba(250,204,21,0.5); border-radius: 18px;
+      padding: 12px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .hot-games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .hot-game-card {
+      position: relative; border-radius: 16px; padding: 14px 10px; text-align: center;
+      background: linear-gradient(160deg, #451a03 0%, #210e3d 65%, #120724 100%);
+      border: 1.5px solid rgba(250,204,21,0.65); cursor: pointer;
+    }
+    .hot-tag {
+      position: absolute; top: 7px; left: 7px; font-size: 9px; font-weight: 950;
+      background: #ef4444; color: #fff; padding: 2px 6px; border-radius: 8px;
+    }
+    .games-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mini-game-tile {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 9px 5px; text-align: center; cursor: pointer;
+    }
+    .mini-game-icon {
+      width: 44px; height: 44px; margin: 0 auto 5px; border-radius: 12px;
+      background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .mini-game-name { font-size: 10px; font-weight: 900; color: #fff; line-height: 1.15; }
+
     /* ME PROFILE & MENU */
     .me-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .me-avatar {
@@ -135,8 +164,6 @@
     .rv-btn-game { background: var(--grad-brand); color: #fff; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .game-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px 10px; text-align: center; font-weight: 900; font-size: 13.5px; cursor: pointer; color: #fff; }
-    .game-box span { display: block; font-size: 28px; margin-bottom: 6px; }
     .inp { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; outline: none; background: #16092c; color: #fff; }
 
     .shop-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 11px; text-align: center; }
@@ -180,12 +207,30 @@
   </section>
 
   <section id="tab-game" class="page">
-    <div class="card">
-      <div class="title-sm">🎮 GAME</div>
-      <div class="grid-2">
-        <div class="game-box" onclick="alert('Game 1')"><span>🎲</span>Game 1</div>
-        <div class="game-box" onclick="alert('Game 2')"><span>🃏</span>Game 2</div>
+    <div class="gc-header">
+      <div>
+        <div style="font-size:15px;font-weight:950;color:#fde047;">🎮 Game Center</div>
+        <div style="font-size:11px;color:#f3e8ff;">19 Games • Coin Balance: <b id="gcCoinsDisp">50,000</b></div>
       </div>
+      <button class="btn btn-gold" onclick="openWalletModal()">+ Coins</button>
+    </div>
+
+    <div class="hot-games-grid">
+      <div class="hot-game-card" onclick="openGamePlay('JUNGLE HUNTER','🦁')">
+        <span class="hot-tag">HOT!</span>
+        <div style="font-size:32px;margin-bottom:4px;">🦁</div>
+        <div style="font-size:13px;font-weight:950;color:#fde047;">JUNGLE HUNTER</div>
+      </div>
+      <div class="hot-game-card" onclick="openGamePlay('Chubby Poko','🐷')">
+        <span class="hot-tag">HOT!</span>
+        <div style="font-size:32px;margin-bottom:4px;">🐷</div>
+        <div style="font-size:13px;font-weight:950;color:#fde047;">Chubby Poko</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title-sm">🕹️ All Games</div>
+      <div class="games-4-grid" id="allGamesGrid"></div>
     </div>
   </section>
 
@@ -276,7 +321,7 @@
   </nav>
 
   <script>
-    const KEY = "ethiopia_step3_v1";
+    const KEY = "ethiopia_step4_games_v1";
     const defState = {
       subTab: "popular",
       myUser: "anu",
@@ -298,6 +343,28 @@
         { id: "r3", name: "Habesha VIP Lounge", owner: "Dawit", gifts: 0, mine: false, seats: Array.from({length:8},()=>({user:null,gifts:0})), feed: [] }
       ]
     };
+
+    const gamesList = [
+      { name: "Golden Train", icon: "🚂" },
+      { name: "Greedy Cat", icon: "🐱" },
+      { name: "BallTrip", icon: "🤠" },
+      { name: "Zeus", icon: "⚡" },
+      { name: "CRASH", icon: "🚀" },
+      { name: "CRUSH RACE", icon: "🏎️" },
+      { name: "World Cup", icon: "⚽" },
+      { name: "CrashCricket", icon: "🏏" },
+      { name: "PLINKO", icon: "🟡" },
+      { name: "Boss Fishing", icon: "🦈" },
+      { name: "Lucky Number", icon: "🔢" },
+      { name: "Teen Patti", icon: "🃏" },
+      { name: "Dragon vs Tiger", icon: "🐉" },
+      { name: "Gilded Spin", icon: "🎡" },
+      { name: "Fruit Ferris Wheel", icon: "🍓" },
+      { name: "Knife Master", icon: "🗡️" },
+      { name: "Bullfight", icon: "🐂" },
+      { name: "Russian Roulette", icon: "🎯" },
+      { name: "SIC BO", icon: "🎲" }
+    ];
 
     const shopItems = [
       { id: "car1", cat: "Car", icon: "🏎️", name: "Golden Supercar", price: 15000 },
@@ -329,11 +396,54 @@
       return String(n);
     }
 
+    function renderGamesGrid() {
+      document.getElementById("allGamesGrid").innerHTML = gamesList.map(g => `
+        <div class="mini-game-tile" onclick="openGamePlay('${g.name.replace(/'/g, "\'")}','${g.icon}')">
+          <div class="mini-game-icon">${g.icon}</div>
+          <div class="mini-game-name">${g.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function openGamePlay(name, icon) {
+      openSheet(`
+        <div class="sheet-top"><b>${icon} ${name}</b><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div class="muted-sm" style="margin-bottom:10px;">Coins: <b>🪙 ${fmt(st.coins)}</b></div>
+        <div id="gameResultBox" class="card" style="background:var(--card-2);text-align:center;margin-bottom:10px;">
+          <div style="font-size:32px;">${icon}</div>
+          <div class="muted-sm">Bet መጠን መርጠህ ተጫወት</div>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-gold" onclick="playRound('${name}','${icon}',500)">Play 500 🪙</button>
+          <button class="btn btn-grad" onclick="playRound('${name}','${icon}',2000)">Play 2K 🪙</button>
+        </div>
+      `);
+    }
+
+    function playRound(name, icon, bet) {
+      if ((st.coins || 0) < bet) {
+        alert("Coin በቂ አይደለም! በ Wallet ጨምር።");
+        return;
+      }
+      st.coins -= bet;
+      const win = Math.random() >= 0.45;
+      const payout = win ? bet * 2 : 0;
+      st.coins += payout;
+      if (win) st.wealth = (Number(st.wealth) || 0) + payout;
+      saveSt(); renderMe();
+      document.getElementById("gameResultBox").innerHTML = `
+        <div style="font-size:30px;">${win ? "🎉" : "😅"}</div>
+        <div style="font-weight:950;color:${win ? "#fde047" : "#f87171"};">${win ? `አሸንፈሃል! +${fmt(payout)} 🪙` : `አላሸነፍክም (-${fmt(bet)} 🪙)`}</div>
+        <div class="muted-sm" style="margin-top:4px;">Balance: 🪙 ${fmt(st.coins)}</div>
+      `;
+    }
+
     function renderMe() {
       document.getElementById("meNameDisp").textContent = st.myUser;
       document.getElementById("meUidDisp").textContent = st.uid;
       document.getElementById("meWealthDisp").textContent = fmt(st.wealth);
       document.getElementById("meCoinsDisp").textContent = fmt(st.coins);
+      document.getElementById("gcCoinsDisp").textContent = fmt(st.coins);
       document.getElementById("meDiamondsDisp").textContent = fmt(st.diamonds);
     }
 
@@ -623,6 +733,7 @@
 
     renderBanner();
     setPartySub(st.subTab || "popular");
+    renderGamesGrid();
     renderMe();
   </script>
 </body>
