@@ -137,7 +137,7 @@
       border-radius: 14px; margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 800;
     }
 
-    /* VOICE ROOM */
+    /* VOICE ROOM & GIFT ANIMATION */
     .room-view {
       display: none; position: fixed; inset: 0; z-index: 50;
       background: radial-gradient(circle at 50% 15%, #2b0e57 0%, #120626 60%, #070212 100%);
@@ -148,11 +148,17 @@
     .rv-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-weight: 900; cursor: pointer; }
     .rv-body { flex: 1; overflow-y: auto; padding: 14px; }
 
+    @keyframes pulseSeat {
+      0% { transform: scale(1); box-shadow: 0 0 12px rgba(250,204,21,0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 0 24px rgba(250,204,21,0.95); }
+      100% { transform: scale(1); box-shadow: 0 0 12px rgba(250,204,21,0.5); }
+    }
     .golden-seats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
     .gold-seat { text-align: center; cursor: pointer; }
     .gold-seat-ring {
       width: 56px; height: 56px; margin: 0 auto 4px; border-radius: 50%; padding: 3px;
       background: var(--grad-gold); box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+      animation: pulseSeat 2.4s infinite ease-in-out;
     }
     .gold-seat-core {
       width: 100%; height: 100%; border-radius: 50%;
@@ -163,6 +169,27 @@
     .gold-seat.taken .gold-seat-core { background: radial-gradient(circle at top, #7c3aed, #1e1035); color: #fff; }
     .gold-seat-label { font-size: 11px; font-weight: 900; color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .gold-seat-gifts { font-size: 10px; font-weight: 800; color: #fef08a; }
+
+    @keyframes giftFloatIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.75); }
+      20% { opacity: 1; transform: translateY(0) scale(1.05); }
+      80% { opacity: 1; transform: translateY(-8px) scale(1); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.92); }
+    }
+    .gift-anim-overlay {
+      display: none; position: fixed; inset: 0; z-index: 65; pointer-events: none;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .gift-anim-overlay.show { display: flex; }
+    .gift-anim-banner {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.96), rgba(157, 23, 77, 0.96), rgba(180, 83, 9, 0.96));
+      border: 2px solid #fde047; border-radius: 22px; padding: 18px 22px; text-align: center;
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.65);
+      animation: giftFloatIn 2.2s ease forwards;
+    }
+    .gift-anim-emoji { font-size: 46px; line-height: 1.1; margin-bottom: 6px; }
+    .gift-anim-combo { font-size: 24px; font-weight: 950; color: #fde047; letter-spacing: 0.5px; }
+    .gift-anim-sub { font-size: 12.5px; font-weight: 800; color: #fff; margin-top: 4px; }
 
     .rv-chat-box {
       background: rgba(8, 4, 18, 0.72); border: 1px solid rgba(255,255,255,0.14);
@@ -329,6 +356,14 @@
     </div>
   </div>
 
+  <div id="giftAnimOverlay" class="gift-anim-overlay">
+    <div class="gift-anim-banner" id="giftAnimBanner">
+      <div class="gift-anim-emoji" id="giftAnimEmoji">🎁</div>
+      <div class="gift-anim-combo" id="giftAnimCombo">x250</div>
+      <div class="gift-anim-sub" id="giftAnimSub">anu sent a gift!</div>
+    </div>
+  </div>
+
   <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
     <div class="sheet" id="sheet"></div>
   </div>
@@ -341,7 +376,7 @@
   </nav>
 
   <script>
-    const KEY = "ethiopia_step5_msg_v1";
+    const KEY = "ethiopia_step6_anim_v1";
     const defState = {
       subTab: "popular",
       myUser: "anu",
@@ -420,6 +455,20 @@
       if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
       if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
       return String(n);
+    }
+
+    let animTimer = null;
+    function triggerGiftAnim(emoji, comboText, subText) {
+      const ov = document.getElementById("giftAnimOverlay");
+      const bn = document.getElementById("giftAnimBanner");
+      document.getElementById("giftAnimEmoji").textContent = emoji;
+      document.getElementById("giftAnimCombo").textContent = comboText;
+      document.getElementById("giftAnimSub").textContent = subText;
+      ov.classList.remove("show");
+      void ov.offsetWidth;
+      ov.classList.add("show");
+      if (animTimer) clearTimeout(animTimer);
+      animTimer = setTimeout(() => ov.classList.remove("show"), 2250);
     }
 
     function renderDmList() {
@@ -757,15 +806,15 @@
           ${seated.map(x => `<option value="${x.i}">Seat ${x.i + 1} • ${x.s.user}</option>`).join("")}
         </select>
         <div class="grid-2">
-          <button class="btn btn-gold" onclick="sendGiftFromBox(1000)">🎁 +1K Gift</button>
-          <button class="btn btn-gold" onclick="sendGiftFromBox(10000)">🎁 +10K Gift</button>
-          <button class="btn btn-grad" onclick="sendGiftFromBox(100000)">🎁 +100K Gift</button>
-          <button class="btn btn-grad" onclick="sendGiftFromBox(1000000)">🎁 +1M Gift</button>
+          <button class="btn btn-gold" onclick="sendGiftFromBox(1000,'🌹','x10')">🌹 +1K (x10)</button>
+          <button class="btn btn-gold" onclick="sendGiftFromBox(10000,'👑','x250')">👑 +10K (x250)</button>
+          <button class="btn btn-grad" onclick="sendGiftFromBox(100000,'💎','x1000')">💎 +100K (x1000)</button>
+          <button class="btn btn-grad" onclick="sendGiftFromBox(1000000,'🦁','x7500')">🦁 +1M (x7500)</button>
         </div>
       `);
     }
 
-    function sendGiftFromBox(amt) {
+    function sendGiftFromBox(amt, emoji, combo) {
       const r = st.rooms.find(x => x.id === st.currentRoomId);
       if (!r) return;
       const sIdx = parseInt(document.getElementById("giftSeatSelect").value, 10);
@@ -776,10 +825,11 @@
         target = `${r.seats[sIdx].user} (Seat ${sIdx + 1})`;
       }
       r.feed = r.feed || [];
-      r.feed.push({ type: "msg", user: "🎁 Gift Box", text: `${st.myUser} sent +${fmt(amt)} to ${target}` });
+      r.feed.push({ type: "msg", user: "🎁 Gift Box", text: `${st.myUser} sent ${emoji} +${fmt(amt)} (${combo}) to ${target}` });
       saveSt();
       document.getElementById("rvRoomGifts").textContent = "🎁 Total Gifts: " + fmt(r.gifts);
       renderGoldenSeats(r); renderRoomFeed(r); renderParty(); closeModal();
+      triggerGiftAnim(emoji, combo, `${st.myUser} sent +${fmt(amt)} to ${target}`);
     }
 
     function goToGameFromRoom() {
