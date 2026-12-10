@@ -3,93 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Party Mini App</title>
+  <title>Ethio Party & Casino Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       font-family: Arial, sans-serif;
-      background: linear-gradient(160deg, #0b1021, #13224a);
+      background: radial-gradient(circle at top, #182b5c, #080c18 75%);
       color: #ffffff;
-      text-align: center;
+      min-height: 100vh;
     }
-    .card {
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      max-width: 420px;
-      margin: 20px auto;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
-    .coins {
-      font-size: 28px;
-      font-weight: bold;
-      color: #ffd700;
-      margin: 12px 0;
+    .brand { font-weight: bold; font-size: 16px; color: #ffd700; }
+    .coins { font-weight: bold; font-size: 16px; color: #7dd3fc; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    button {
-      background: linear-gradient(90deg, #1e90ff, #00bfff);
+    .menu-btn {
+      background: linear-gradient(145deg, #162854, #0d1630);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 16px 12px;
       color: #fff;
-      border: none;
-      padding: 12px 22px;
-      font-size: 16px;
-      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
       cursor: pointer;
-      margin: 8px;
+      text-align: center;
     }
-    button:active {
-      transform: scale(0.98);
+    .menu-btn.active {
+      border-color: #ffd700;
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
     }
-    #status {
+    .panel {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+    .sub-choices {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .sub-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      background: #101b38;
+      color: #ffd700;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .seat {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .seat.taken {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.12);
+    }
+    .gift-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-top: 14px;
-      color: #7dd3fc;
-      min-height: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .action-btn {
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #090d16;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .log {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #bae6fd;
+      min-height: 22px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>🎉 የፓርቲ ሚኒ አፕ</h2>
-    <p id="user-info">እንኳን ደህና መጡ!</p>
-    <div class="coins">🪙 <span id="coin-count">100</span></div>
-    <p>ዕድልዎን ይሞክሩ — የቁጥር ጨዋታ</p>
-    <button onclick="playGame()">🎲 አሁን ይጫወቱ (-10 🪙)</button>
-    <div id="status"></div>
+  <div class="header">
+    <div class="brand">👑 ፓርቲ & ካሲኖ</div>
+    <div class="coins">🪙 <span id="coins">1.5M</span></div>
+  </div>
+
+  <div class="menu-grid">
+    <button id="btn-casino" class="menu-btn active" onclick="openSection('casino')">🎰 ካሲኖ ጌም</button>
+    <button id="btn-party" class="menu-btn" onclick="openSection('party')">🎤 ፓርቲ ዩአይ</button>
+  </div>
+
+  <!-- ካሲኖ ጌም ክፍል -->
+  <div id="panel-casino" class="panel active">
+    <h3>🎰 ካሲኖ ጌም ምርጫ</h3>
+    <p style="font-size:13px;color:#cbd5e1;">የሚፈልጉትን አማራጭ ይምረጡ፦</p>
+    <div class="sub-choices">
+      <button class="sub-btn" onclick="selectCasinoChoice('ፓርቲ ጌም')">🎉 ፓርቲ ጌም</button>
+      <button class="sub-btn" onclick="selectCasinoChoice('የዕድል ጨዋታ')">🎲 የዕድል ጨዋታ</button>
+    </div>
+    <button class="action-btn" onclick="openSection('party')">ወደ ሙሉ የፓርቲ UI ግባ →</button>
+    <div id="casino-log" class="log">አማራጭ ይምረጡ።</div>
+  </div>
+
+  <!-- ሙሉ የፓርቲ UI ክፍል -->
+  <div id="panel-party" class="panel">
+    <h3>🎤 የፓርቲ ክፍል (8 ወንበሮች)</h3>
+    <div class="seats" id="seats-grid"></div>
+    <div class="gift-bar">
+      <div>
+        <div style="font-size:12px;color:#ffd700;">🎁 የስጦታ ማባዣ</div>
+        <div style="font-size:14px;font-weight:bold;">Combo x<span id="combo">1</span></div>
+      </div>
+      <button class="action-btn" onclick="sendGift()">ስጦታ ላክ (xCombo)</button>
+    </div>
+    <div id="party-log" class="log">ወንበር ይያዙ ወይም ስጦታ ይላኩ!</div>
   </div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user && user.first_name) {
-        document.getElementById("user-info").textContent = "ሰላም " + user.first_name + "!";
+    if (tg) { tg.ready(); tg.expand(); }
+
+    let combo = 1;
+    const seatsEl = document.getElementById("seats-grid");
+    for (let i = 1; i <= 8; i++) {
+      const div = document.createElement("div");
+      div.className = "seat";
+      div.innerHTML = `🎙️ ወንበር ${i}<br><span style="color:#94a3b8;">ባዶ</span>`;
+      div.onclick = () => toggleSeat(div, i);
+      seatsEl.appendChild(div);
+    }
+
+    function openSection(sec) {
+      document.getElementById("btn-casino").classList.toggle("active", sec === "casino");
+      document.getElementById("btn-party").classList.toggle("active", sec === "party");
+      document.getElementById("panel-casino").classList.toggle("active", sec === "casino");
+      document.getElementById("panel-party").classList.toggle("active", sec === "party");
+    }
+
+    function selectCasinoChoice(name) {
+      document.getElementById("casino-log").textContent = `"${name}" ተመርጧል! ከታች ያለውን ቁልፍ ነክተው ወደ ፓርቲ UI መግባት ይችላሉ።`;
+      if (name === "ፓርቲ ጌም") {
+        openSection("party");
       }
     }
 
-    let coins = 100;
-    function updateDisplay() {
-      document.getElementById("coin-count").textContent = coins;
+    function toggleSeat(el, num) {
+      const taken = el.classList.toggle("taken");
+      el.innerHTML = taken
+        ? `🎙️ ወንበር ${num}<br><span style="color:#ffd700;">ተይዟል</span>`
+        : `🎙️ ወንበር ${num}<br><span style="color:#94a3b8;">ባዶ</span>`;
+      document.getElementById("party-log").textContent = taken
+        ? `ወንበር ${num}ን ይዘዋል!`
+        : `ወንበር ${num}ን ለቀዋል።`;
     }
 
-    function playGame() {
-      const statusEl = document.getElementById("status");
-      if (coins < 10) {
-        statusEl.textContent = "ኮይን በቂ አይደለም!";
-        return;
-      }
-      coins -= 10;
-      const roll = Math.floor(Math.random() * 6) + 1;
-      if (roll >= 4) {
-        const win = 25;
-        coins += win;
-        statusEl.textContent = "🎉 ቁጥር " + roll + " ወጣ! +" + win + " ኮይን አሸንፈዋል!";
-      } else {
-        statusEl.textContent = "ቁጥር " + roll + " ወጣ። እንደገና ይሞክሩ!";
-      }
-      updateDisplay();
+    function sendGift() {
+      combo = combo >= 10 ? 1 : combo + 1;
+      document.getElementById("combo").textContent = combo;
+      document.getElementById("party-log").textContent = `🎁 ስጦታ ተልኳል! Combo ወደ x${combo} ከፍ ብሏል።`;
     }
   </script>
 </body>
