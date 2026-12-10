@@ -135,12 +135,12 @@
     .chat-send-bar { display: none; gap: 6px; padding: 8px 12px 0; background: rgba(10, 5, 22, 0.92); flex-shrink: 0; }
     .chat-send-bar.open { display: flex; }
 
-    /* BOTTOM ACTION BAR PLACED IN LOWER STAGE AREA */
-    .vr-fixed-bottom { position: relative; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 14px 22px; background: linear-gradient(180deg, rgba(16, 6, 36, 0.25), rgba(10, 4, 24, 0.92)); backdrop-filter: blur(8px); border-top: 1px solid rgba(253, 224, 71, 0.22); flex-shrink: 0; }
-    .vr-chat-btn-lg { height: 52px; padding: 0 12px; border-radius: 16px; border: 1px solid rgba(253, 224, 71, 0.35); background: rgba(124, 58, 237, 0.42); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .vr-gift-btn-lg { flex: 1; height: 52px; border-radius: 16px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 14.5px; font-weight: 950; cursor: pointer; box-shadow: 0 6px 18px rgba(245,158,11,0.42); }
-    .vr-game-btn-lg { height: 52px; padding: 0 12px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.5); background: rgba(124,58,237,0.55); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
-    .four-rect-btn-lg { width: 52px; height: 52px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        /* BOTTOM ACTION BAR PLACED IN LOWER STAGE AREA */
+    .vr-fixed-bottom { position: relative; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 14px 14px 24px; background: linear-gradient(180deg, rgba(16, 6, 36, 0.25), rgba(10, 4, 24, 0.94)); backdrop-filter: blur(8px); border-top: 1px solid rgba(253, 224, 71, 0.25); flex-shrink: 0; }
+    .vr-chat-btn-lg { height: 54px; padding: 0 13px; border-radius: 16px; border: 1px solid rgba(253, 224, 71, 0.4); background: rgba(124, 58, 237, 0.48); color: #fff; font-size: 12.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    .vr-gift-btn-lg { flex: 1; height: 54px; border-radius: 16px; border: none; background: var(--grad-gold); color: #1b0f00; font-size: 15px; font-weight: 950; cursor: pointer; box-shadow: 0 6px 18px rgba(245,158,11,0.45); }
+    .vr-game-btn-lg { height: 54px; padding: 0 13px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.55); background: rgba(124,58,237,0.6); color: #fff; font-size: 12.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    .four-rect-btn-lg { width: 54px; height: 54px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.16); color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
     .floating-mini { display: none; position: fixed; right: 16px; bottom: 96px; z-index: 70; width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--grad-gold); box-shadow: 0 10px 24px rgba(0,0,0,0.4); touch-action: none; cursor: grab; }
     .floating-mini.active { display: block; }
@@ -273,7 +273,7 @@
       <button class="act-btn btn-gold" onclick="sendRoomMessage()">Send</button>
     </div>
 
-    <div class="vr-fixed-bottom">
+        <div class="vr-fixed-bottom">
       <button class="vr-chat-btn-lg" onclick="toggleChatSendBar()" title="Room Chat"><span>💬</span><span>Chat</span></button>
       <button class="vr-gift-btn-lg" onclick="openGiftPicker()">🎁 GIFT</button>
       <button class="vr-game-btn-lg" onclick="openRoomGamesModal()" title="Games"><span>🎮</span><span>Game</span></button>
