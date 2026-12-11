@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HABESHA PARTY</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg-white: #0c1f14;
@@ -78,6 +80,22 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+    }
+    .tg-main-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 2px solid #fde047;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 950;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
     .google-g-icon {
       width: 24px;
@@ -498,8 +516,13 @@
       <div style="text-align:center;margin-bottom:14px;">
         <div class="uid-gold-purple-tag" style="margin-bottom:6px;">HABESHA PARTY</div>
         <h2 class="txt-ggb" style="font-size:22px;font-weight:950;">Login</h2>
-        <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">One account per user • Unique ID assigned automatically</div>
+        <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">Enter with Telegram User ID &amp; Name, Google, or Email / Phone</div>
       </div>
+
+      <button type="button" class="tg-main-btn" onclick="openTelegramDirectLoginModal()">
+        <span>✈️</span>
+        <span>Enter with Telegram ID &amp; Name</span>
+      </button>
 
       <button type="button" class="google-main-btn" onclick="openGoogleAccountChooser()">
         <span class="google-g-icon">G</span>
@@ -528,7 +551,7 @@
       <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="submitCredLogin()">Login</button>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(234,179,8,0.28);text-align:center;">
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginAsOwnerDirect()">👑 Owner Entry (ID: 11111111)</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginAsOwnerDirect()">👑 Direct Owner Entry (ID: 11111111)</button>
       </div>
     </div>
 
@@ -536,7 +559,7 @@
       <div style="text-align:center;margin-bottom:12px;">
         <div class="uid-gold-purple-tag" style="margin-bottom:6px;">COMPLETE PROFILE</div>
         <h2 class="txt-ggb" style="font-size:20px;font-weight:950;">Profile Setup</h2>
-        <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:3px;">Single unique account • Recharge required for coins</div>
+        <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:3px;">Add photo, Name (required), Country, Age &amp; Gender</div>
       </div>
 
       <div style="text-align:center;margin-bottom:12px;">
@@ -798,7 +821,7 @@
   </nav>
 
   <script>
-    const KEY = "habesha_party_v37_unique_id_single_account";
+    const KEY = "habesha_party_v38_telegram_miniapp_ready";
     const OWNER_ID = "11111111";
     const TELEBIRR_NO = "0989367438";
     const FAMILY_CREATE_COST = 1000000000;
@@ -904,20 +927,38 @@
       roomFilter: "popular",
       activeId: OWNER_ID,
       nextId: 11111112,
-      usedIds: [OWNER_ID],
-      lockedContactToUserId: {},
       customBanner: { slides: [] },
       customEvents: [],
       users: {
         [OWNER_ID]: {
-          id: OWNER_ID, originalId: OWNER_ID, luckyId: "",
+          id: OWNER_ID, originalId: OWNER_ID, telegramId: OWNER_ID, luckyId: "", ownedLuckyIds: [],
           name: "Anu", country: "Ethiopia", age: "25", gender: "Male",
           coins: 999999999999, diamonds: 0,
           vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: true,
           avatar: "👑", avatarData: "", avatarFile: "",
           followingIds: [], followersIds: [],
           joinedFamilyId: null, myRoom: null, recentRoomIds: [],
-          profileCompleted: true, isOwner: true
+          profileCompleted: true
+        },
+        "11111112": {
+          id: "11111112", originalId: "11111112", telegramId: "11111112", luckyId: "", ownedLuckyIds: [],
+          name: "Gadaa", country: "Ethiopia", age: "23", gender: "Male",
+          coins: 0, diamonds: 0,
+          vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
+          avatar: "🦁", avatarData: "", avatarFile: "",
+          followingIds: [], followersIds: [],
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [],
+          profileCompleted: true
+        },
+        "11111113": {
+          id: "11111113", originalId: "11111113", telegramId: "11111113", luckyId: "", ownedLuckyIds: [],
+          name: "Lensa", country: "Ethiopia", age: "21", gender: "Female",
+          coins: 0, diamonds: 0,
+          vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
+          avatar: "🌸", avatarData: "", avatarFile: "",
+          followingIds: [], followersIds: [],
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [],
+          profileCompleted: true
         }
       },
       inbox: { [OWNER_ID]: {} },
@@ -940,24 +981,14 @@
         const p = raw ? JSON.parse(raw) : {};
         const m = Object.assign({}, defSt, p);
         m.users = Object.assign({}, defSt.users, m.users || {});
-        if (!m.users[OWNER_ID]) {
-          m.users[OWNER_ID] = JSON.parse(JSON.stringify(defSt.users[OWNER_ID]));
-        }
-        m.usedIds = Array.isArray(p.usedIds) ? p.usedIds.map(String) : [OWNER_ID];
-        if (!m.usedIds.includes(OWNER_ID)) m.usedIds.unshift(OWNER_ID);
-        Object.keys(m.users).forEach(uid => {
-          if (!m.usedIds.includes(String(uid))) m.usedIds.push(String(uid));
-        });
-        m.lockedContactToUserId = Object.assign({}, p.lockedContactToUserId || {});
         Object.values(m.users).forEach(usr => {
           usr.followingIds = Array.isArray(usr.followingIds) ? usr.followingIds : [];
           usr.followersIds = Array.isArray(usr.followersIds) ? usr.followersIds : [];
           usr.originalId = usr.originalId || usr.id;
+          usr.telegramId = usr.telegramId || usr.originalId || usr.id;
           usr.luckyId = usr.luckyId || "";
+          usr.ownedLuckyIds = Array.isArray(usr.ownedLuckyIds) ? usr.ownedLuckyIds : (usr.luckyId ? [usr.luckyId] : []);
           if (usr.profileCompleted === undefined) usr.profileCompleted = true;
-          if (String(usr.id) !== OWNER_ID && String(usr.originalId) !== OWNER_ID) {
-            usr.isOwner = false;
-          }
         });
         m.inbox = Object.assign({}, defSt.inbox, m.inbox || {});
         m.roomGiftsByUser = Object.assign({}, defSt.roomGiftsByUser, m.roomGiftsByUser || {});
@@ -979,42 +1010,161 @@
     function findUserByAnyId(uid) {
       const target = String(uid);
       if (st.users[target]) return st.users[target];
-      return Object.values(st.users).find(x => String(x.id) === target || String(x.originalId) === target || String(x.luckyId) === target) || null;
+      return Object.values(st.users).find(x =>
+        String(x.id) === target ||
+        String(x.originalId) === target ||
+        String(x.telegramId) === target ||
+        String(x.luckyId) === target ||
+        (Array.isArray(x.ownedLuckyIds) && x.ownedLuckyIds.map(String).includes(target))
+      ) || null;
     }
     function u() {
-      return findUserByAnyId(st.activeId) || st.users[OWNER_ID];
+      return findUserByAnyId(st.activeId) || Object.values(st.users)[0] || st.users[OWNER_ID];
     }
     function isDev() {
       const cur = u();
-      return String(cur.id) === String(OWNER_ID) && String(st.activeId) === String(OWNER_ID);
+      return String(cur.id) === String(OWNER_ID) || String(cur.originalId) === String(OWNER_ID) || String(st.activeId) === String(OWNER_ID);
     }
     function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
-    function allocateUniqueUserId() {
-      st.usedIds = Array.isArray(st.usedIds) ? st.usedIds.map(String) : [OWNER_ID];
-      let candidate = Math.max(11111112, Number(st.nextId || 11111112));
-      while (st.usedIds.includes(String(candidate)) || st.users[String(candidate)]) {
-        candidate += 1;
-      }
-      const uniqueStr = String(candidate);
-      st.nextId = candidate + 1;
-      st.usedIds.push(uniqueStr);
-      return uniqueStr;
-    }
-
     function uidPillHtml(uid) {
       const usr = findUserByAnyId(uid);
-      const bought = String(uid) === String(OWNER_ID) || (usr && usr.hasBoughtId);
-      if (usr && usr.luckyId && usr.originalId && String(usr.luckyId) !== String(usr.originalId)) {
-        return `<span class="uid-gold-purple-tag">ID:${usr.luckyId} / ${usr.originalId}</span>`;
+      const baseId = (usr && (usr.telegramId || usr.originalId)) || uid;
+      const bought = String(baseId) === String(OWNER_ID) || (usr && usr.hasBoughtId);
+      if (usr && usr.luckyId && String(usr.luckyId) !== String(baseId)) {
+        return `<span class="uid-gold-purple-tag">ID:${usr.luckyId} • TG:${baseId}</span>`;
       }
-      if (bought) return `<span class="uid-gold-purple-tag">ID:${uid}</span>`;
-      return `<span class="uid-free-yellow">ID:${uid}</span>`;
+      if (bought) return `<span class="uid-gold-purple-tag">ID:${baseId}</span>`;
+      return `<span class="uid-free-yellow">ID:${baseId}</span>`;
     }
 
-    /* SINGLE ACCOUNT & UNIQUE ID ONBOARDING */
     let pendingAuthPayload = null;
     let setupAvatarDataUrl = "";
+
+    function loginWithTelegramIdentity(tgIdRaw, tgNameRaw, tgPhotoUrl = "", tgUsername = "") {
+      const tgId = String(tgIdRaw || "").trim();
+      const tgName = String(tgNameRaw || "").trim();
+      if (!tgId) return false;
+
+      try {
+        if (window.Telegram && window.Telegram.WebApp) {
+          window.Telegram.WebApp.ready();
+          if (typeof window.Telegram.WebApp.expand === "function") {
+            window.Telegram.WebApp.expand();
+          }
+        }
+      } catch (e) {}
+
+      let existing = findUserByAnyId(tgId);
+      if (!existing) {
+        const displayName = tgName || tgUsername || `TG User ${tgId}`;
+        existing = {
+          id: tgId,
+          originalId: tgId,
+          telegramId: tgId,
+          telegramUsername: tgUsername || "",
+          luckyId: "",
+          ownedLuckyIds: [],
+          authProvider: "Telegram",
+          authContact: `tg:${tgId}`,
+          name: displayName,
+          country: "Ethiopia",
+          age: "22",
+          gender: "Male",
+          coins: 0,
+          diamonds: 0,
+          vipBought: 0,
+          svipBought: 0,
+          agencyLevel: 1,
+          hasBoughtId: false,
+          avatar: tgPhotoUrl ? "" : "✈️",
+          avatarData: tgPhotoUrl || "",
+          avatarFile: "",
+          followingIds: [],
+          followersIds: [],
+          joinedFamilyId: null,
+          myRoom: null,
+          recentRoomIds: [],
+          profileCompleted: true
+        };
+        st.users[tgId] = existing;
+      } else {
+        existing.id = tgId;
+        existing.telegramId = tgId;
+        existing.originalId = existing.originalId || tgId;
+        if (tgUsername) existing.telegramUsername = tgUsername;
+        if (tgName) existing.name = tgName;
+        if (tgPhotoUrl) existing.avatarData = tgPhotoUrl;
+        existing.profileCompleted = true;
+      }
+
+      st.activeId = existing.id;
+      saveSt();
+      document.getElementById("authGateScreen").classList.remove("open");
+      syncAllUi();
+      renderPartyRooms();
+      switchTab("tab-party");
+      setPartyTopTab("party");
+      return true;
+    }
+
+    function checkTelegramBotLaunchParams() {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (tgUser && tgUser.id) {
+          const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || tgUser.username || `TG_${tgUser.id}`;
+          return loginWithTelegramIdentity(
+            String(tgUser.id),
+            fullName,
+            tgUser.photo_url || "",
+            tgUser.username || ""
+          );
+        }
+      } catch (e) {}
+
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const qId = (params.get("tg_id") || params.get("user_id") || "").trim();
+        const qName = (params.get("tg_name") || params.get("first_name") || params.get("name") || "").trim();
+        const qUser = (params.get("tg_username") || params.get("username") || "").trim();
+        if (qId) {
+          return loginWithTelegramIdentity(qId, qName || qUser || `TG_${qId}`, "", qUser);
+        }
+      } catch (e) {}
+
+      return false;
+    }
+
+    function openTelegramDirectLoginModal() {
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b class="txt-ggb">✈️ Telegram Bot Login</b>
+          <button class="btn btn-gold" onclick="closeModal()">✕</button>
+        </div>
+        <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">
+          Enter your Telegram User ID and Telegram Name (no extra random ID will be assigned):
+        </div>
+        <input id="tgDirectIdInp" type="text" class="inp" placeholder="Telegram User ID (e.g. 582910442)" />
+        <input id="tgDirectNameInp" type="text" class="inp" placeholder="Telegram Name (e.g. Dawit)" />
+        <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="submitTelegramDirectLogin()">Enter App with Telegram ID</button>
+      `);
+    }
+
+    function submitTelegramDirectLogin() {
+      const tgId = ((document.getElementById("tgDirectIdInp") && document.getElementById("tgDirectIdInp").value) || "").trim();
+      const tgName = ((document.getElementById("tgDirectNameInp") && document.getElementById("tgDirectNameInp").value) || "").trim();
+      if (!tgId) {
+        alert("Please enter your Telegram User ID.");
+        return;
+      }
+      if (!tgName) {
+        alert("Please enter your Telegram Name.");
+        return;
+      }
+      closeModal();
+      loginWithTelegramIdentity(tgId, tgName, "");
+    }
 
     function populateWorldCountrySelect() {
       const sel = document.getElementById("setupCountrySel");
@@ -1048,12 +1198,12 @@
           <button class="btn btn-gold" onclick="closeModal()">✕</button>
         </div>
         <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">
-          Enter your personal Gmail account (one account per user), then tap <b>Accept</b>:
+          Enter your personal Gmail account and display name, then tap <b>Accept</b>:
         </div>
         <input id="googleUserGmailInp" type="email" class="inp" placeholder="Your Gmail account (e.g. yourname@gmail.com)" />
         <input id="googleUserNameInp" type="text" class="inp" placeholder="Account display name (optional)" />
         <div class="txt-ggb" style="font-size:11px;background:#0b1710;border:1px solid #eab308;padding:8px;border-radius:10px;margin-bottom:10px;">
-          By tapping <b>Accept</b>, you link this account to a single unique User ID.
+          By tapping <b>Accept</b>, you allow HABESHA PARTY to link this Google account and open profile setup.
         </div>
         <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="acceptGoogleAccount()">Accept</button>
       `);
@@ -1102,9 +1252,6 @@
 
     function findExistingUserByContact(contact) {
       const target = String(contact || "").toLowerCase();
-      if (!target) return null;
-      const mappedUid = st.lockedContactToUserId && st.lockedContactToUserId[target];
-      if (mappedUid && st.users[mappedUid]) return st.users[mappedUid];
       return Object.values(st.users).find(usr => String(usr.authContact || "").toLowerCase() === target) || null;
     }
 
@@ -1173,27 +1320,15 @@
       }
 
       errEl.textContent = "";
-      const contactKey = ((pendingAuthPayload && pendingAuthPayload.contact) || "").trim().toLowerCase();
-      if (contactKey) {
-        const alreadyBound = findExistingUserByContact(contactKey);
-        if (alreadyBound && alreadyBound.profileCompleted) {
-          st.activeId = alreadyBound.id;
-          pendingAuthPayload = null;
-          saveSt();
-          document.getElementById("authGateScreen").classList.remove("open");
-          syncAllUi();
-          renderPartyRooms();
-          return;
-        }
-      }
-
-      const uniqueId = allocateUniqueUserId();
+      const nid = String(st.nextId++);
       const newUsr = {
-        id: uniqueId,
-        originalId: uniqueId,
+        id: nid,
+        originalId: nid,
+        telegramId: nid,
         luckyId: "",
+        ownedLuckyIds: [],
         authProvider: (pendingAuthPayload && pendingAuthPayload.provider) || "Google",
-        authContact: contactKey,
+        authContact: (pendingAuthPayload && pendingAuthPayload.contact) || "",
         name: nameVal,
         country: countryVal,
         age: ageVal,
@@ -1204,7 +1339,6 @@
         svipBought: 0,
         agencyLevel: 1,
         hasBoughtId: false,
-        isOwner: false,
         avatar: setupAvatarDataUrl ? "" : (genderVal === "Female" ? "🌸" : "😎"),
         avatarData: setupAvatarDataUrl || "",
         avatarFile: "",
@@ -1216,11 +1350,8 @@
         profileCompleted: true
       };
 
-      st.users[uniqueId] = newUsr;
-      if (contactKey) {
-        st.lockedContactToUserId[contactKey] = uniqueId;
-      }
-      st.activeId = uniqueId;
+      st.users[nid] = newUsr;
+      st.activeId = nid;
       pendingAuthPayload = null;
       saveSt();
 
@@ -1388,7 +1519,6 @@
       openDmReplyModal(threadKey);
     }
 
-    /* BANNER */
     let activeBannerSlideIdx = 0;
     let stagedBannerSlides = [];
     let bannerTouchStartX = 0;
@@ -1653,7 +1783,7 @@
 
       const cur = u();
       if (!isDev()) {
-        if ((cur.coins || 0) < EVENT_DEPOSIT_COST) { alert("You need 10,000,000 (10M) coins. Please recharge first."); return; }
+        if ((cur.coins || 0) < EVENT_DEPOSIT_COST) { alert("You need 10,000,000 (10M) coins."); return; }
         cur.coins -= EVENT_DEPOSIT_COST;
         st.users[OWNER_ID].coins = (Number(st.users[OWNER_ID].coins) || 0) + EVENT_DEPOSIT_COST;
       }
@@ -1780,7 +1910,7 @@
       const ql = q.toLowerCase();
       let ans = "Platform Auto Reply: Your question has been received.";
       if (ql.includes("coin") || ql.includes("recharge") || ql.includes("telebirr")) {
-        ans = `Platform Auto Reply: Only ID:${OWNER_ID} has unlimited coins. Other users recharge via Telebirr (${TELEBIRR_NO}) and upload payment screenshot.`;
+        ans = `Platform Auto Reply: Select a package to view Telebirr (${TELEBIRR_NO}) and upload payment screenshot.`;
       } else if (ql.includes("gift") || ql.includes("seat")) {
         ans = "Platform Auto Reply: Sit on a seat inside a room and tap the Gift Box icon to send gifts. Platform takes 30% cut, 70% goes to the recipient.";
       } else if (ql.includes("family")) {
@@ -2100,7 +2230,7 @@
       draftProf = { avatarData: cur.avatarData || "", avatarFile: cur.avatarFile || "" };
       openSheet(`
         <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Edit Profile</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="pNameInp" class="inp" value="${cur.name}" placeholder="Name" />
+        <input id="pNameInp" class="inp" value="${cur.name}" placeholder="Name (Editable anytime)" />
         <input id="pCountryInp" class="inp" value="${cur.country || "Ethiopia"}" placeholder="Region / Country" />
         <input id="pAgeInp" type="number" class="inp" value="${cur.age || "25"}" placeholder="Age" />
         <select id="pGenInp" class="inp">
@@ -2121,10 +2251,18 @@
 
     function saveProfileFull() {
       const cur = u();
+      const oldName = cur.name;
       const nm = (document.getElementById("pNameInp").value || "").trim();
       const cn = (document.getElementById("pCountryInp").value || "").trim();
       const ag = (document.getElementById("pAgeInp").value || "").trim();
-      if (nm) cur.name = nm;
+      if (nm) {
+        cur.name = nm;
+        st.rooms.forEach(rm => {
+          if (Array.isArray(rm.seats)) {
+            rm.seats = rm.seats.map(seatName => seatName === oldName ? nm : seatName);
+          }
+        });
+      }
       if (cn) cur.country = cn;
       if (ag) cur.age = ag;
       cur.gender = document.getElementById("pGenInp").value;
@@ -2405,7 +2543,7 @@
       const recipients = selectedGiftTarget === "ALL" ? seatedNames : [selectedGiftTarget];
       const totalCost = coins * recipients.length;
 
-      if (!isDev() && (u().coins || 0) < totalCost) { alert("Not enough coins. Please recharge first."); return; }
+      if (!isDev() && (u().coins || 0) < totalCost) { alert("Not enough coins."); return; }
       if (!isDev()) u().coins -= totalCost;
 
       const netEach = Math.floor(coins * (1 - GIFT_PLATFORM_CUT));
@@ -2429,7 +2567,7 @@
         }
       });
 
-      if (!isDev() && st.users[OWNER_ID]) {
+      if (String(u().id) !== String(OWNER_ID) && st.users[OWNER_ID]) {
         st.users[OWNER_ID].coins = (Number(st.users[OWNER_ID].coins) || 0) + platformCutTotal;
       }
 
@@ -2583,7 +2721,7 @@
       if (!it) return;
       const targetUid = (document.getElementById("storeSendTargetUid").value || "").trim();
       if (!targetUid) { alert("Please enter a User ID."); return; }
-      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins. Please recharge first."); return; }
+      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins."); return; }
       if (!isDev()) u().coins -= it.price;
 
       const targetUsr = findUserByAnyId(targetUid);
@@ -2591,6 +2729,8 @@
       if (qualifiesSpecialId && targetUsr) {
         targetUsr.hasBoughtId = true;
         if (activeStoreCat === "Lucky account" && it.id) {
+          targetUsr.ownedLuckyIds = Array.isArray(targetUsr.ownedLuckyIds) ? targetUsr.ownedLuckyIds : [];
+          if (!targetUsr.ownedLuckyIds.includes(String(it.id))) targetUsr.ownedLuckyIds.push(String(it.id));
           targetUsr.luckyId = String(it.id);
         }
       }
@@ -2607,35 +2747,20 @@
     function buyStoreSelected() {
       const it = (storeItemsByCat[activeStoreCat] || [])[activeStoreIdx];
       if (!it) return;
-      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins. Please recharge first."); return; }
+      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins."); return; }
       if (!isDev()) u().coins -= it.price;
 
+      const cur = u();
       if (activeStoreCat === "Lucky account" && it.id && Number(it.price || 0) >= LUCKY_ID_PRICE) {
-        const cur = u();
-        const oldId = String(cur.id);
-        const origId = String(cur.originalId || oldId);
-        const newId = String(it.id);
-        cur.originalId = origId;
-        cur.luckyId = newId;
-        cur.hasBoughtId = true;
-
-        if (oldId !== newId) {
-          const updatedUser = Object.assign({}, cur, { id: newId, originalId: origId, luckyId: newId, hasBoughtId: true });
-          delete st.users[oldId];
-          st.users[newId] = updatedUser;
-          if (!st.usedIds.includes(newId)) st.usedIds.push(newId);
-          Object.keys(st.lockedContactToUserId || {}).forEach(k => {
-            if (String(st.lockedContactToUserId[k]) === oldId) st.lockedContactToUserId[k] = newId;
-          });
-          st.activeId = newId;
-          if (st.inbox[oldId]) { st.inbox[newId] = st.inbox[oldId]; delete st.inbox[oldId]; }
-          if (st.sentGiftsByUser[oldId] !== undefined) { st.sentGiftsByUser[newId] = st.sentGiftsByUser[oldId]; delete st.sentGiftsByUser[oldId]; }
-          if (st.receivedGiftsByUser[oldId] !== undefined) { st.receivedGiftsByUser[newId] = st.receivedGiftsByUser[oldId]; delete st.receivedGiftsByUser[oldId]; }
-          st.rooms.forEach(rm => {
-            if (String(rm.ownerId) === oldId) rm.ownerId = newId;
-            if (Array.isArray(rm.activeUserIds)) rm.activeUserIds = rm.activeUserIds.map(x => String(x) === oldId ? newId : x);
-          });
+        const boughtLucky = String(it.id);
+        cur.originalId = String(cur.originalId || cur.telegramId || cur.id);
+        cur.telegramId = String(cur.telegramId || cur.originalId);
+        cur.ownedLuckyIds = Array.isArray(cur.ownedLuckyIds) ? cur.ownedLuckyIds : [];
+        if (!cur.ownedLuckyIds.includes(boughtLucky)) {
+          cur.ownedLuckyIds.push(boughtLucky);
         }
+        cur.luckyId = boughtLucky;
+        cur.hasBoughtId = true;
       }
       saveSt(); syncAllUi(); renderStore();
       alert(`Purchased: ${it.name}`);
@@ -2863,11 +2988,10 @@
 
       let targetUsr = findUserByAnyId(targetId);
       if (!targetUsr) {
-        if (!st.usedIds.includes(String(targetId))) st.usedIds.push(String(targetId));
         targetUsr = {
-          id: targetId, originalId: targetId, luckyId: "",
+          id: targetId, originalId: targetId, telegramId: targetId, luckyId: "", ownedLuckyIds: [],
           name: "User " + targetId, country: "Ethiopia", age: "22", gender: "Male",
-          coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false, isOwner: false,
+          coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
           avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
           joinedFamilyId: null, myRoom: null, recentRoomIds: [], profileCompleted: true
         };
@@ -2941,7 +3065,7 @@
       `);
     }
     function buyTier(kind, l, cost) {
-      if (!isDev() && (u().coins || 0) < cost) { alert("Not enough coins. Please recharge first."); return; }
+      if (!isDev() && (u().coins || 0) < cost) { alert("Not enough coins"); return; }
       if (!isDev()) u().coins -= cost;
       const perks = getVipSvipPerks(kind, l);
       if (!isDev()) u().coins = (Number(u().coins) || 0) + perks.dailyReturn;
@@ -2979,14 +3103,14 @@
     }
 
     function openAccountModal() {
-      const cur = u();
+      const list = Object.values(st.users);
       openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Account</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:10px;margin-bottom:8px;">
-          <b class="txt-ggb">${cur.name}</b> ${uidPillHtml(cur.id)}
-          <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:4px;">One unique account per user • ${cur.authContact || "Owner Account"}</div>
-        </div>
-        <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="closeModal();signOutToLoginGate();">Sign Out / Switch Account</button>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Accounts</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
+        ${list.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0b1710;border:1.5px solid #eab308;padding:9px;border-radius:10px;margin-bottom:6px;">
+          <span><b class="txt-ggb">${x.name}</b> ${uidPillHtml(x.id)}</span>
+          <button class="btn btn-gold" onclick="st.activeId='${x.id}';saveSt();syncAllUi();closeModal();">Use</button>
+        </div>`).join("")}
+        <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="closeModal();signOutToLoginGate();">+ Telegram / Google / Email / Phone Login</button>
       `);
     }
 
@@ -2996,7 +3120,7 @@
       `).join("");
     }
     function playMini(g) {
-      if (!isDev() && (u().coins || 0) < 1000) { alert("Not enough coins. Please recharge first."); return; }
+      if (!isDev() && (u().coins || 0) < 1000) { alert("Not enough coins"); return; }
       if (!isDev()) u().coins -= 1000;
       const win = Math.random() >= 0.45;
       if (win && !isDev()) u().coins += 2000;
@@ -3076,16 +3200,22 @@
     function closeModal() { document.getElementById("modal").classList.remove("open"); }
 
     populateWorldCountrySelect();
+    const enteredViaTelegram = checkTelegramBotLaunchParams();
     renderPartyRooms();
     renderGames();
     syncAllUi();
 
-    (function initAuthGateOnFirstLoad() {
-      const cur = u();
-      if (!cur || !cur.profileCompleted) {
-        document.getElementById("authGateScreen").classList.add("open");
-      }
-    })();
+    if (!enteredViaTelegram) {
+      (function initAuthGateOnFirstLoad() {
+        const cur = u();
+        if (!cur || !cur.profileCompleted || String(cur.id) !== String(OWNER_ID)) {
+          if (!cur || !cur.profileCompleted) {
+            document.getElementById("authGateScreen").classList.add("open");
+          }
+        }
+      })();
+    }
   </script>
 </body>
 </html>
+
