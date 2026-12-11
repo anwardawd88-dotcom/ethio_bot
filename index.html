@@ -515,12 +515,12 @@
       <div style="text-align:center;margin-bottom:14px;">
         <div class="uid-gold-purple-tag" style="margin-bottom:6px;">HABESHA PARTY</div>
         <h2 class="txt-ggb" style="font-size:22px;font-weight:950;">Login</h2>
-        <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">Enter with Telegram User ID &amp; Name, Google, or Email / Phone</div>
+        <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">Enter with Telegram Name &amp; ID, Google, or Email / Phone</div>
       </div>
 
       <button type="button" class="tg-main-btn" onclick="openTelegramDirectLoginModal()">
         <span>✈️</span>
-        <span>Enter with Telegram ID &amp; Name</span>
+        <span>Enter with Telegram Name &amp; ID</span>
       </button>
 
       <button type="button" class="google-main-btn" onclick="openGoogleAccountChooser()">
@@ -659,8 +659,7 @@
           </div>
           <div style="min-width:0;">
             <div id="meNameText" class="txt-ggb" style="font-size:20px;font-weight:950;">Anu</div>
-            <div id="meTgUsernameLine" class="txt-sub-ggb" style="font-size:12px;margin-top:2px;">@anu</div>
-            <div id="meUidBadgeWrap" style="margin-top:3px;"><span id="meUidBadge" class="uid-gold-purple-tag">ID:11111111</span></div>
+            <div id="meUidBadgeWrap" style="margin-top:4px;"><span id="meUidBadge" class="uid-gold-purple-tag">ID:11111111</span></div>
             <div class="me-badges-line" id="meBadgesLine"></div>
           </div>
         </div>
@@ -821,7 +820,7 @@
   </nav>
 
   <script>
-    const KEY = "habesha_party_v39_tg_username_100k_2000birr";
+    const KEY = "habesha_party_v40_tg_name_id_only_owner_inbox";
     const OWNER_ID = "11111111";
     const TELEBIRR_NO = "0989367438";
     const FAMILY_CREATE_COST = 1000000000;
@@ -932,7 +931,7 @@
       customEvents: [],
       users: {
         [OWNER_ID]: {
-          id: OWNER_ID, originalId: OWNER_ID, telegramId: OWNER_ID, telegramUsername: "@anu",
+          id: OWNER_ID, originalId: OWNER_ID, telegramId: OWNER_ID,
           luckyId: "", ownedLuckyIds: [],
           name: "Anu", country: "Ethiopia", age: "25", gender: "Male",
           coins: 999999999999, diamonds: 0,
@@ -943,7 +942,7 @@
           profileCompleted: true
         },
         "11111112": {
-          id: "11111112", originalId: "11111112", telegramId: "11111112", telegramUsername: "@gadaa",
+          id: "11111112", originalId: "11111112", telegramId: "11111112",
           luckyId: "", ownedLuckyIds: [],
           name: "Gadaa", country: "Ethiopia", age: "23", gender: "Male",
           coins: 0, diamonds: 0,
@@ -954,7 +953,7 @@
           profileCompleted: true
         },
         "11111113": {
-          id: "11111113", originalId: "11111113", telegramId: "11111113", telegramUsername: "@lensa",
+          id: "11111113", originalId: "11111113", telegramId: "11111113",
           luckyId: "", ownedLuckyIds: [],
           name: "Lensa", country: "Ethiopia", age: "21", gender: "Female",
           coins: 0, diamonds: 0,
@@ -990,7 +989,7 @@
           usr.followersIds = Array.isArray(usr.followersIds) ? usr.followersIds : [];
           usr.originalId = usr.originalId || usr.id;
           usr.telegramId = usr.telegramId || usr.originalId || usr.id;
-          usr.telegramUsername = usr.telegramUsername || "";
+          delete usr.telegramUsername;
           usr.luckyId = usr.luckyId || "";
           usr.ownedLuckyIds = Array.isArray(usr.ownedLuckyIds) ? usr.ownedLuckyIds : (usr.luckyId ? [usr.luckyId] : []);
           if (usr.profileCompleted === undefined) usr.profileCompleted = true;
@@ -1013,7 +1012,8 @@
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
     }
     function findUserByAnyId(uid) {
-      const target = String(uid);
+      const target = String(uid || "").trim();
+      if (!target) return null;
       if (st.users[target]) return st.users[target];
       return Object.values(st.users).find(x =>
         String(x.id) === target ||
@@ -1031,11 +1031,6 @@
       return String(cur.id) === String(OWNER_ID) || String(cur.originalId) === String(OWNER_ID) || String(st.activeId) === String(OWNER_ID);
     }
     function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
-    function formatTgUsername(raw) {
-      const s = String(raw || "").trim();
-      if (!s) return "";
-      return s.startsWith("@") ? s : `@${s}`;
-    }
 
     function uidPillHtml(uid) {
       const usr = findUserByAnyId(uid);
@@ -1051,10 +1046,9 @@
     let pendingAuthPayload = null;
     let setupAvatarDataUrl = "";
 
-    function loginWithTelegramIdentity(tgIdRaw, tgNameRaw, tgPhotoUrl = "", tgUsername = "") {
+    function loginWithTelegramIdentity(tgIdRaw, tgNameRaw, tgPhotoUrl = "") {
       const tgId = String(tgIdRaw || "").trim();
       const tgName = String(tgNameRaw || "").trim();
-      const formattedUser = formatTgUsername(tgUsername);
       if (!tgId) return false;
 
       try {
@@ -1068,12 +1062,11 @@
 
       let existing = findUserByAnyId(tgId);
       if (!existing) {
-        const displayName = tgName || formattedUser || `TG User ${tgId}`;
+        const displayName = tgName || `TG User ${tgId}`;
         existing = {
           id: tgId,
           originalId: tgId,
           telegramId: tgId,
-          telegramUsername: formattedUser || "",
           luckyId: "",
           ownedLuckyIds: [],
           authProvider: "Telegram",
@@ -1103,7 +1096,6 @@
         existing.id = tgId;
         existing.telegramId = tgId;
         existing.originalId = existing.originalId || tgId;
-        if (formattedUser) existing.telegramUsername = formattedUser;
         if (tgName) existing.name = tgName;
         if (tgPhotoUrl) existing.avatarData = tgPhotoUrl;
         existing.profileCompleted = true;
@@ -1124,12 +1116,11 @@
         const tg = window.Telegram && window.Telegram.WebApp;
         const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
         if (tgUser && tgUser.id) {
-          const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || (tgUser.username ? `@${tgUser.username}` : `TG_${tgUser.id}`);
+          const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || `TG_${tgUser.id}`;
           return loginWithTelegramIdentity(
             String(tgUser.id),
             fullName,
-            tgUser.photo_url || "",
-            tgUser.username || ""
+            tgUser.photo_url || ""
           );
         }
       } catch (e) {}
@@ -1138,9 +1129,8 @@
         const params = new URLSearchParams(window.location.search || "");
         const qId = (params.get("tg_id") || params.get("user_id") || "").trim();
         const qName = (params.get("tg_name") || params.get("first_name") || params.get("name") || "").trim();
-        const qUser = (params.get("tg_username") || params.get("username") || "").trim();
         if (qId) {
-          return loginWithTelegramIdentity(qId, qName || qUser || `TG_${qId}`, "", qUser);
+          return loginWithTelegramIdentity(qId, qName || `TG_${qId}`, "");
         }
       } catch (e) {}
 
@@ -1150,33 +1140,31 @@
     function openTelegramDirectLoginModal() {
       openSheet(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <b class="txt-ggb">✈️ Telegram Bot Login</b>
+          <b class="txt-ggb">✈️ Telegram Name &amp; ID Login</b>
           <button class="btn btn-gold" onclick="closeModal()">✕</button>
         </div>
         <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">
-          Enter Telegram Username, User ID and Name:
+          Enter Telegram Name and User ID:
         </div>
-        <input id="tgDirectUserInp" type="text" class="inp" placeholder="Telegram Username (e.g. @username)" />
-        <input id="tgDirectIdInp" type="text" class="inp" placeholder="Telegram User ID (e.g. 582910442)" />
         <input id="tgDirectNameInp" type="text" class="inp" placeholder="Telegram Name (e.g. Dawit)" />
-        <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="submitTelegramDirectLogin()">Enter App with Telegram Info</button>
+        <input id="tgDirectIdInp" type="text" class="inp" placeholder="Telegram User ID (e.g. 582910442)" />
+        <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="submitTelegramDirectLogin()">Enter App</button>
       `);
     }
 
     function submitTelegramDirectLogin() {
-      const tgUser = ((document.getElementById("tgDirectUserInp") && document.getElementById("tgDirectUserInp").value) || "").trim();
-      const tgId = ((document.getElementById("tgDirectIdInp") && document.getElementById("tgDirectIdInp").value) || "").trim();
       const tgName = ((document.getElementById("tgDirectNameInp") && document.getElementById("tgDirectNameInp").value) || "").trim();
+      const tgId = ((document.getElementById("tgDirectIdInp") && document.getElementById("tgDirectIdInp").value) || "").trim();
+      if (!tgName) {
+        alert("Please enter your Telegram Name.");
+        return;
+      }
       if (!tgId) {
         alert("Please enter your Telegram User ID.");
         return;
       }
-      if (!tgName && !tgUser) {
-        alert("Please enter your Telegram Name or Username.");
-        return;
-      }
       closeModal();
-      loginWithTelegramIdentity(tgId, tgName || tgUser, "", tgUser);
+      loginWithTelegramIdentity(tgId, tgName, "");
     }
 
     function populateWorldCountrySelect() {
@@ -1211,10 +1199,10 @@
           <button class="btn btn-gold" onclick="closeModal()">✕</button>
         </div>
         <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">
-          Enter your personal Gmail account and display name, then tap <b>Accept</b>:
+          Enter your personal Gmail account and name, then tap <b>Accept</b>:
         </div>
         <input id="googleUserGmailInp" type="email" class="inp" placeholder="Your Gmail account (e.g. yourname@gmail.com)" />
-        <input id="googleUserNameInp" type="text" class="inp" placeholder="Account display name (optional)" />
+        <input id="googleUserNameInp" type="text" class="inp" placeholder="Your Name (optional)" />
         <div class="txt-ggb" style="font-size:11px;background:#0b1710;border:1px solid #eab308;padding:8px;border-radius:10px;margin-bottom:10px;">
           By tapping <b>Accept</b>, you allow HABESHA PARTY to link this Google account and open profile setup.
         </div>
@@ -1338,7 +1326,6 @@
         id: nid,
         originalId: nid,
         telegramId: nid,
-        telegramUsername: "",
         luckyId: "",
         ownedLuckyIds: [],
         authProvider: (pendingAuthPayload && pendingAuthPayload.provider) || "Google",
@@ -1456,7 +1443,6 @@
       const tCharm = Number(st.receivedGiftsByUser[target.id] || 0);
       const tFans = (target.followersIds || []).length;
       const tFollow = (target.followingIds || []).length;
-      const tgUserDisp = formatTgUsername(target.telegramUsername);
 
       openSheet(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1469,7 +1455,6 @@
           </div>
           <div style="min-width:0;flex:1;">
             <div class="txt-ggb" style="font-size:17px;font-weight:950;">${target.name}</div>
-            ${tgUserDisp ? `<div class="txt-sub-ggb" style="font-size:12px;margin-top:2px;">Telegram: ${tgUserDisp}</div>` : ""}
             <div style="margin-top:4px;">${uidPillHtml(target.id)}</div>
             <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:4px;">${target.country || "Ethiopia"} • ${target.gender || "Male"} ${target.age || ""}</div>
           </div>
@@ -1877,12 +1862,15 @@
     function openCustomerServiceModal() {
       const cur = u();
       const threadKey = `CS - ${cur.name} (ID:${cur.id})`;
-      const myMsgs = (st.inbox[cur.id] && st.inbox[cur.id][threadKey]) || [];
+      const ownerMsgs = (st.inbox[OWNER_ID] && st.inbox[OWNER_ID][threadKey]) || [];
+      const visibleMsgs = isDev() ? ownerMsgs : [];
       openSheet(`
         <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🎧 Customer Service (To ID:${OWNER_ID})</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="max-height:175px;overflow-y:auto;background:#0b1710;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px;">
-          ${myMsgs.length ? myMsgs.map(m => `<div class="txt-ggb" style="margin-bottom:5px;"><b>${m.from}:</b> ${m.text}</div>`).join("") : `<div class="txt-ggb">Write your message to ID:${OWNER_ID} below.</div>`}
-        </div>
+        ${isDev() ? `
+          <div style="max-height:175px;overflow-y:auto;background:#0b1710;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px;">
+            ${visibleMsgs.length ? visibleMsgs.map(m => `<div class="txt-ggb" style="margin-bottom:5px;"><b>${m.from}:</b> ${m.text}</div>`).join("") : `<div class="txt-ggb">No messages yet.</div>`}
+          </div>
+        ` : `<div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">Your message is sent directly to ID:${OWNER_ID}.</div>`}
         <div style="display:flex;gap:8px;">
           <input id="csMsgInp" class="inp" style="margin-bottom:0;" placeholder="Write to ID:${OWNER_ID}..." />
           <button class="btn btn-gold" onclick="sendCustomerServiceMsg()">Send</button>
@@ -1901,11 +1889,9 @@
       st.inbox[OWNER_ID][threadKey] = st.inbox[OWNER_ID][threadKey] || [];
       st.inbox[OWNER_ID][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
 
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      st.inbox[cur.id][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
-
-      saveSt(); renderDm(); openCustomerServiceModal();
+      saveSt(); renderDm();
+      if (isDev()) openCustomerServiceModal();
+      else { closeModal(); alert(`Sent directly to ID:${OWNER_ID}.`); }
     }
 
     function openAutoFeedbackModal() {
@@ -2195,7 +2181,7 @@
         newBox.innerHTML = Object.values(st.users).map(usr => `
           <div class="new-user-row" onclick="openOtherUserProfileModal('${usr.id}')">
             <div>
-              <b class="txt-ggb">${usr.name}</b> ${formatTgUsername(usr.telegramUsername) ? `<span class="txt-sub-ggb" style="font-size:11px;">(${formatTgUsername(usr.telegramUsername)})</span>` : ""} ${uidPillHtml(usr.id)}
+              <b class="txt-ggb">${usr.name}</b> ${uidPillHtml(usr.id)}
               <div class="txt-ggb" style="font-size:11px;margin-top:3px;">Tap to view profile • Follow &amp; Chat</div>
             </div>
             <span style="font-size:20px;">${usr.avatar || "😎"}</span>
@@ -2247,7 +2233,6 @@
       openSheet(`
         <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Edit Profile</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
         <input id="pNameInp" class="inp" value="${cur.name}" placeholder="Name (Editable anytime)" />
-        <input id="pTgUserInp" class="inp" value="${formatTgUsername(cur.telegramUsername)}" placeholder="Telegram Username (@username)" />
         <input id="pCountryInp" class="inp" value="${cur.country || "Ethiopia"}" placeholder="Region / Country" />
         <input id="pAgeInp" type="number" class="inp" value="${cur.age || "25"}" placeholder="Age" />
         <select id="pGenInp" class="inp">
@@ -2270,7 +2255,6 @@
       const cur = u();
       const oldName = cur.name;
       const nm = (document.getElementById("pNameInp").value || "").trim();
-      const tgU = formatTgUsername((document.getElementById("pTgUserInp") && document.getElementById("pTgUserInp").value) || "");
       const cn = (document.getElementById("pCountryInp").value || "").trim();
       const ag = (document.getElementById("pAgeInp").value || "").trim();
       if (nm) {
@@ -2281,7 +2265,6 @@
           }
         });
       }
-      if (tgU) cur.telegramUsername = tgU;
       if (cn) cur.country = cn;
       if (ag) cur.age = ag;
       cur.gender = document.getElementById("pGenInp").value;
@@ -2872,11 +2855,6 @@
       const cur = u();
       renderMeOwnerTools();
       document.getElementById("meNameText").textContent = cur.name;
-      const tgUserDisp = formatTgUsername(cur.telegramUsername);
-      const tgLineEl = document.getElementById("meTgUsernameLine");
-      if (tgLineEl) {
-        tgLineEl.textContent = tgUserDisp ? `TG: ${tgUserDisp}` : "TG: No username";
-      }
       const uidWrap = document.getElementById("meUidBadgeWrap");
       uidWrap.innerHTML = uidPillHtml(cur.id);
       document.getElementById("msgUidBadge").innerHTML = uidPillHtml(cur.id);
@@ -2954,7 +2932,7 @@
           <input id="rechargeSsFileInp" type="file" accept="image/*" onchange="handleRechargeScreenshotFile(event)" />
           <div id="rechargeSsPreview" style="margin-top:8px;"></div>
         </div>
-        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="submitRechargeScreenshotToOwner()">Submit Screenshot</button>
+        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="submitRechargeScreenshotToOwner()">Submit</button>
       `);
     }
 
@@ -2976,56 +2954,82 @@
       if (!pendingRechargePkg) return;
       if (!uploadedRechargeScreenshot) { alert("Please upload a Telebirr payment screenshot first."); return; }
       const cur = u();
-      const tgU = formatTgUsername(cur.telegramUsername);
       const threadKey = `Recharge - ${cur.name} (ID:${cur.id})`;
       const msgEntry = {
-        from: `${cur.name}${tgU ? " " + tgU : ""} (ID:${cur.id})`,
+        from: `${cur.name} (ID:${cur.id})`,
         text: `Paid ${fmt(pendingRechargePkg.birr)} ETB for ${fmt(pendingRechargePkg.coins)} Coins via Telebirr (${TELEBIRR_NO}).`,
         screenshot: uploadedRechargeScreenshot
       };
 
+      // Deliver strictly to OWNER_ID inbox only (no copy to sender's inbox)
       st.inbox[OWNER_ID] = st.inbox[OWNER_ID] || {};
       st.inbox[OWNER_ID][threadKey] = st.inbox[OWNER_ID][threadKey] || [];
       st.inbox[OWNER_ID][threadKey].push(msgEntry);
 
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      st.inbox[cur.id][threadKey].push(msgEntry);
-
       saveSt(); renderDm(); closeModal();
-      alert(`Screenshot submitted to ID:${OWNER_ID}! Wait for coin transfer to ID:${cur.id}.`);
+      alert("Submitted!");
     }
 
     function openSendCoinToUserModal() {
       openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">💸 Send Coin to User ID</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="sendCoinUidInp" class="inp" placeholder="Target User ID (e.g. 11111112)" />
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">💸 Send Coin</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
+        <input id="sendCoinNameInp" class="inp" placeholder="Name" />
+        <input id="sendCoinUidInp" class="inp" placeholder="Telegram ID" oninput="lookupUserNameByIdInput()" />
+        <div id="sendCoinFoundNameBox" class="txt-ggb" style="font-size:13px;font-weight:950;background:#0b1710;border:1.5px solid #eab308;padding:8px 10px;border-radius:10px;margin-bottom:8px;min-height:36px;display:flex;align-items:center;">
+          Name will appear here when ID is entered
+        </div>
         <input id="sendCoinAmtInp" type="number" class="inp" placeholder="Coin Amount (e.g. 100000)" />
-        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="confirmSendCoinToUser()">Send Coin</button>
+        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="confirmSendCoinToUser()">Send</button>
       `);
     }
 
+    function lookupUserNameByIdInput() {
+      const uidInp = document.getElementById("sendCoinUidInp");
+      const nameInp = document.getElementById("sendCoinNameInp");
+      const box = document.getElementById("sendCoinFoundNameBox");
+      if (!uidInp || !box) return;
+      const targetId = uidInp.value.trim();
+      if (!targetId) {
+        box.textContent = "Name will appear here when ID is entered";
+        return;
+      }
+      const found = findUserByAnyId(targetId);
+      if (found && found.name) {
+        box.innerHTML = `✅ Name: <span style="margin-left:6px;color:#fef08a;">${found.name}</span>`;
+        if (nameInp && !nameInp.value.trim()) nameInp.value = found.name;
+      } else {
+        const typedName = nameInp ? nameInp.value.trim() : "";
+        box.innerHTML = typedName
+          ? `Name: <span style="margin-left:6px;color:#fef08a;">${typedName}</span>`
+          : `ID: ${targetId}`;
+      }
+    }
+
     function confirmSendCoinToUser() {
-      const targetId = (document.getElementById("sendCoinUidInp").value || "").trim();
-      const amt = Math.floor(Number(document.getElementById("sendCoinAmtInp").value || 0));
-      if (!targetId) { alert("Please enter User ID."); return; }
+      const enteredName = ((document.getElementById("sendCoinNameInp") && document.getElementById("sendCoinNameInp").value) || "").trim();
+      const targetId = ((document.getElementById("sendCoinUidInp") && document.getElementById("sendCoinUidInp").value) || "").trim();
+      const amt = Math.floor(Number((document.getElementById("sendCoinAmtInp") && document.getElementById("sendCoinAmtInp").value) || 0));
+      if (!targetId) { alert("Please enter Telegram ID."); return; }
       if (!amt || amt <= 0) { alert("Please enter a valid coin amount."); return; }
 
       let targetUsr = findUserByAnyId(targetId);
+      const resolvedName = enteredName || (targetUsr && targetUsr.name) || ("User " + targetId);
       if (!targetUsr) {
         targetUsr = {
-          id: targetId, originalId: targetId, telegramId: targetId, telegramUsername: "",
+          id: targetId, originalId: targetId, telegramId: targetId,
           luckyId: "", ownedLuckyIds: [],
-          name: "User " + targetId, country: "Ethiopia", age: "22", gender: "Male",
+          name: resolvedName, country: "Ethiopia", age: "22", gender: "Male",
           coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
           avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
           joinedFamilyId: null, myRoom: null, recentRoomIds: [], profileCompleted: true
         };
         st.users[targetId] = targetUsr;
+      } else if (enteredName) {
+        targetUsr.name = enteredName;
       }
       targetUsr.coins = (Number(targetUsr.coins) || 0) + amt;
       saveSt(); syncAllUi(); closeModal();
-      alert(`Sent ${fmt(amt)} Coins directly to ID:${targetId}!`);
+      alert(`Sent ${fmt(amt)} Coins to ${targetUsr.name} (ID:${targetId})!`);
     }
 
     function openDiamondModal() {
@@ -3037,7 +3041,7 @@
         <div class="txt-ggb" style="font-size:12px;margin-bottom:6px;">Withdraw (100,000 Coins = 2,000 ETB):</div>
         <input id="wdAmtInp" type="number" class="inp" placeholder="Diamond / Coin (min 100000)" />
         <input id="wdAccInp" class="inp" placeholder="Account / Phone" />
-        <button class="btn btn-outline" style="width:100%;" onclick="doWithdraw()">Withdraw to ID:${OWNER_ID}</button>
+        <button class="btn btn-outline" style="width:100%;" onclick="doWithdraw()">Submit</button>
       `);
     }
     function doExchange() {
@@ -3054,11 +3058,12 @@
       if (amt < 100000 || amt > (u().diamonds || 0) || !acc) { alert("Check details (min 100,000)"); return; }
       const birrAmount = amt * 0.02;
       u().diamonds -= amt;
+      // Deliver strictly to OWNER_ID inbox only
       st.inbox[OWNER_ID] = st.inbox[OWNER_ID] || {};
       st.inbox[OWNER_ID]["Withdraw Requests"] = st.inbox[OWNER_ID]["Withdraw Requests"] || [];
       st.inbox[OWNER_ID]["Withdraw Requests"].push({ from: `${u().name} (ID:${u().id})`, text: `Withdraw ${fmt(amt)} = ${fmt(birrAmount)} ETB -> ${acc}` });
       saveSt(); syncAllUi(); closeModal();
-      alert(`Withdraw request (${fmt(amt)} = ${fmt(birrAmount)} ETB) sent to ID:${OWNER_ID}`);
+      alert("Submitted!");
     }
 
     function getVipSvipPerks(kind, lvl) {
