@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -45,6 +44,111 @@
       font-size: 11px; font-weight: 950; box-shadow: 0 2px 8px rgba(69, 26, 3, 0.35); display: inline-block;
     }
     .uid-free-yellow { color: #fde047; font-size: 12px; font-weight: 950; display: inline-block; }
+
+    /* Auth & Profile Onboarding Gate */
+    .auth-gate-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--soft-purple-bg);
+      overflow-y: auto;
+      padding: 20px 14px 36px;
+    }
+    .auth-gate-screen.open { display: block; }
+    .auth-box {
+      max-width: 440px;
+      margin: 12px auto;
+      background: var(--ggb-card-bg);
+      border: 1.5px solid #eab308;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .google-main-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #0b1710;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .google-g-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0b1710;
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 950;
+      font-size: 14px;
+    }
+    .auth-or-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 10px;
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .auth-or-row::before, .auth-or-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(234, 179, 8, 0.35);
+    }
+    .auth-sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .auth-err-txt {
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 6px 0 8px;
+      min-height: 16px;
+    }
+    .setup-plus-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px dashed #eab308;
+      background: #0b1710;
+      margin: 0 auto 6px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .setup-plus-tag {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fde047;
+      color: #0b1710;
+      font-size: 20px;
+      font-weight: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     .page { display: none; width: 100%; min-height: calc(100vh - 84px); background: transparent; }
     .page.active { display: block; }
@@ -369,7 +473,7 @@
     .btn-vip-purple { background: var(--gold-purple-badge); color: #fef08a; border: 1px solid #facc15; }
     .inp { width: 100%; border: 1.5px solid #eab308; border-radius: 10px; padding: 9px 11px; background: #0b1710; color: #fde047; font-weight: 700; margin-bottom: 8px; }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(9, 19, 13, 0.72); align-items: flex-end; justify-content: center; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 140; background: rgba(9, 19, 13, 0.78); align-items: flex-end; justify-content: center; cursor: pointer; }
     .modal.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; background: var(--ggb-card-bg); color: #fde047; border: 1.5px solid #eab308; border-bottom: none; border-radius: 20px 20px 0 0; padding: 15px; max-height: 85vh; overflow-y: auto; cursor: default; }
 
@@ -390,6 +494,77 @@
   </style>
 </head>
 <body>
+  <!-- LOGIN & PROFILE SETUP GATE (For new users; ID 11111111 bypasses) -->
+  <div id="authGateScreen" class="auth-gate-screen">
+    <div id="loginStepBox" class="auth-box">
+      <div style="text-align:center;margin-bottom:14px;">
+        <div class="uid-gold-purple-tag" style="margin-bottom:6px;">HABESHA PARTY</div>
+        <h2 class="txt-ggb" style="font-size:22px;font-weight:950;">Login</h2>
+        <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">Continue with Google (Recommended) or Email / Phone</div>
+      </div>
+
+      <button type="button" class="google-main-btn" onclick="openGoogleAccountChooser()">
+        <span class="google-g-icon">G</span>
+        <span>Continue with Google</span>
+        <span class="uid-gold-purple-tag" style="font-size:10px;padding:2px 7px;">Recommended</span>
+      </button>
+
+      <div class="auth-or-row">OR LOGIN WITH EMAIL / PHONE</div>
+
+      <div class="auth-sub-tabs">
+        <button type="button" id="authModeEmailBtn" class="btn btn-gold" onclick="setAuthAltMode('email')">✉️ Email &amp; Password</button>
+        <button type="button" id="authModePhoneBtn" class="btn btn-outline" onclick="setAuthAltMode('phone')">📱 Phone Number</button>
+      </div>
+
+      <div id="authEmailForm">
+        <input id="loginEmailInp" type="email" class="inp" placeholder="Enter your Gmail / Email" />
+        <input id="loginPassInp" type="password" class="inp" placeholder="Password (min 6 chars)" />
+      </div>
+
+      <div id="authPhoneForm" style="display:none;">
+        <input id="loginPhoneInp" type="tel" class="inp" placeholder="Phone Number (e.g. +2519...)" />
+        <input id="loginPhonePassInp" type="password" class="inp" placeholder="Password (min 6 chars)" />
+      </div>
+
+      <div id="authLoginErr" class="auth-err-txt"></div>
+      <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="submitCredLogin()">Login</button>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(234,179,8,0.28);text-align:center;">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginAsOwnerDirect()">👑 Direct Owner Entry (ID: 11111111)</button>
+      </div>
+    </div>
+
+    <div id="profileSetupBox" class="auth-box" style="display:none;">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div class="uid-gold-purple-tag" style="margin-bottom:6px;">COMPLETE PROFILE</div>
+        <h2 class="txt-ggb" style="font-size:20px;font-weight:950;">Profile Setup</h2>
+        <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:3px;">Add photo, Name (required), Country, Age &amp; Gender</div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:12px;">
+        <label for="setupPhotoFileInp" class="setup-plus-circle" title="Pick Profile Photo">
+          <img id="setupPhotoPreviewImg" alt="" style="width:100%;height:100%;object-fit:cover;display:none;" />
+          <span id="setupPhotoFallback" class="txt-ggb" style="font-size:12px;">Photo</span>
+          <span class="setup-plus-tag">+</span>
+        </label>
+        <input id="setupPhotoFileInp" type="file" accept="image/*" style="display:none;" onchange="handleSetupPhotoPicked(event)" />
+        <div class="txt-sub-ggb" style="font-size:11px;">Tap + to choose photo from files</div>
+      </div>
+
+      <input id="setupNameInp" type="text" class="inp" placeholder="Name (Required) *" />
+      <select id="setupCountrySel" class="inp"></select>
+      <input id="setupAgeInp" type="number" min="10" max="120" class="inp" placeholder="Age *" />
+      <select id="setupGenderSel" class="inp">
+        <option value="">Select Gender *</option>
+        <option value="Male">Male (♂)</option>
+        <option value="Female">Female (♀)</option>
+      </select>
+
+      <div id="setupFormErr" class="auth-err-txt"></div>
+      <button type="button" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px;" onclick="submitNewUserProfileSetup()">Submit</button>
+    </div>
+  </div>
+
   <!-- 1. PARTY TAB -->
   <section id="tab-party" class="page active">
     <div class="party-top-nav">
@@ -577,7 +752,7 @@
     <div class="set-row" onclick="alert('Feedback sent!')"><span class="txt-ggb">Feedback</span><span>›</span></div>
     <div class="set-row" onclick="alert('Blacklist is empty')"><span class="txt-ggb">Blacklist</span><span>›</span></div>
     <div class="set-row" onclick="alert('Privacy statement')"><span class="txt-ggb">Privacy statement</span><span>›</span></div>
-    <div class="set-row" style="justify-content:center;color:#f87171;" onclick="openAccountModal()">Sign out</div>
+    <div class="set-row" style="justify-content:center;color:#f87171;" onclick="signOutToLoginGate()">Sign out</div>
   </div>
 
   <!-- ROOM VIEW -->
@@ -635,6 +810,16 @@
     const BANNER_CROP_W = 800;
     const BANNER_CROP_H = 260;
     const GIFT_PLATFORM_CUT = 0.30;
+
+    const WORLD_COUNTRIES = [
+      "Ethiopia", "United States", "United Kingdom", "Canada", "Germany", "France",
+      "Italy", "Sweden", "Norway", "Netherlands", "Switzerland", "Belgium", "Austria",
+      "Spain", "Portugal", "United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait",
+      "Bahrain", "Oman", "Kenya", "Uganda", "Tanzania", "Rwanda", "Djibouti",
+      "Eritrea", "Sudan", "Egypt", "South Africa", "Nigeria", "Ghana", "Morocco",
+      "India", "China", "Japan", "South Korea", "Australia", "New Zealand", "Brazil",
+      "Argentina", "Mexico", "Turkey", "Russia", "Ukraine", "Poland", "Greece"
+    ];
 
     const popularLuckyIds = [
       "22222222", "33333333", "44444444", "55555555",
@@ -726,30 +911,33 @@
       users: {
         [OWNER_ID]: {
           id: OWNER_ID, originalId: OWNER_ID, luckyId: "",
-          name: "Anu", country: "Oromia / Ethiopia", age: "25", gender: "Male",
+          name: "Anu", country: "Ethiopia", age: "25", gender: "Male",
           coins: 999999999999, diamonds: 0,
           vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: true,
           avatar: "👑", avatarData: "", avatarFile: "",
           followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [],
+          profileCompleted: true
         },
         "11111112": {
           id: "11111112", originalId: "11111112", luckyId: "",
-          name: "Gadaa", country: "Oromia", age: "23", gender: "Male",
+          name: "Gadaa", country: "Ethiopia", age: "23", gender: "Male",
           coins: 0, diamonds: 0,
           vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
           avatar: "🦁", avatarData: "", avatarFile: "",
           followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [],
+          profileCompleted: true
         },
         "11111113": {
           id: "11111113", originalId: "11111113", luckyId: "",
-          name: "Lensa", country: "Oromia", age: "21", gender: "Female",
+          name: "Lensa", country: "Ethiopia", age: "21", gender: "Female",
           coins: 0, diamonds: 0,
           vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
           avatar: "🌸", avatarData: "", avatarFile: "",
           followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [],
+          profileCompleted: true
         }
       },
       inbox: { [OWNER_ID]: {} },
@@ -777,6 +965,7 @@
           usr.followersIds = Array.isArray(usr.followersIds) ? usr.followersIds : [];
           usr.originalId = usr.originalId || usr.id;
           usr.luckyId = usr.luckyId || "";
+          if (usr.profileCompleted === undefined) usr.profileCompleted = true;
         });
         m.inbox = Object.assign({}, defSt.inbox, m.inbox || {});
         m.roomGiftsByUser = Object.assign({}, defSt.roomGiftsByUser, m.roomGiftsByUser || {});
@@ -817,6 +1006,212 @@
       }
       if (bought) return `<span class="uid-gold-purple-tag">ID:${uid}</span>`;
       return `<span class="uid-free-yellow">ID:${uid}</span>`;
+    }
+
+    /* LOGIN & PROFILE SETUP LOGIC */
+    let pendingAuthPayload = null;
+    let setupAvatarDataUrl = "";
+
+    function populateWorldCountrySelect() {
+      const sel = document.getElementById("setupCountrySel");
+      if (!sel) return;
+      sel.innerHTML = `<option value="">Select Country (All World Countries) *</option>` +
+        WORLD_COUNTRIES.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function setAuthAltMode(mode) {
+      const isPhone = mode === "phone";
+      document.getElementById("authModeEmailBtn").className = isPhone ? "btn btn-outline" : "btn btn-gold";
+      document.getElementById("authModePhoneBtn").className = isPhone ? "btn btn-gold" : "btn btn-outline";
+      document.getElementById("authEmailForm").style.display = isPhone ? "none" : "block";
+      document.getElementById("authPhoneForm").style.display = isPhone ? "block" : "none";
+      document.getElementById("authLoginErr").textContent = "";
+    }
+
+    function loginAsOwnerDirect() {
+      st.activeId = OWNER_ID;
+      if (st.users[OWNER_ID]) st.users[OWNER_ID].profileCompleted = true;
+      saveSt();
+      document.getElementById("authGateScreen").classList.remove("open");
+      syncAllUi();
+      renderPartyRooms();
+    }
+
+    function openGoogleAccountChooser() {
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b class="txt-ggb">G Continue with Google</b>
+          <button class="btn btn-gold" onclick="closeModal()">✕</button>
+        </div>
+        <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">
+          Enter your personal Gmail account and display name, then tap <b>Accept</b>:
+        </div>
+        <input id="googleUserGmailInp" type="email" class="inp" placeholder="Your Gmail account (e.g. yourname@gmail.com)" />
+        <input id="googleUserNameInp" type="text" class="inp" placeholder="Account display name (optional)" />
+        <div class="txt-ggb" style="font-size:11px;background:#0b1710;border:1px solid #eab308;padding:8px;border-radius:10px;margin-bottom:10px;">
+          By tapping <b>Accept</b>, you allow HABESHA PARTY to link this Google account and open profile setup.
+        </div>
+        <button type="button" class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;" onclick="acceptGoogleAccount()">Accept</button>
+      `);
+    }
+
+    function acceptGoogleAccount() {
+      const gmailVal = ((document.getElementById("googleUserGmailInp") && document.getElementById("googleUserGmailInp").value) || "").trim().toLowerCase();
+      const dispName = ((document.getElementById("googleUserNameInp") && document.getElementById("googleUserNameInp").value) || "").trim();
+      if (!gmailVal || !gmailVal.includes("@")) {
+        alert("Please enter your Gmail address first.");
+        return;
+      }
+      closeModal();
+      startAuthOrSetup({
+        provider: "Google",
+        contact: gmailVal,
+        suggestedName: dispName
+      });
+    }
+
+    function submitCredLogin() {
+      const phoneVisible = document.getElementById("authPhoneForm").style.display !== "none";
+      const errEl = document.getElementById("authLoginErr");
+
+      if (phoneVisible) {
+        const ph = (document.getElementById("loginPhoneInp").value || "").trim();
+        const pw = (document.getElementById("loginPhonePassInp").value || "").trim();
+        if (ph.length < 7 || pw.length < 6) {
+          errEl.textContent = "Enter a valid phone number and password (at least 6 characters).";
+          return;
+        }
+        errEl.textContent = "";
+        startAuthOrSetup({ provider: "Phone", contact: ph, suggestedName: "" });
+        return;
+      }
+
+      const em = (document.getElementById("loginEmailInp").value || "").trim().toLowerCase();
+      const pw = (document.getElementById("loginPassInp").value || "").trim();
+      if (!em || !em.includes("@") || pw.length < 6) {
+        errEl.textContent = "Enter a valid email/Gmail and password (at least 6 characters).";
+        return;
+      }
+      errEl.textContent = "";
+      startAuthOrSetup({ provider: "Email", contact: em, suggestedName: "" });
+    }
+
+    function findExistingUserByContact(contact) {
+      const target = String(contact || "").toLowerCase();
+      return Object.values(st.users).find(usr => String(usr.authContact || "").toLowerCase() === target) || null;
+    }
+
+    function startAuthOrSetup(payload) {
+      const existing = findExistingUserByContact(payload.contact);
+      if (existing && existing.profileCompleted) {
+        st.activeId = existing.id;
+        saveSt();
+        document.getElementById("authGateScreen").classList.remove("open");
+        syncAllUi();
+        renderPartyRooms();
+        return;
+      }
+
+      pendingAuthPayload = payload;
+      setupAvatarDataUrl = "";
+      document.getElementById("setupPhotoPreviewImg").src = "";
+      document.getElementById("setupPhotoPreviewImg").style.display = "none";
+      document.getElementById("setupPhotoFallback").style.display = "block";
+      document.getElementById("setupNameInp").value = payload.suggestedName || "";
+      document.getElementById("setupCountrySel").value = "";
+      document.getElementById("setupAgeInp").value = "";
+      document.getElementById("setupGenderSel").value = "";
+      document.getElementById("setupFormErr").textContent = "";
+
+      document.getElementById("loginStepBox").style.display = "none";
+      document.getElementById("profileSetupBox").style.display = "block";
+    }
+
+    function handleSetupPhotoPicked(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        setupAvatarDataUrl = e.target.result;
+        const img = document.getElementById("setupPhotoPreviewImg");
+        const fb = document.getElementById("setupPhotoFallback");
+        if (img) { img.src = setupAvatarDataUrl; img.style.display = "block"; }
+        if (fb) fb.style.display = "none";
+      };
+      r.readAsDataURL(f);
+    }
+
+    function submitNewUserProfileSetup() {
+      const nameVal = (document.getElementById("setupNameInp").value || "").trim();
+      const countryVal = (document.getElementById("setupCountrySel").value || "").trim();
+      const ageVal = (document.getElementById("setupAgeInp").value || "").trim();
+      const genderVal = (document.getElementById("setupGenderSel").value || "").trim();
+      const errEl = document.getElementById("setupFormErr");
+
+      if (!nameVal) {
+        errEl.textContent = "Name is required — you cannot enter without entering your name.";
+        return;
+      }
+      if (!countryVal) {
+        errEl.textContent = "Please select your country.";
+        return;
+      }
+      if (!ageVal || Number(ageVal) < 10) {
+        errEl.textContent = "Please enter a valid age.";
+        return;
+      }
+      if (!genderVal) {
+        errEl.textContent = "Please select gender.";
+        return;
+      }
+
+      errEl.textContent = "";
+      const nid = String(st.nextId++);
+      const newUsr = {
+        id: nid,
+        originalId: nid,
+        luckyId: "",
+        authProvider: (pendingAuthPayload && pendingAuthPayload.provider) || "Google",
+        authContact: (pendingAuthPayload && pendingAuthPayload.contact) || "",
+        name: nameVal,
+        country: countryVal,
+        age: ageVal,
+        gender: genderVal,
+        coins: 0,
+        diamonds: 0,
+        vipBought: 0,
+        svipBought: 0,
+        agencyLevel: 1,
+        hasBoughtId: false,
+        avatar: setupAvatarDataUrl ? "" : (genderVal === "Female" ? "🌸" : "😎"),
+        avatarData: setupAvatarDataUrl || "",
+        avatarFile: "",
+        followingIds: [],
+        followersIds: [],
+        joinedFamilyId: null,
+        myRoom: null,
+        recentRoomIds: [],
+        profileCompleted: true
+      };
+
+      st.users[nid] = newUsr;
+      st.activeId = nid;
+      pendingAuthPayload = null;
+      saveSt();
+
+      document.getElementById("authGateScreen").classList.remove("open");
+      syncAllUi();
+      renderPartyRooms();
+      switchTab("tab-party");
+      setPartyTopTab("party");
+    }
+
+    function signOutToLoginGate() {
+      document.getElementById("settingScreen").classList.remove("open");
+      document.getElementById("profileSetupBox").style.display = "none";
+      document.getElementById("loginStepBox").style.display = "block";
+      document.getElementById("authLoginErr").textContent = "";
+      document.getElementById("authGateScreen").classList.add("open");
     }
 
     function getRoomPeopleCount(r) {
@@ -876,6 +1271,7 @@
       }
     }
 
+    /* OTHER USER PROFILE MODAL (FOLLOW & CHAT) */
     function openOtherUserProfileModal(targetUid) {
       const target = findUserByAnyId(targetUid);
       if (!target) return;
@@ -968,6 +1364,7 @@
       openDmReplyModal(threadKey);
     }
 
+    /* BANNER */
     let activeBannerSlideIdx = 0;
     let stagedBannerSlides = [];
     let bannerTouchStartX = 0;
@@ -1193,6 +1590,7 @@
       setPartyTopTab("party");
     }
 
+    /* CREATE EVENT */
     let draftEventPhoto = "";
     function handleEventPhotoFile(ev) {
       const f = ev.target.files && ev.target.files[0];
@@ -1680,7 +2078,7 @@
       openSheet(`
         <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Edit Profile</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
         <input id="pNameInp" class="inp" value="${cur.name}" placeholder="Name" />
-        <input id="pCountryInp" class="inp" value="${cur.country || "Oromia"}" placeholder="Region / Country" />
+        <input id="pCountryInp" class="inp" value="${cur.country || "Ethiopia"}" placeholder="Region / Country" />
         <input id="pAgeInp" type="number" class="inp" value="${cur.age || "25"}" placeholder="Age" />
         <select id="pGenInp" class="inp">
           <option value="Male" ${cur.gender === "Male" ? "selected" : ""}>Male (Green ♂)</option>
@@ -2440,10 +2838,10 @@
       if (!targetUsr) {
         targetUsr = {
           id: targetId, originalId: targetId, luckyId: "",
-          name: "User " + targetId, country: "Oromia", age: "22", gender: "Male",
+          name: "User " + targetId, country: "Ethiopia", age: "22", gender: "Male",
           coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
           avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
+          joinedFamilyId: null, myRoom: null, recentRoomIds: [], profileCompleted: true
         };
         st.users[targetId] = targetUsr;
       }
@@ -2560,23 +2958,8 @@
           <span><b class="txt-ggb">${x.name}</b> ${uidPillHtml(x.id)}</span>
           <button class="btn btn-gold" onclick="st.activeId='${x.id}';saveSt();syncAllUi();closeModal();">Use</button>
         </div>`).join("")}
-        <input id="newAccInp" class="inp" placeholder="New user name..." />
-        <button class="btn btn-outline" style="width:100%;" onclick="createNewUser()">Create Next ID (${st.nextId})</button>
+        <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="closeModal();signOutToLoginGate();">+ New Google / Email / Phone Login</button>
       `);
-    }
-    function createNewUser() {
-      const nm = (document.getElementById("newAccInp").value || "").trim();
-      if (!nm) return;
-      const nid = String(st.nextId++);
-      st.users[nid] = {
-        id: nid, originalId: nid, luckyId: "",
-        name: nm, country: "Oromia", age: "20", gender: "Male",
-        coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
-        avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
-        joinedFamilyId: null, myRoom: null, recentRoomIds: []
-      };
-      st.activeId = nid;
-      saveSt(); syncAllUi(); closeModal();
     }
 
     function renderGames() {
@@ -2664,10 +3047,19 @@
     function openSheet(html) { document.getElementById("sheet").innerHTML = html; document.getElementById("modal").classList.add("open"); }
     function closeModal() { document.getElementById("modal").classList.remove("open"); }
 
+    populateWorldCountrySelect();
     renderPartyRooms();
     renderGames();
     syncAllUi();
+
+    (function initAuthGateOnFirstLoad() {
+      const cur = u();
+      if (!cur || !cur.profileCompleted || String(cur.id) !== String(OWNER_ID)) {
+        if (!cur || !cur.profileCompleted) {
+          document.getElementById("authGateScreen").classList.add("open");
+        }
+      }
+    })();
   </script>
 </body>
 </html>
-
