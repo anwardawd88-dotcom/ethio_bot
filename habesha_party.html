@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -15,8 +14,6 @@
       --gold-bright: #facc15;
       --gold-btn: linear-gradient(180deg, #fde047 0%, #eab308 55%, #15803d 100%);
       --gold-purple-badge: linear-gradient(135deg, #451a03 0%, #92400e 52%, #eab308 100%);
-      --ggb-decor: linear-gradient(135deg, #0b1710 0%, #193825 50%, #eab308 100%);
-      --ggb-bottom-bar: linear-gradient(90deg, #09130d 0%, #163322 50%, #09130d 100%);
       --ggb-card-bg: linear-gradient(135deg, #0b1710 0%, #193825 60%, #0d1c13 100%);
       --gpb-home-bg: linear-gradient(135deg, #0b1710 0%, #166534 65%, #eab308 100%);
       --green-game-card: linear-gradient(135deg, #0b1710 0%, #166534 60%, #14532d 100%);
@@ -29,24 +26,20 @@
       padding-bottom: 84px;
       overflow-x: hidden;
     }
-
     .txt-ggb { color: #fde047; font-weight: 900; }
-    .txt-on-ggb { color: #fef08a; font-weight: 900; }
     .txt-sub-ggb { color: #a7f3d0; font-weight: 800; }
-    .txt-gb { color: #fde047; font-weight: 850; }
     .room-readable-txt {
       color: #fde047; font-weight: 950; background: rgba(9, 19, 13, 0.9);
       border: 1.5px solid #eab308; border-radius: 8px; padding: 2px 6px; display: inline-block;
     }
-
-    .uid-gold-purple-tag, .special-id-badge {
+    .uid-gold-purple-tag {
       background: linear-gradient(135deg, #451a03 0%, #92400e 52%, #eab308 100%);
       color: #fef08a; border: 1.5px solid #facc15; padding: 2px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 950; box-shadow: 0 2px 8px rgba(69, 26, 3, 0.35); display: inline-block;
+      font-size: 11px; font-weight: 950; display: inline-block;
     }
     .uid-free-yellow { color: #fde047; font-size: 12px; font-weight: 950; display: inline-block; }
 
-    .page { display: none; width: 100%; min-height: calc(100vh - 84px); background: transparent; }
+    .page { display: none; width: 100%; min-height: calc(100vh - 84px); }
     .page.active { display: block; }
 
     .party-top-nav {
@@ -55,562 +48,189 @@
       background: linear-gradient(90deg, #0b1710 0%, #183624 50%, #0b1710 100%);
       border-bottom: 1.5px solid #eab308;
     }
-    .party-nav-tabs { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .party-nav-tabs { display: flex; align-items: center; gap: 14px; }
     .p-tab {
       background: none; border: none; color: #a7f3d0;
       font-size: 17px; font-weight: 900; cursor: pointer; padding: 4px 2px; position: relative;
     }
-    .p-tab.big-mp-tab { font-size: 19px; font-weight: 950; padding: 4px 4px; }
-    .p-tab.party-pill-tab { font-size: 18px; font-weight: 950; padding: 4px 6px; }
     .p-tab.active { color: #fde047; font-weight: 950; }
-    .p-tab.active::before { content: "● "; color: #fde047; font-size: 11px; }
     .p-tab.active::after {
-      content: ""; position: absolute; bottom: -4px; left: 24%; right: 24%; height: 3px;
+      content: ""; position: absolute; bottom: -4px; left: 20%; right: 20%; height: 3px;
       border-radius: 999px; background: #eab308;
     }
-
     .home-top-btn {
       background: var(--gpb-home-bg); border: 1.5px solid #eab308; color: #fde047;
-      width: 42px; height: 42px; border-radius: 999px; font-size: 20px;
+      width: 40px; height: 40px; border-radius: 999px; font-size: 19px;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .party-hero-banner {
-      position: relative; margin: 8px 12px 12px; border-radius: 16px; padding: 8px;
-      min-height: 124px; background: var(--ggb-card-bg); border: 1.5px solid #eab308;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); display: flex; align-items: center;
-      justify-content: center; overflow: hidden; touch-action: pan-y; user-select: none;
-    }
-    .banner-single-img { width: 100%; height: 116px; border-radius: 12px; object-fit: cover; display: block; pointer-events: none; }
-    .banner-clean-empty {
-      width: 100%; height: 108px; border-radius: 12px;
-      background: transparent; pointer-events: none;
-    }
-    .banner-optional-caption {
-      position: absolute; bottom: 14px; left: 16px; right: 16px;
-      background: rgba(9, 19, 13, 0.82); border: 1px solid #eab308; color: #fde047;
-      font-size: 12px; font-weight: 950; padding: 4px 10px; border-radius: 8px; text-align: center;
-      pointer-events: none;
+      position: relative; margin: 10px 12px; border-radius: 16px; padding: 12px;
+      min-height: 110px; background: var(--ggb-card-bg); border: 1.5px solid #eab308;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    .rank-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px 12px; background: transparent; }
+    .rank-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px 12px; }
     .rank-card {
-      border-radius: 14px; padding: 14px 7px; min-height: 108px; text-align: center; cursor: pointer;
+      border-radius: 14px; padding: 12px 7px; text-align: center; cursor: pointer;
       border: 1.5px solid #eab308; background: var(--soft-purple-card);
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    }
-    .rank-card-title { font-size: 12.5px; font-weight: 950; margin-bottom: 8px; }
-    .rank-avatars-row { display: flex; justify-content: center; gap: 5px; }
-    .r-av {
-      width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #eab308;
-      background: #0b1710; color: #fde047; display: flex; align-items: center; justify-content: center; font-size: 14px; overflow: hidden;
     }
 
-    .podium-stage {
-      background: var(--ggb-card-bg); border: 1.5px solid #eab308;
-      border-radius: 16px; padding: 14px 10px 16px; margin-bottom: 12px;
-    }
-    .pod-first-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
-    .pod-first-ring {
-      width: 86px; height: 86px; border-radius: 50%; padding: 3px;
-      background: linear-gradient(135deg, #fde047, #166534, #0b1710);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pod-first-inner {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1710; color: #fde047;
-      display: flex; align-items: center; justify-content: center; font-size: 36px; overflow: hidden;
-    }
-    .pod-two-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: center; }
-    .pod-sub-card { background: #0d1c13; border: 1.5px solid #eab308; border-radius: 12px; padding: 10px 6px; }
-    .pod-sub-ring {
-      width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; padding: 2.5px;
-      background: linear-gradient(135deg, #eab308, #166534, #0b1710);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pod-sub-inner {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1710; color: #fde047;
-      display: flex; align-items: center; justify-content: center; font-size: 26px; overflow: hidden;
-    }
-
-    .pop-new-row { display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; background: transparent; }
+    .pop-new-row { display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; }
     .pill-filter {
       padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 900;
       border: 1.5px solid #eab308; background: var(--soft-purple-card); color: #fde047; cursor: pointer;
     }
-    .pill-filter.active { background: var(--gold-btn); color: #0b1710; border-color: #fde047; }
+    .pill-filter.active { background: var(--gold-btn); color: #0b1710; }
 
-    .rooms-2-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 16px; background: transparent; }
+    .rooms-2-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 16px; }
     .room-tile {
       border-radius: 14px; overflow: hidden; background: var(--soft-purple-card);
-      border: 1.5px solid #eab308; position: relative; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      border: 1.5px solid #eab308; cursor: pointer;
     }
-    .room-tile-click { cursor: pointer; }
-    .room-tile-fullphoto {
-      height: 152px; width: 100%; background-size: cover; background-position: center;
-      background-color: #0d1c13; display: flex; align-items: center; justify-content: center;
-      font-size: 42px; color: #fde047;
+    .room-tile-thumb {
+      height: 120px; display: flex; align-items: center; justify-content: center;
+      font-size: 38px; background: #0d1c13;
     }
     .room-tile-footer {
       padding: 9px 10px; background: #0b1710; border-top: 1.5px solid #eab308;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .room-tile-name-only {
-      font-size: 12.5px; font-weight: 950; white-space: nowrap; overflow: hidden;
-      text-overflow: ellipsis; flex: 1; min-width: 0;
-    }
-    .room-mic-count { font-size: 11.5px; font-weight: 950; color: #a7f3d0; white-space: nowrap; flex-shrink: 0; }
-    .room-tile-manage-btn {
-      background: #193825; border: 1.5px solid #eab308; color: #fde047;
-      border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 950;
-      cursor: pointer; flex-shrink: 0;
-    }
 
-    .new-users-list { padding: 0 12px 16px; background: transparent; }
-    .new-user-row {
-      display: flex; align-items: center; justify-content: space-between;
+    .card-dark {
       background: var(--soft-purple-card); border: 1.5px solid #eab308;
-      border-radius: 14px; padding: 11px; margin-bottom: 8px; cursor: pointer;
+      border-radius: 14px; padding: 12px; margin: 10px 12px;
     }
-    .mine-wrap { padding: 8px 12px 18px; min-height: calc(100vh - 134px); background: transparent; }
-    .form-card {
-      background: var(--soft-purple-card); border: 1.5px solid #eab308;
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    }
-    .file-pick-box {
-      border: 1.5px dashed #eab308; border-radius: 12px;
-      padding: 10px; margin-bottom: 10px; background: #0b1710; color: #fde047;
-    }
-    .file-picked-info { font-size: 11.5px; margin-top: 6px; font-weight: 850; word-break: break-all; color: #a7f3d0; }
-
-    .big-plus-trigger {
-      width: 100%; min-height: 78px; border: 2px dashed #eab308; border-radius: 14px;
-      background: #0d1c13; color: #fde047; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 3px; cursor: pointer; margin-bottom: 8px;
-    }
-    .big-plus-sign { font-size: 34px; line-height: 1; font-weight: 950; color: #fde047; }
-
-    .circle-only-preview {
-      width: 104px; height: 104px; margin: 8px auto; border-radius: 50%;
-      border: 2px solid #eab308; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: #0d1c13;
-    }
-    .circle-only-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-    #tab-me.page.active {
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-height: calc(100vh - 84px); background: transparent;
-    }
-    .me-hero {
-      padding: 12px 14px 8px; background: var(--soft-purple-card);
-      margin: 8px 12px 6px; border-radius: 16px; border: 1.5px solid #eab308;
-    }
-    .me-prof-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .me-prof-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-    .me-ring-av {
-      width: 76px; height: 76px; border-radius: 50%; padding: 2.5px;
-      background: linear-gradient(135deg, #fde047, #166534, #0b1710); flex-shrink: 0;
-    }
-    .me-ring-inner {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1710; color: #fde047;
-      display: flex; align-items: center; justify-content: center; font-size: 32px; overflow: hidden;
-    }
-    .me-edit-arrow-btn {
-      background: #0b1710; border: 1.5px solid #eab308; color: #fde047;
-      border-radius: 999px; width: 40px; height: 40px; font-size: 19px;
-      font-weight: 950; cursor: pointer; flex-shrink: 0; transform: translateY(-3px);
-    }
-    .me-badges-line { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-    .gender-badge-red { background: #ef4444; color: #ffffff; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
-    .gender-badge-blue { background: #166534; color: #fde047; border: 1px solid #eab308; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
-
-    .vip-bought-badge, .svip-bought-badge, .vip-svip-gold-purple-pill {
-      background: linear-gradient(135deg, #193825 0%, #0b1710 55%, #eab308 100%);
-      color: #fde047; border: 1px solid #eab308; padding: 2px 9px;
-      border-radius: 999px; font-size: 11px; font-weight: 950; display: inline-block;
-    }
-    .fam-joined-badge { background: var(--gold-btn); color: #0b1710; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 950; }
-
-    .me-stats-4 {
-      display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;
-      padding: 8px 8px; margin: 0 12px 7px; background: var(--soft-purple-card);
-      border-radius: 14px; border: 1.5px solid #eab308;
-    }
-    .me-stat-num { font-size: 16px; font-weight: 950; }
-    .me-stat-lbl { font-size: 12px; font-weight: 800; margin-top: 2px; }
-    .me-wallet-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px 7px; background: transparent; }
-    .me-w-card {
-      background: var(--soft-purple-card); border: 1.5px solid #eab308;
-      border-radius: 14px; padding: 13px 12px; cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    }
-    .me-menu-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      padding: 0 12px 10px; flex: 1; align-content: stretch; background: transparent;
-    }
-    .me-tile-btn {
-      background: var(--soft-purple-card); border: 1.5px solid #eab308;
-      border-radius: 14px; padding: 13px 12px; text-align: left; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: center;
-      min-height: 66px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .store-screen, .medal-screen, .family-screen, .events-screen, .setting-screen {
-      display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60;
-      background: var(--soft-purple-bg); color: #fde047; overflow-y: auto; padding-bottom: 36px;
-    }
-    .store-screen.open { display: flex; flex-direction: column; }
-    .medal-screen.open, .family-screen.open, .events-screen.open, .setting-screen.open { display: block; }
-    .setting-screen { background: var(--soft-purple-bg); z-index: 65; }
-
-    .store-top-bar { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #eab308; background: var(--ggb-card-bg); }
-    .store-body { flex: 1; display: flex; overflow: hidden; background: transparent; }
-    .store-left-cats { width: 92px; background: #0b1710; overflow-y: auto; border-right: 1.5px solid #eab308; padding: 6px 0; }
-    .s-cat-item { padding: 9px 6px; text-align: center; cursor: pointer; position: relative; }
-    .s-cat-item.active { background: #193825; }
-    .s-cat-item.active::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 3.5px; background: #fde047; border-radius: 0 4px 4px 0; }
-    .s-cat-icon { width: 44px; height: 44px; margin: 0 auto 4px; border-radius: 50%; background: #0d1c13; border: 1.5px solid #eab308; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-    .s-cat-label { font-size: 10.5px; font-weight: 900; line-height: 1.15; }
-    .store-right-items { flex: 1; padding: 10px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; align-content: start; background: transparent; }
-    .s-item-card { background: var(--soft-purple-card); border: 1.5px solid #eab308; border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer; }
-    .s-item-card.selected { border-color: #fde047; background: #166534; }
-    .s-item-thumb { width: 100%; height: 76px; border-radius: 10px; margin: 8px 0; background: #0b1710; border: 1.5px solid #eab308; display: flex; align-items: center; justify-content: center; font-size: 24px; padding: 4px; }
-    .s-item-price { font-size: 12.5px; font-weight: 950; }
-    .store-bottom-bar { padding: 10px 14px 18px; background: #0b1710; border-top: 1.5px solid #eab308; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .pill-gold-outline { border: 1.5px solid #eab308; background: #0d1c13; color: #fde047; border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 900; cursor: pointer; }
-    .pill-gold-solid { border: none; background: var(--gold-btn); color: #0b1710; border-radius: 999px; padding: 9px 22px; font-size: 13.5px; font-weight: 950; cursor: pointer; }
-
-    .my-medal-box { margin: 10px 12px; padding: 12px; border-radius: 14px; background: var(--soft-purple-card); border: 1.5px solid #eab308; }
-    .medal-q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; justify-items: center; }
-    .medal-q-circle { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #eab308; background: #0b1710; display: flex; align-items: center; justify-content: center; color: #fde047; font-weight: 950; }
-    .medal-subtabs { display: flex; justify-content: space-around; margin: 12px 12px 10px; gap: 6px; }
-    .m-sub-btn { flex: 1; padding: 8px 6px; border-radius: 999px; border: 1.5px solid #eab308; background: var(--soft-purple-card); color: #fde047; font-size: 10.5px; font-weight: 900; cursor: pointer; }
-    .m-sub-btn.active { background: var(--gold-btn); color: #0b1710; border-color: #fde047; }
-    .medal-2-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px; }
-    .medal-card { background: var(--soft-purple-card); border: 1.5px solid #eab308; border-radius: 14px; padding: 14px 8px; text-align: center; position: relative; }
-
-    .set-row { padding: 15px 16px; border-bottom: 1.5px solid #eab308; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; font-weight: 800; color: #fde047; cursor: pointer; background: var(--soft-purple-card); }
-
-    .room-view {
-      display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55;
-      background: var(--soft-purple-bg); color: #fde047; background-size: cover;
-      background-position: center; flex-direction: column; justify-content: space-between;
-    }
-    .room-view.open { display: flex; }
-    .room-top-bar { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: transparent; }
-    .room-hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .room-sq-photo {
-      width: 56px; height: 56px; border-radius: 10px; border: 1.5px solid #eab308;
-      background: var(--soft-purple-card); color: #fde047; background-size: cover;
-      background-position: center; display: flex; align-items: center; justify-content: center;
-      font-size: 24px; flex-shrink: 0; overflow: hidden;
-    }
-    .room-hdr-name { font-size: 18px; font-weight: 950; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .room-hdr-id { font-size: 12px; font-weight: 900; margin-top: 2px; }
-    .room-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .room-live-count-badge {
-      font-size: 13px; font-weight: 950; color: #fde047; background: #0b1710;
-      border: 1.5px solid #eab308; border-radius: 999px; padding: 4px 9px; white-space: nowrap;
-    }
-    .room-hdr-ico-btn {
-      background: #0b1710; border: 1.5px solid #eab308; border-radius: 999px; color: #fde047;
-      width: 36px; height: 36px; font-size: 18px; font-weight: 950;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    .seats-8 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10px; row-gap: 18px; padding: 14px 14px; }
-    .seat-c { text-align: center; cursor: pointer; height: 98px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; }
-    .seat-ring { width: 54px; height: 54px; flex-shrink: 0; margin: 0 auto 4px; border-radius: 50%; padding: 2.5px; background: var(--gold-btn); }
-    .seat-in { width: 100%; height: 100%; border-radius: 50%; background: #0b1710; display: flex; align-items: center; justify-content: center; font-weight: 950; color: #fde047; font-size: 11px; overflow: hidden; }
-    .seat-name-txt { font-size: 10.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 78px; }
-    .seat-gift-under { font-size: 11px; font-weight: 950; margin-top: 2px; line-height: 1.1; white-space: nowrap; }
-
-    .rv-plain-feed { flex: 1; overflow-y: auto; padding: 6px 14px; font-size: 12.5px; font-weight: 800; background: none; border: none; border-radius: 0; }
-
-    .room-bottom-dock { display: flex; align-items: center; justify-content: space-around; gap: 10px; padding: 8px 14px 14px; background: transparent; }
-    .dock-icon-btn { flex: 1; height: 52px; border-radius: 14px; border: 1.5px solid #eab308; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .dock-msg-ico { background: #0b1710; color: #fde047; }
-    .dock-game-ico { background: #193825; color: #fde047; }
-    .dock-gift-ico { background: var(--gold-btn); color: #0b1710; }
-
-    .mini-bubble {
-      display: none; position: fixed; top: 84px; right: 16px; z-index: 70;
-      width: 72px; height: 72px; border-radius: 50%; border: 2px solid #eab308;
-      background: var(--soft-purple-card); color: #fde047;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); align-items: center;
-      justify-content: center; flex-direction: column; touch-action: none;
-      user-select: none; overflow: hidden;
-    }
-    .mini-bubble.open { display: flex; }
-    .mini-spin-ring {
-      position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #fde047;
-      animation: spinBubble 5s linear infinite; pointer-events: none;
-    }
-    @keyframes spinBubble { to { transform: rotate(360deg); } }
-
-    .full-top-hdr { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 950; color: #fde047; background: var(--ggb-card-bg); border-bottom: 1.5px solid #eab308; }
-    .back-chev { background: none; border: none; color: #fde047; font-size: 22px; font-weight: 950; cursor: pointer; }
-    .card-dark { background: var(--soft-purple-card); border: 1.5px solid #eab308; border-radius: 14px; padding: 12px; margin: 10px 12px; color: #fde047; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
-
-    .games-2-rows-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .game-mini {
-      background: var(--green-game-card); border: 1.5px solid #eab308; border-radius: 12px;
-      padding: 12px 8px; text-align: center; cursor: pointer; color: #fde047;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      background: var(--green-game-card); border: 1.5px solid #eab308;
+      border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer;
     }
-    .game-mini-title { font-size: 12px; font-weight: 950; color: #fde047; margin-top: 4px; }
 
     .btn { border: none; border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 950; cursor: pointer; }
     .btn-gold { background: var(--gold-btn); color: #0b1710; border: 1px solid #eab308; }
     .btn-outline { background: #0d1c13; color: #fde047; border: 1.5px solid #eab308; }
-    .btn-danger { background: #7f1d1d; color: #fef08a; border: 1.5px solid #eab308; }
-    .btn-vip-purple { background: var(--gold-purple-badge); color: #fef08a; border: 1px solid #facc15; }
-    .inp { width: 100%; border: 1.5px solid #eab308; border-radius: 10px; padding: 9px 11px; background: #0b1710; color: #fde047; font-weight: 700; margin-bottom: 8px; }
+    .inp {
+      width: 100%; border: 1.5px solid #eab308; border-radius: 10px;
+      padding: 9px 11px; background: #0b1710; color: #fde047; font-weight: 700; margin-bottom: 8px;
+    }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(9, 19, 13, 0.72); align-items: flex-end; justify-content: center; cursor: pointer; }
+    .room-view {
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55;
+      background: var(--soft-purple-bg); flex-direction: column; justify-content: space-between;
+    }
+    .room-view.open { display: flex; }
+    .seats-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+    .seat-c { text-align: center; cursor: pointer; }
+    .seat-ring {
+      width: 54px; height: 54px; margin: 0 auto 4px; border-radius: 50%;
+      padding: 2.5px; background: var(--gold-btn);
+    }
+    .seat-in {
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1710;
+      display: flex; align-items: center; justify-content: center; font-weight: 950; font-size: 12px;
+    }
+
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(9, 19, 13, 0.78); align-items: flex-end; justify-content: center;
+    }
     .modal.open { display: flex; }
-    .sheet { width: 100%; max-width: 520px; background: var(--ggb-card-bg); color: #fde047; border: 1.5px solid #eab308; border-bottom: none; border-radius: 20px 20px 0 0; padding: 15px; max-height: 85vh; overflow-y: auto; cursor: default; }
+    .sheet {
+      width: 100%; max-width: 520px; background: var(--ggb-card-bg);
+      border: 1.5px solid #eab308; border-bottom: none;
+      border-radius: 20px 20px 0 0; padding: 15px; max-height: 85vh; overflow-y: auto;
+    }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: var(--ggb-bottom-bar); border-top: 1.5px solid #eab308;
-      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.45); display: grid;
-      grid-template-columns: repeat(4, 1fr); padding: 8px 6px 12px;
-      min-height: 70px; align-items: center;
+      background: linear-gradient(90deg, #09130d 0%, #163322 50%, #09130d 100%);
+      border-top: 1.5px solid #eab308; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px; min-height: 70px;
     }
     .b-nav-btn {
-      background: none; border: none; color: #a7f3d0; display: flex;
-      flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; font-size: 13px; font-weight: 900; cursor: pointer; padding: 2px 4px;
+      background: none; border: none; color: #a7f3d0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 900; cursor: pointer;
     }
     .b-nav-btn.active { color: #fde047; font-weight: 950; }
-    .b-nav-btn span:first-child { font-size: 24px; line-height: 1.05; }
   </style>
 </head>
 <body>
-  <!-- 1. PARTY TAB -->
   <section id="tab-party" class="page active">
     <div class="party-top-nav">
       <div class="party-nav-tabs">
-        <button class="p-tab big-mp-tab" id="pTabMine" onclick="setPartyTopTab('mine')">Mine</button>
-        <button class="p-tab party-pill-tab active" id="pTabParty" onclick="setPartyTopTab('party')">Party</button>
-        <button class="p-tab" id="pTabEvents" onclick="openEventsScreen()">Events</button>
+        <button class="p-tab" id="pTabMine" onclick="setPartyTopTab('mine')">Mine</button>
+        <button class="p-tab active" id="pTabParty" onclick="setPartyTopTab('party')">Party</button>
       </div>
-      <button class="home-top-btn" onclick="openMyHomeRoomDirectly()" title="My Room">🏠</button>
+      <button class="home-top-btn" onclick="openCreateRoomModal()" title="Create Room">🏠</button>
     </div>
 
     <div id="partyMainView">
-      <div id="partyHeroBanner" class="party-hero-banner"></div>
+      <div class="party-hero-banner">
+        <div>
+          <div class="uid-gold-purple-tag" style="margin-bottom:4px;">HABESHA PARTY</div>
+          <div class="txt-ggb" style="font-size:16px;">Voice Party &amp; Live Rooms</div>
+          <div class="txt-sub-ggb" style="font-size:12px;">ID:11111111 • Owner Active</div>
+        </div>
+        <button class="btn btn-gold" onclick="openCreateRoomModal()">+ New Room</button>
+      </div>
 
       <div class="rank-3-grid">
-        <div class="rank-card" onclick="openRankPodiumModal(rotatingRankMode)">
-          <div class="rank-card-title txt-ggb" id="rotatingRankTitle">Gift Rank</div>
-          <div class="rank-avatars-row" id="partyTop3Avatars"></div>
-        </div>
-        <div class="rank-card" onclick="openFamilyScreen('CP Ranking')">
-          <div class="rank-card-title txt-ggb">CP Ranking</div>
-          <div class="rank-avatars-row"><div class="r-av">💖</div><div class="r-av">🌹</div></div>
-        </div>
-        <div class="rank-card" onclick="openFamilyScreen('Family')">
-          <div class="rank-card-title txt-ggb">Family</div>
-          <div class="rank-avatars-row"><div class="r-av">🏰</div><div class="r-av">⚡</div><div class="r-av">🔥</div></div>
-        </div>
+        <div class="rank-card" onclick="alert('Gift Rank')"><div class="txt-ggb" style="font-size:12px;">🎁 Gift Rank</div></div>
+        <div class="rank-card" onclick="alert('CP Rank')"><div class="txt-ggb" style="font-size:12px;">💖 CP Rank</div></div>
+        <div class="rank-card" onclick="alert('Family Rank')"><div class="txt-ggb" style="font-size:12px;">🏰 Family</div></div>
       </div>
 
       <div class="pop-new-row">
-        <button class="pill-filter active" id="pillPop" onclick="setRoomFilter('popular')">🔥 Popular</button>
-        <button class="pill-filter" id="pillNew" onclick="setRoomFilter('new')">New</button>
+        <button class="pill-filter active" id="pillPop" onclick="setFilter('popular')">🔥 Popular</button>
+        <button class="pill-filter" id="pillNew" onclick="setFilter('new')">New</button>
       </div>
 
-      <div id="partyRoomsGrid" class="rooms-2-grid"></div>
-      <div id="newUsersList" class="new-users-list" style="display:none;"></div>
+      <div id="roomsGrid" class="rooms-2-grid"></div>
     </div>
 
-    <div id="partyMineView" class="mine-wrap" style="display:none;"></div>
+    <div id="partyMineView" style="display:none;padding:12px;">
+      <div class="card-dark" style="margin:0;">
+        <div class="txt-ggb" style="font-size:15px;margin-bottom:8px;">🏠 Create Room</div>
+        <input id="mineRmName" class="inp" placeholder="Room Name" />
+        <input id="mineRmTopic" class="inp" placeholder="Topic" />
+        <button class="btn btn-gold" style="width:100%;" onclick="createRoomFromMine()">Create &amp; Open Room</button>
+      </div>
+    </div>
   </section>
 
-  <!-- 2. GAME TAB -->
   <section id="tab-game" class="page">
-    <div class="card-dark" style="display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div class="txt-ggb" style="font-size:15px;font-weight:950;">🎮 Game Center</div>
-        <div class="txt-ggb" style="font-size:11.5px;">Coins: <b id="gcCoinDisp">∞</b></div>
-      </div>
-      <button class="btn btn-gold" onclick="openCoinRechargeModal()">+ Recharge</button>
-    </div>
     <div class="card-dark">
-      <div class="txt-ggb" style="font-size:13.5px;font-weight:950;margin-bottom:8px;">All Games</div>
-      <div class="games-2-rows-grid" id="gamesGrid"></div>
+      <div class="txt-ggb" style="font-size:15px;margin-bottom:8px;">🎮 Mini Games</div>
+      <div class="games-grid" id="gamesBox"></div>
     </div>
   </section>
 
-  <!-- 3. MESSAGE TAB -->
   <section id="tab-message" class="page">
     <div class="card-dark">
-      <div class="txt-ggb" style="font-size:14.5px;font-weight:950;margin-bottom:8px;">💬 Messages <span id="msgUidBadge"></span></div>
-      <div id="dmList"></div>
+      <div class="txt-ggb" style="font-size:15px;margin-bottom:8px;">✉️ Messages</div>
+      <div class="txt-sub-ggb" style="font-size:12px;">System &amp; room notifications appear here.</div>
     </div>
   </section>
 
-  <!-- 4. ME TAB -->
   <section id="tab-me" class="page">
-    <div class="me-hero">
-      <div class="me-prof-row">
-        <div class="me-prof-left" onclick="openProfileEditModal()">
-          <div class="me-ring-av" id="meAvRingWrap">
-            <div class="me-ring-inner" id="meAvBox">👑</div>
-          </div>
-          <div style="min-width:0;">
-            <div id="meNameText" class="txt-ggb" style="font-size:20px;font-weight:950;">Anu</div>
-            <div id="meUidBadgeWrap" style="margin-top:3px;"><span id="meUidBadge" class="uid-gold-purple-tag">ID:11111111</span></div>
-            <div class="me-badges-line" id="meBadgesLine"></div>
-          </div>
-        </div>
-        <button class="me-edit-arrow-btn" onclick="openProfileEditModal()" title="Edit Profile">↗</button>
-      </div>
+    <div class="card-dark">
+      <div class="txt-ggb" style="font-size:18px;">Anu</div>
+      <div style="margin-top:4px;"><span class="uid-gold-purple-tag">ID:11111111</span></div>
+      <div class="txt-sub-ggb" style="font-size:12px;margin-top:8px;">Coins: ∞ Unlimited • Diamonds: 0</div>
     </div>
-
-    <div class="me-stats-4">
-      <div><div class="me-stat-num txt-ggb" id="meFollowNum">0</div><div class="me-stat-lbl txt-ggb">Follow</div></div>
-      <div><div class="me-stat-num txt-ggb" id="meFansNum">0</div><div class="me-stat-lbl txt-ggb">Fans</div></div>
-      <div><div class="me-stat-num txt-ggb" id="meWealthNum">0</div><div class="me-stat-lbl txt-ggb">Wealth</div></div>
-      <div><div class="me-stat-num txt-ggb" id="meCharmNum">0</div><div class="me-stat-lbl txt-ggb">Charm</div></div>
-    </div>
-
-    <div class="me-wallet-2">
-      <div class="me-w-card" onclick="openCoinRechargeModal()">
-        <div class="txt-sub-ggb" style="font-size:13px;">🪙 Coin</div>
-        <div class="txt-ggb" style="font-size:18px;font-weight:950;margin:3px 0;" id="meCoinVal">∞ Unlimited</div>
-        <div class="txt-sub-ggb" style="font-size:11.5px;">Recharge / Send ›</div>
-      </div>
-      <div class="me-w-card" onclick="openDiamondModal()">
-        <div class="txt-sub-ggb" style="font-size:13px;">💎 Diamond</div>
-        <div class="txt-ggb" style="font-size:18px;font-weight:950;margin:3px 0;" id="meDiaVal">0</div>
-        <div class="txt-sub-ggb" style="font-size:11.5px;">Withdraw / Exchange ›</div>
-      </div>
-    </div>
-
-    <div class="me-menu-grid" id="meMenuGrid"></div>
   </section>
 
-  <!-- STORE SCREEN -->
-  <div id="storeScreen" class="store-screen">
-    <div class="store-top-bar">
-      <button class="back-chev" onclick="closeStoreScreen()">‹</button>
-      <div class="txt-ggb" style="font-weight:950;">Store</div>
-      <div class="txt-ggb" style="font-size:11px;border:1.5px solid #eab308;padding:3px 9px;border-radius:999px;">Mine</div>
-    </div>
-    <div class="store-body">
-      <div class="store-left-cats" id="storeLeftCats"></div>
-      <div class="store-right-items" id="storeRightItems"></div>
-    </div>
-    <div class="store-bottom-bar">
-      <div class="txt-ggb" style="font-size:13.5px;font-weight:950;cursor:pointer;" onclick="openCoinRechargeModal()">
-        🪙 <span id="storeBalTxt">∞</span> ›
+  <div id="roomView" class="room-view">
+    <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #eab308;background:#0b1710;">
+      <div>
+        <div id="rvTitle" class="txt-ggb" style="font-size:17px;">Room</div>
+        <div id="rvSub" class="txt-sub-ggb" style="font-size:11px;">8 Seats</div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button class="pill-gold-outline" onclick="openStoreSendUserIdModal()">Send</button>
-        <button class="pill-gold-solid" onclick="buyStoreSelected('purchase')">purchase</button>
-      </div>
+      <button class="btn btn-outline" onclick="closeRoom()">✕ Exit</button>
     </div>
-  </div>
-
-  <!-- MEDAL OF HONOR SCREEN -->
-  <div id="medalScreen" class="medal-screen">
-    <div class="full-top-hdr">
-      <button class="back-chev" onclick="closeMedalScreen()">‹</button>
-      <div class="txt-ggb">Medal of Honor</div>
-      <span style="width:22px;"></span>
-    </div>
-    <div class="my-medal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div class="txt-ggb" style="font-size:14px;font-weight:950;">My medal</div>
-        <div class="txt-ggb" style="font-size:12px;">More ›</div>
-      </div>
-      <div class="txt-ggb" style="font-size:11.5px;margin-top:4px;">🏅 S x0 &nbsp; A x0 &nbsp; B x0 &nbsp; C x0</div>
-      <div class="medal-q-grid">
-        <div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div>
-        <div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div><div class="medal-q-circle">?</div>
-      </div>
-    </div>
-    <div class="medal-subtabs">
-      <button class="m-sub-btn active" id="mSubAch" onclick="setMedalTab('ach')">ACHIEVEMENT MEDAL</button>
-      <button class="m-sub-btn" id="mSubCust" onclick="setMedalTab('cust')">CUSTOMIZE MEDALS</button>
-      <button class="m-sub-btn" id="mSubEvt" onclick="setMedalTab('evt')">EVENT MEDAL</button>
-    </div>
-    <div class="medal-2-grid" id="medalCardsGrid"></div>
-  </div>
-
-  <!-- FAMILY / CP / RANKING SCREEN -->
-  <div id="familyScreen" class="family-screen">
-    <div class="full-top-hdr">
-      <button class="back-chev" onclick="closeFamilyScreen()">‹</button>
-      <div class="txt-ggb" id="famScreenTitle">Family</div>
-      <span style="width:22px;"></span>
-    </div>
-    <div id="famDynamicContent"></div>
-  </div>
-
-  <!-- PLATFORM EVENTS SCREEN -->
-  <div id="eventsScreen" class="events-screen">
-    <div class="full-top-hdr">
-      <button class="back-chev" onclick="closeEventsScreen()">‹</button>
-      <div class="txt-ggb">Events</div>
-      <span style="width:22px;"></span>
-    </div>
-    <div id="eventsListDynamic"></div>
-  </div>
-
-  <!-- SETTING SCREEN -->
-  <div id="settingScreen" class="setting-screen">
-    <div class="full-top-hdr">
-      <button class="back-chev" onclick="closeSettingScreen()">‹</button>
-      <div class="txt-ggb">Setting</div>
-      <span style="width:22px;"></span>
-    </div>
-    <div class="set-row" onclick="alert('Message notification enabled')"><span class="txt-ggb">Message notification</span><span>›</span></div>
-    <div class="set-row" onclick="openAccountModal()"><span class="txt-ggb">Bind / Switch account</span><span>›</span></div>
-    <div class="set-row" onclick="alert('Afaan Oromoo / Amharic / English')"><span class="txt-ggb">Language settings</span><span>›</span></div>
-    <div class="set-row" onclick="alert('HABESHA PARTY v1.0')"><span class="txt-ggb">About HABESHA PARTY</span><span>›</span></div>
-    <div class="set-row" onclick="alert('Feedback sent!')"><span class="txt-ggb">Feedback</span><span>›</span></div>
-    <div class="set-row" onclick="alert('Blacklist is empty')"><span class="txt-ggb">Blacklist</span><span>›</span></div>
-    <div class="set-row" onclick="alert('Privacy statement')"><span class="txt-ggb">Privacy statement</span><span>›</span></div>
-    <div class="set-row" style="justify-content:center;color:#f87171;" onclick="openAccountModal()">Sign out</div>
-  </div>
-
-  <!-- ROOM VIEW -->
-  <div id="roomView" class="room-view" onclick="handleRoomBackdropTap(event)">
-    <div class="room-top-bar">
-      <div class="room-hdr-left">
-        <div id="rvSqPhoto" class="room-sq-photo">🏠</div>
-        <div style="min-width:0;">
-          <div id="rvRoomName" class="room-hdr-name room-readable-txt">Room</div>
-          <div id="rvOwnerId" class="room-hdr-id" style="margin-top:3px;"></div>
-        </div>
-      </div>
-      <div class="room-top-actions">
-        <div id="rvPeopleCount" class="room-live-count-badge">🎙️ 0</div>
-        <button class="room-hdr-ico-btn" onclick="openRoomEditModal()" title="Room Setting">⚙️</button>
-        <button class="room-hdr-ico-btn" onclick="openRoomExitMenu()" title="Exit / Minimize">✕</button>
-      </div>
-    </div>
-
     <div class="seats-8" id="rvSeats"></div>
-    <div id="rvFeed" class="rv-plain-feed"></div>
-
-    <div class="room-bottom-dock">
-      <button class="dock-icon-btn dock-msg-ico" onclick="openRoomMessageModal()" title="Message">💬</button>
-      <button class="dock-icon-btn dock-game-ico" onclick="openRoomGameMenu()" title="Game">🎮</button>
-      <button class="dock-icon-btn dock-gift-ico" onclick="openGiftBoxModal()" title="Gift Box">🎁</button>
-    </div>
-  </div>
-
-  <div id="miniBubble" class="mini-bubble">
-    <div class="mini-spin-ring"></div>
-    <div id="miniBubbleIcon" style="font-size:24px;z-index:2;">🏠</div>
-    <div id="miniBubbleName" class="txt-ggb" style="font-size:8.5px;font-weight:950;max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;">Room</div>
+    <div id="rvLog" style="flex:1;overflow-y:auto;padding:8px 14px;font-size:12px;"></div>
   </div>
 
   <div id="modal" class="modal" onclick="closeModal()">
@@ -625,2049 +245,97 @@
   </nav>
 
   <script>
-    const KEY = "habesha_party_v36_direct_party_entry";
-    const OWNER_ID = "11111111";
-    const TELEBIRR_NO = "0989367438";
-    const FAMILY_CREATE_COST = 1000000000;
-    const LUCKY_ID_PRICE = 10000000;
-    const EVENT_DEPOSIT_COST = 10000000;
-    const MAX_BANNER_PHOTOS = 10;
-    const BANNER_CROP_W = 800;
-    const BANNER_CROP_H = 260;
-    const GIFT_PLATFORM_CUT = 0.30;
-
-    const popularLuckyIds = [
-      "22222222", "33333333", "44444444", "55555555",
-      "66666666", "77777777", "88888888", "99999999",
-      "12345678", "87654321", "11223344", "22334455",
-      "77889900", "20262026", "99887766", "55667788"
-    ];
-
-    const luckyIdItems = popularLuckyIds.map(idStr => ({
-      id: idStr, name: `ID ${idStr}`, price: LUCKY_ID_PRICE, label: "10M"
-    }));
-
-    const storeCats = [
-      { name: "Lucky account", icon: "🆔" },
-      { name: "Car", icon: "🏎️" },
-      { name: "Profile photo frame", icon: "🖼️" },
-      { name: "Ring", icon: "💍" },
-      { name: "Profile card background", icon: "🌄" },
-      { name: "Entrance Show", icon: "🦁" },
-      { name: "Bubble", icon: "💬" }
-    ];
-
-    const storeItemsByCat = {
-      "Lucky account": luckyIdItems,
-      "Car": [
-        { name: "Luxury Yacht", icon: "🛥️", price: 240000000, label: "240M" },
-        { name: "Cyber Hypercar", icon: "🏎️", price: 180000000, label: "180M" },
-        { name: "Formula Racer", icon: "🏁", price: 150000000, label: "150M" },
-        { name: "Neon Superbike", icon: "🏍️", price: 24000000, label: "24M" }
+    const STORE_KEY = "habesha_party_live_v1";
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+      filter: "popular",
+      rooms: [
+        { id: "r1", name: "Habesha Voice Lounge", topic: "Music & Chat", seats: Array(8).fill(null), log: ["Welcome to Habesha Voice Lounge!"] },
+        { id: "r2", name: "Addis Night Party", topic: "Comedy & Fun", seats: Array(8).fill(null), log: ["Welcome to Addis Night Party!"] }
       ],
-      "Profile photo frame": [
-        { name: "Royal Gold Frame", icon: "👑", price: 6000000, label: "6M" },
-        { name: "Ember Crown Frame", icon: "🔥", price: 3000000, label: "3M" }
-      ],
-      "Ring": [{ name: "Angel Wing Ring", icon: "👼", price: 15000000, label: "15M" }],
-      "Profile card background": [{ name: "Grand Stage BG", icon: "🎆", price: 20000000, label: "20M" }],
-      "Entrance Show": [{ name: "Roaring Lion Show", icon: "🦁", price: 85000000, label: "85M" }],
-      "Bubble": [{ name: "Gold Flame Bubble", icon: "💬", price: 4000000, label: "4M" }]
+      activeRoomId: null
     };
+    const games = ["Roulette", "Tiger vs Dragon", "Teen Patti", "Slots", "Crash", "Lucky Number"];
 
-    const giftBoxPrizes = [
-      { name: "Spark Coin", icon: "🪙", coins: 1000, label: "1K" },
-      { name: "Golden Rose", icon: "🌹", coins: 10000, label: "10K" },
-      { name: "Crown Gem", icon: "💎", coins: 100000, label: "100K" },
-      { name: "Royal Lion", icon: "🦁", coins: 1000000, label: "1M" },
-      { name: "Mega Star", icon: "🌟", coins: 10000000, label: "10M" },
-      { name: "Supreme 100M", icon: "👑", coins: 100000000, label: "100M" }
-    ];
-
-    const medalsData = [
-      { rank: "A", title: "Master of Activity" },
-      { rank: "B", title: "Star of Wealth" },
-      { rank: "B", title: "Star of Glamour" },
-      { rank: "B", title: "Star of Games" },
-      { rank: "C", title: "Star of Activity" },
-      { rank: "S", title: "Super Player" }
-    ];
-
-    const rechargePkgs = [
-      { coins: 100000, birr: 100 },
-      { coins: 1000000, birr: 1000 },
-      { coins: 10000000, birr: 10000 },
-      { coins: 100000000, birr: 100000 },
-      { coins: 1000000000, birr: 1000000 },
-      { coins: 5000000000, birr: 5000000 }
-    ];
-
-    const gamesList = [
-      "Golden Train","Greedy Cat","BallTrip","Zeus","CRASH","CRUSH RACE","World Cup","CrashCricket",
-      "PLINKO","Boss Fishing","Lucky Number","Teen Patti","Dragon vs Tiger","Gilded Spin","Fruit Ferris Wheel",
-      "Knife Master","Bullfight","Russian Roulette","SIC BO"
-    ];
-
-    const agencyLevelsData = [
-      { level: 1, title: "Agency Level 1", desc: "Up to 10 hosts • Base commission & room support" },
-      { level: 2, title: "Agency Level 2", desc: "Up to 25 hosts • Higher reward share & priority event slot" },
-      { level: 3, title: "Agency Level 3", desc: "Up to 50 hosts • Bonus coins & custom agency banner" },
-      { level: 4, title: "Agency Level 4", desc: "Up to 100 hosts • VIP boost & weekly top agency bonus" },
-      { level: 5, title: "Agency Level 5", desc: "Unlimited hosts • Maximum rewards, top badge & full perks" }
-    ];
-
-    const defSt = {
-      partyTop: "party",
-      roomFilter: "popular",
-      activeId: OWNER_ID,
-      nextId: 11111112,
-      customBanner: { slides: [] },
-      customEvents: [],
-      users: {
-        [OWNER_ID]: {
-          id: OWNER_ID, originalId: OWNER_ID, luckyId: "",
-          name: "Anu", country: "Oromia / Ethiopia", age: "25", gender: "Male",
-          coins: 999999999999, diamonds: 0,
-          vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: true,
-          avatar: "👑", avatarData: "", avatarFile: "",
-          followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
-        },
-        "11111112": {
-          id: "11111112", originalId: "11111112", luckyId: "",
-          name: "Gadaa", country: "Oromia", age: "23", gender: "Male",
-          coins: 0, diamonds: 0,
-          vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
-          avatar: "🦁", avatarData: "", avatarFile: "",
-          followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
-        },
-        "11111113": {
-          id: "11111113", originalId: "11111113", luckyId: "",
-          name: "Lensa", country: "Oromia", age: "21", gender: "Female",
-          coins: 0, diamonds: 0,
-          vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
-          avatar: "🌸", avatarData: "", avatarFile: "",
-          followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
-        }
-      },
-      inbox: { [OWNER_ID]: {} },
-      rooms: [],
-      families: [
-        { id: "fam1", name: "Gadaa Lion", photo: "", av: "🦁", maxMembers: 100, membersCount: 1, score: 0 },
-        { id: "fam2", name: "Oromia Crown", photo: "", av: "👑", maxMembers: 80, membersCount: 1, score: 0 }
-      ],
-      sentGiftsByUser: {},
-      receivedGiftsByUser: {},
-      curRoomId: null,
-      minimizedRoomId: null,
-      roomGiftsByUser: {}
-    };
-
-    let st = loadSt();
-    function loadSt() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        const p = raw ? JSON.parse(raw) : {};
-        const m = Object.assign({}, defSt, p);
-        m.users = Object.assign({}, defSt.users, m.users || {});
-        Object.values(m.users).forEach(usr => {
-          usr.followingIds = Array.isArray(usr.followingIds) ? usr.followingIds : [];
-          usr.followersIds = Array.isArray(usr.followersIds) ? usr.followersIds : [];
-          usr.originalId = usr.originalId || usr.id;
-          usr.luckyId = usr.luckyId || "";
-        });
-        m.inbox = Object.assign({}, defSt.inbox, m.inbox || {});
-        m.roomGiftsByUser = Object.assign({}, defSt.roomGiftsByUser, m.roomGiftsByUser || {});
-        m.sentGiftsByUser = Object.assign({}, defSt.sentGiftsByUser, m.sentGiftsByUser || {});
-        m.receivedGiftsByUser = Object.assign({}, defSt.receivedGiftsByUser, m.receivedGiftsByUser || {});
-        m.rooms = Array.isArray(p.rooms) ? p.rooms : [];
-        m.families = Array.isArray(p.families) && p.families.length ? p.families : defSt.families;
-        m.customEvents = Array.isArray(p.customEvents) ? p.customEvents : [];
-
-        const rawBanner = p.customBanner || {};
-        let slides = Array.isArray(rawBanner.slides) ? rawBanner.slides : [];
-        m.customBanner = { slides: slides.slice(0, MAX_BANNER_PHOTOS) };
-        return m;
-      } catch (e) { return JSON.parse(JSON.stringify(defSt)); }
+    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function switchTab(tabId) {
+      document.querySelectorAll(".b-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === tabId));
     }
-    function saveSt() {
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    function setPartyTopTab(t) {
+      document.getElementById("pTabMine").classList.toggle("active", t === "mine");
+      document.getElementById("pTabParty").classList.toggle("active", t === "party");
+      document.getElementById("partyMainView").style.display = t === "party" ? "block" : "none";
+      document.getElementById("partyMineView").style.display = t === "mine" ? "block" : "none";
     }
-    function findUserByAnyId(uid) {
-      const target = String(uid);
-      if (st.users[target]) return st.users[target];
-      return Object.values(st.users).find(x => String(x.id) === target || String(x.originalId) === target || String(x.luckyId) === target) || null;
-    }
-    function u() {
-      return findUserByAnyId(st.activeId) || Object.values(st.users)[0] || st.users[OWNER_ID];
-    }
-    function isDev() {
-      const cur = u();
-      return String(cur.id) === String(OWNER_ID) || String(cur.originalId) === String(OWNER_ID) || String(st.activeId) === String(OWNER_ID);
-    }
-    function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
-
-    function uidPillHtml(uid) {
-      const usr = findUserByAnyId(uid);
-      const bought = String(uid) === String(OWNER_ID) || (usr && usr.hasBoughtId);
-      if (usr && usr.luckyId && usr.originalId && String(usr.luckyId) !== String(usr.originalId)) {
-        return `<span class="uid-gold-purple-tag">ID:${usr.luckyId} / ${usr.originalId}</span>`;
-      }
-      if (bought) return `<span class="uid-gold-purple-tag">ID:${uid}</span>`;
-      return `<span class="uid-free-yellow">ID:${uid}</span>`;
-    }
-
-    function getRoomPeopleCount(r) {
-      if (!r) return 0;
-      r.activeUserIds = Array.isArray(r.activeUserIds) ? r.activeUserIds : [];
-      return r.activeUserIds.length;
-    }
-    function addUserToRoomCount(r, uid) {
-      if (!r) return;
-      r.activeUserIds = Array.isArray(r.activeUserIds) ? r.activeUserIds : [];
-      if (!r.activeUserIds.includes(uid)) r.activeUserIds.push(uid);
-    }
-    function removeUserFromRoomCount(r, uid) {
-      if (!r) return;
-      r.activeUserIds = Array.isArray(r.activeUserIds) ? r.activeUserIds : [];
-      r.activeUserIds = r.activeUserIds.filter(id => String(id) !== String(uid));
-    }
-
-    function formatCompactGift(n) {
-      n = Number(n || 0);
-      if (n < 1000) return String(n);
-      if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
-      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
-      return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
-    }
-    function shortN(n) {
-      n = Number(n || 0);
-      if (n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,"") + "B";
-      if (n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"") + "M";
-      if (n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"") + "K";
-      return String(n);
-    }
-
-    function getUserRoomGiftTotal(roomId, userId) {
-      return (st.roomGiftsByUser[roomId] && st.roomGiftsByUser[roomId][userId]) || 0;
-    }
-    function addUserRoomGift(roomId, userId, amt) {
-      st.roomGiftsByUser[roomId] = st.roomGiftsByUser[roomId] || {};
-      st.roomGiftsByUser[roomId][userId] = (st.roomGiftsByUser[roomId][userId] || 0) + amt;
-    }
-    function addSentGiftTotal(userId, amt) {
-      st.sentGiftsByUser[userId] = (st.sentGiftsByUser[userId] || 0) + amt;
-    }
-    function addReceivedGiftTotal(userId, amt) {
-      st.receivedGiftsByUser[userId] = (st.receivedGiftsByUser[userId] || 0) + amt;
-    }
-
-    function openMyHomeRoomDirectly() {
-      const cur = u();
-      if (cur.myRoom) {
-        const exists = st.rooms.find(r => String(r.id) === String(cur.myRoom.id));
-        if (!exists) st.rooms.unshift(cur.myRoom);
-        openRoom(cur.myRoom.id);
-      } else {
-        switchTab("tab-party");
-        setPartyTopTab("mine");
-      }
-    }
-
-    function openOtherUserProfileModal(targetUid) {
-      const target = findUserByAnyId(targetUid);
-      if (!target) return;
-      const cur = u();
-      if (String(target.id) === String(cur.id)) {
-        openProfileEditModal();
-        return;
-      }
-
-      cur.followingIds = Array.isArray(cur.followingIds) ? cur.followingIds : [];
-      const isFollowing = cur.followingIds.includes(String(target.id));
-      const tWealth = Number(st.sentGiftsByUser[target.id] || 0);
-      const tCharm = Number(st.receivedGiftsByUser[target.id] || 0);
-      const tFans = (target.followersIds || []).length;
-      const tFollow = (target.followingIds || []).length;
-
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <b class="txt-ggb">👤 User Profile</b>
-          <button class="btn btn-gold" onclick="closeModal()">✕</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;background:#0b1710;border:1.5px solid #eab308;border-radius:14px;padding:12px;margin-bottom:12px;">
-          <div style="width:64px;height:64px;border-radius:50%;border:2px solid #eab308;background:#0d1c13;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0;">
-            ${target.avatarData ? `<img src="${target.avatarData}" style="width:100%;height:100%;object-fit:cover;" />` : (target.avatar || "😎")}
-          </div>
-          <div style="min-width:0;flex:1;">
-            <div class="txt-ggb" style="font-size:17px;font-weight:950;">${target.name}</div>
-            <div style="margin-top:4px;">${uidPillHtml(target.id)}</div>
-            <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:4px;">${target.country || "Ethiopia"} • ${target.gender || "Male"} ${target.age || ""}</div>
-          </div>
-        </div>
-
-        <div class="me-stats-4" style="margin:0 0 12px;">
-          <div><div class="me-stat-num txt-ggb">${shortN(tFollow)}</div><div class="me-stat-lbl txt-ggb">Follow</div></div>
-          <div><div class="me-stat-num txt-ggb">${shortN(tFans)}</div><div class="me-stat-lbl txt-ggb">Fans</div></div>
-          <div><div class="me-stat-num txt-ggb">${shortN(tWealth)}</div><div class="me-stat-lbl txt-ggb">Wealth</div></div>
-          <div><div class="me-stat-num txt-ggb">${shortN(tCharm)}</div><div class="me-stat-lbl txt-ggb">Charm</div></div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <button class="btn ${isFollowing ? "btn-outline" : "btn-gold"}" style="padding:11px;font-size:13px;" onclick="toggleFollowUser('${target.id}')">
-            ${isFollowing ? "✓ Following (Unfollow)" : "+ Follow"}
-          </button>
-          <button class="btn btn-gold" style="padding:11px;font-size:13px;" onclick="openChatWithUser('${target.id}')">
-            💬 Chat
-          </button>
-        </div>
-      `);
-    }
-
-    function toggleFollowUser(targetUid) {
-      const cur = u();
-      const target = findUserByAnyId(targetUid);
-      if (!target || String(target.id) === String(cur.id)) return;
-
-      cur.followingIds = Array.isArray(cur.followingIds) ? cur.followingIds : [];
-      target.followersIds = Array.isArray(target.followersIds) ? target.followersIds : [];
-
-      const idx = cur.followingIds.indexOf(String(target.id));
-      if (idx >= 0) {
-        cur.followingIds.splice(idx, 1);
-        target.followersIds = target.followersIds.filter(x => String(x) !== String(cur.id));
-      } else {
-        cur.followingIds.push(String(target.id));
-        if (!target.followersIds.includes(String(cur.id))) target.followersIds.push(String(cur.id));
-      }
-
-      saveSt();
-      syncAllUi();
-      openOtherUserProfileModal(target.id);
-    }
-
-    function openChatWithUser(targetUid) {
-      const target = findUserByAnyId(targetUid);
-      if (!target) return;
-      const cur = u();
-      const threadKey = `Chat - ${target.name} (ID:${target.id})`;
-
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      if (!st.inbox[cur.id][threadKey].length) {
-        st.inbox[cur.id][threadKey].push({ from: "System", text: `Started chat with ${target.name} (ID:${target.id}).` });
-      }
-
-      saveSt();
-      closeModal();
-      document.getElementById("roomView").classList.remove("open");
-      switchTab("tab-message");
-      renderDm();
-      openDmReplyModal(threadKey);
-    }
-
-    let activeBannerSlideIdx = 0;
-    let stagedBannerSlides = [];
-    let bannerTouchStartX = 0;
-    let bannerTouchStartY = 0;
-    let bannerSwiped = false;
-
-    function cropImageToBannerSize(imgSrc, targetW, targetH, callback) {
-      const img = new Image();
-      img.onload = function() {
-        const srcW = img.naturalWidth || img.width || targetW;
-        const srcH = img.naturalHeight || img.height || targetH;
-        const targetRatio = targetW / targetH;
-        const srcRatio = srcW / srcH;
-
-        let sx = 0, sy = 0, sw = srcW, sh = srcH;
-        if (srcRatio > targetRatio) {
-          sw = srcH * targetRatio;
-          sx = (srcW - sw) / 2;
-        } else if (srcRatio < targetRatio) {
-          sh = srcW / targetRatio;
-          sy = (srcH - sh) / 2;
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = targetW;
-        canvas.height = targetH;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
-        callback(canvas.toDataURL("image/jpeg", 0.84));
-      };
-      img.onerror = function() {
-        callback(imgSrc);
-      };
-      img.src = imgSrc;
-    }
-
-    function applyCustomBannerUi() {
-      const bannerEl = document.getElementById("partyHeroBanner");
-      if (!bannerEl) return;
-      const slides = (st.customBanner && Array.isArray(st.customBanner.slides)) ? st.customBanner.slides : [];
-      if (!slides.length) {
-        bannerEl.innerHTML = `<div class="banner-clean-empty"></div>`;
-        return;
-      }
-      if (activeBannerSlideIdx >= slides.length) activeBannerSlideIdx = 0;
-      if (activeBannerSlideIdx < 0) activeBannerSlideIdx = slides.length - 1;
-      const curSlide = slides[activeBannerSlideIdx];
-      const capHtml = curSlide.text ? `<div class="banner-optional-caption">${curSlide.text}</div>` : "";
-      bannerEl.innerHTML = `<img src="${curSlide.photo}" class="banner-single-img" alt="Banner" />${capHtml}`;
-    }
-
-    function slideBannerBy(delta) {
-      const slides = (st.customBanner && Array.isArray(st.customBanner.slides)) ? st.customBanner.slides : [];
-      if (slides.length <= 1) return;
-      activeBannerSlideIdx = (activeBannerSlideIdx + delta + slides.length) % slides.length;
-      applyCustomBannerUi();
-    }
-
-    setInterval(() => {
-      slideBannerBy(1);
-    }, 10000);
-
-    (function bindBannerHorizontalSwipeOnly() {
-      const bannerEl = document.getElementById("partyHeroBanner");
-      if (!bannerEl) return;
-
-      bannerEl.addEventListener("touchstart", (e) => {
-        if (!e.touches || !e.touches.length) return;
-        bannerTouchStartX = e.touches[0].clientX;
-        bannerTouchStartY = e.touches[0].clientY;
-        bannerSwiped = false;
-      }, { passive: true });
-
-      bannerEl.addEventListener("touchmove", (e) => {
-        if (!e.touches || !e.touches.length || bannerSwiped) return;
-        const dx = e.touches[0].clientX - bannerTouchStartX;
-        const dy = e.touches[0].clientY - bannerTouchStartY;
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          bannerSwiped = true;
-          if (dx < 0) slideBannerBy(1);
-          else slideBannerBy(-1);
-        }
-      }, { passive: true });
-
-      bannerEl.addEventListener("touchend", () => {
-        bannerSwiped = false;
-      }, { passive: true });
-    })();
-
-    function triggerBannerPhotoPicker(allowMultiple) {
-      if (!isDev()) return;
-      const inp = allowMultiple
-        ? document.getElementById("bannerMultiFileInp")
-        : document.getElementById("bannerSingleFileInp");
-      if (inp) {
-        inp.value = "";
-        inp.click();
-      }
-    }
-
-    function renderBannerPickerState() {
-      if (!isDev()) return;
-      const infoEl = document.getElementById("banPickerInfo");
-      const previewEl = document.getElementById("banLiveBannerPreview");
-      const createdThumbs = document.getElementById("banCreatedThumbs");
-      const txtInp = document.getElementById("banOptionalTextInp");
-      const currentText = txtInp ? txtInp.value.trim() : "";
-
-      if (infoEl) {
-        infoEl.textContent = `Cropped Banner Photos: ${stagedBannerSlides.length} / ${MAX_BANNER_PHOTOS}`;
-      }
-      if (previewEl) {
-        if (stagedBannerSlides.length) {
-          const activePreview = stagedBannerSlides[stagedBannerSlides.length - 1];
-          const capText = currentText || activePreview.text || "";
-          previewEl.innerHTML = `
-            <div style="position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #fde047;">
-              <img src="${activePreview.photo}" style="width:100%;height:112px;object-fit:cover;display:block;" />
-              ${capText ? `<div class="banner-optional-caption" style="bottom:6px;left:8px;right:8px;">${capText}</div>` : ""}
-            </div>
-          `;
-        } else {
-          previewEl.innerHTML = `
-            <div style="height:96px;border:1.5px dashed #eab308;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#a7f3d0;font-size:12px;background:#0b1710;">
-              Pick up to ${MAX_BANNER_PHOTOS} photos (at once or one by one)
-            </div>
-          `;
-        }
-      }
-      if (createdThumbs) {
-        createdThumbs.innerHTML = stagedBannerSlides.map((sl, idx) => `
-          <div style="position:relative;width:68px;height:40px;border-radius:8px;overflow:hidden;border:1.5px solid #fde047;">
-            <img src="${sl.photo}" style="width:100%;height:100%;object-fit:cover;" />
-            <button type="button" onclick="removeStagedBannerSlide(${idx})" style="position:absolute;top:0;right:0;background:#dc2626;color:#fff;border:none;font-size:10px;padding:1px 4px;cursor:pointer;">✕</button>
-          </div>
-        `).join("");
-      }
-    }
-
-    function removeStagedBannerSlide(idx) {
-      if (!isDev()) return;
-      stagedBannerSlides.splice(idx, 1);
-      renderBannerPickerState();
-    }
-
-    function handleBannerPlusFiles(ev) {
-      if (!isDev()) return;
-      const inputEl = ev && ev.target;
-      const files = Array.from((inputEl && inputEl.files) || []);
-      if (!files.length) return;
-
-      const txtInp = document.getElementById("banOptionalTextInp");
-      const optText = txtInp ? txtInp.value.trim() : "";
-
-      files.forEach((file) => {
-        if (stagedBannerSlides.length >= MAX_BANNER_PHOTOS) return;
-        const reader = new FileReader();
-        reader.onload = function(loadEv) {
-          const rawDataUrl = loadEv && loadEv.target && loadEv.target.result;
-          if (!rawDataUrl) return;
-          cropImageToBannerSize(rawDataUrl, BANNER_CROP_W, BANNER_CROP_H, function(croppedUrl) {
-            if (stagedBannerSlides.length < MAX_BANNER_PHOTOS) {
-              stagedBannerSlides.push({ photo: croppedUrl, text: optText });
-              renderBannerPickerState();
-            }
-          });
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function openCreateBannerModal() {
-      if (!isDev()) {
-        alert("Only the platform owner can upload or edit banners.");
-        return;
-      }
-      stagedBannerSlides = JSON.parse(JSON.stringify((st.customBanner && st.customBanner.slides) || [])).slice(0, MAX_BANNER_PHOTOS);
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🖼️ Banner Photos (Up to 10)</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="bannerMultiFileInp" type="file" accept="image/*" multiple style="display:none;" onchange="handleBannerPlusFiles(event)" />
-        <input id="bannerSingleFileInp" type="file" accept="image/*" style="display:none;" onchange="handleBannerPlusFiles(event)" />
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <div class="big-plus-trigger" style="margin-bottom:0;min-height:70px;" onclick="triggerBannerPhotoPicker(true)">
-            <div class="big-plus-sign">+</div>
-            <div class="txt-ggb" style="font-size:11px;">Pick Up to 10 at Once</div>
-          </div>
-          <div class="big-plus-trigger" style="margin-bottom:0;min-height:70px;" onclick="triggerBannerPhotoPicker(false)">
-            <div class="big-plus-sign">+</div>
-            <div class="txt-ggb" style="font-size:11px;">Add One by One</div>
-          </div>
-        </div>
-
-        <div id="banLiveBannerPreview" style="margin-bottom:8px;"></div>
-        <input id="banOptionalTextInp" class="inp" placeholder="Optional banner text" oninput="renderBannerPickerState()" />
-        <div id="banPickerInfo" class="file-picked-info"></div>
-        <div id="banCreatedThumbs" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;"></div>
-        <button type="button" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px;" onclick="saveCreateBanner()">Submit</button>
-      `);
-      renderBannerPickerState();
-    }
-
-    function saveCreateBanner() {
-      if (!isDev()) return;
-      const txtInp = document.getElementById("banOptionalTextInp");
-      const optText = txtInp ? txtInp.value.trim() : "";
-
-      if (!stagedBannerSlides.length) {
-        alert("Please pick at least one photo.");
-        return;
-      }
-      const finalizedSlides = stagedBannerSlides.slice(0, MAX_BANNER_PHOTOS).map(sl => ({
-        photo: sl.photo,
-        text: optText || sl.text || ""
-      }));
-
-      activeBannerSlideIdx = 0;
-      st.customBanner = { slides: finalizedSlides };
-      saveSt();
-      applyCustomBannerUi();
-      closeModal();
-      switchTab("tab-party");
-      setPartyTopTab("party");
-    }
-
-    let draftEventPhoto = "";
-    function handleEventPhotoFile(ev) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => { draftEventPhoto = e.target.result; };
-      r.readAsDataURL(f);
-    }
-
-    function openCreateEventModal() {
-      draftEventPhoto = "";
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🎉 Create Event</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="txt-ggb" style="font-size:12px;background:#0d1c13;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;">
-          Deposit: <b>10,000,000 (10M) Coins</b> to Platform (ID:${OWNER_ID})
-        </div>
-        <input id="evTitleInp" class="inp" placeholder="Event Title (Text)" />
-        <textarea id="evTextInp" class="inp" rows="3" placeholder="Event Description / Text"></textarea>
-        <input id="evRoomNameInp" class="inp" placeholder="Event Room Name" />
-        <input id="evRoomIdInp" class="inp" placeholder="Event Room ID" />
-        <div class="file-pick-box">
-          <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Event Photo (Optional)</div>
-          <input type="file" accept="image/*" onchange="handleEventPhotoFile(event)" />
-        </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="saveCreateEventWithDeposit()">Deposit 10M Coins &amp; Create Event</button>
-      `);
-    }
-
-    function saveCreateEventWithDeposit() {
-      const title = (document.getElementById("evTitleInp").value || "").trim();
-      const text = (document.getElementById("evTextInp").value || "").trim();
-      const roomName = (document.getElementById("evRoomNameInp").value || "").trim() || (title ? `${title} Room` : "Event Room");
-      const rawRoomId = (document.getElementById("evRoomIdInp").value || "").trim();
-      const roomId = rawRoomId || ("evt_room_" + Date.now());
-
-      if (!title && !text && !draftEventPhoto) { alert("Please enter event text or select a photo."); return; }
-
-      const cur = u();
-      if (!isDev()) {
-        if ((cur.coins || 0) < EVENT_DEPOSIT_COST) { alert("You need 10,000,000 (10M) coins."); return; }
-        cur.coins -= EVENT_DEPOSIT_COST;
-        st.users[OWNER_ID].coins = (Number(st.users[OWNER_ID].coins) || 0) + EVENT_DEPOSIT_COST;
-      }
-
-      let targetRoom = st.rooms.find(r => String(r.id) === String(roomId));
-      if (!targetRoom) {
-        targetRoom = {
-          id: String(roomId), ownerId: cur.id, familyId: null, name: roomName,
-          topic: title || "Event", announcement: text || "", members: 8,
-          bg: draftEventPhoto || "", bgName: "", photo: draftEventPhoto || "", photoName: "",
-          gifts: 0, seats: Array(8).fill(null), activeUserIds: [], feed: []
-        };
-        st.rooms.unshift(targetRoom);
-      } else {
-        targetRoom.name = roomName;
-        if (text) targetRoom.announcement = text;
-        if (draftEventPhoto && !targetRoom.photo) targetRoom.photo = draftEventPhoto;
-      }
-
-      st.customEvents.unshift({
-        id: "ev_" + Date.now(), creatorName: cur.name, creatorId: cur.id,
-        title: title || "Special Event", text: text || "", roomName: targetRoom.name,
-        roomId: targetRoom.id, photo: draftEventPhoto || "", joinedUsers: []
-      });
-      saveSt(); syncAllUi(); closeModal();
-      alert(`10M coin deposit sent to ID:${OWNER_ID}! Event created.`);
-    }
-
-    function renderEventsScreenList() {
-      const box = document.getElementById("eventsListDynamic");
-      if (!box) return;
-      const list = st.customEvents || [];
-      if (!list.length) {
-        box.innerHTML = `<div class="card-dark"><div class="txt-ggb" style="font-size:12.5px;">No events yet.</div></div>`;
-        return;
-      }
-      const myName = u().name;
-      box.innerHTML = list.map((ev, idx) => {
-        const joined = Array.isArray(ev.joinedUsers) && ev.joinedUsers.includes(myName);
-        return `
-          <div class="card-dark">
-            ${ev.photo ? `<img src="${ev.photo}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px;" />` : ""}
-            <div class="txt-ggb" style="font-size:15px;font-weight:950;margin-bottom:4px;">🎉 ${ev.title}</div>
-            ${ev.text ? `<div class="txt-ggb" style="font-size:12.5px;margin-bottom:6px;">${ev.text}</div>` : ""}
-            <div class="txt-ggb" style="font-size:11.5px;margin-bottom:8px;">🏠 Room: <b>${ev.roomName}</b> • ID: <b>${ev.roomId}</b></div>
-            <button class="btn btn-gold" onclick="joinCreatedEvent(${idx})">${joined ? "Join Event (Entered)" : "Join Event"}</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function joinCreatedEvent(idx) {
-      const ev = st.customEvents[idx];
-      if (!ev) return;
-      ev.joinedUsers = ev.joinedUsers || [];
-      const myName = u().name;
-      if (!ev.joinedUsers.includes(myName)) ev.joinedUsers.push(myName);
-
-      let room = st.rooms.find(r => String(r.id) === String(ev.roomId));
-      if (!room) {
-        room = {
-          id: String(ev.roomId || ("evt_room_" + Date.now())), ownerId: ev.creatorId || OWNER_ID,
-          familyId: null, name: ev.roomName || "Event Room", topic: ev.title || "Event",
-          announcement: ev.text || "", members: 8, bg: ev.photo || "", bgName: "",
-          photo: ev.photo || "", photoName: "", gifts: 0, seats: Array(8).fill(null),
-          activeUserIds: [], feed: []
-        };
-        st.rooms.unshift(room);
-      }
-      saveSt();
-      document.getElementById("eventsScreen").classList.remove("open");
-      openRoom(room.id);
-    }
-
-    function openCustomerServiceModal() {
-      const cur = u();
-      const threadKey = `CS - ${cur.name} (ID:${cur.id})`;
-      const myMsgs = (st.inbox[cur.id] && st.inbox[cur.id][threadKey]) || [];
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🎧 Customer Service (To ID:${OWNER_ID})</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="max-height:175px;overflow-y:auto;background:#0b1710;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px;">
-          ${myMsgs.length ? myMsgs.map(m => `<div class="txt-ggb" style="margin-bottom:5px;"><b>${m.from}:</b> ${m.text}</div>`).join("") : `<div class="txt-ggb">Write your message to ID:${OWNER_ID} below.</div>`}
-        </div>
-        <div style="display:flex;gap:8px;">
-          <input id="csMsgInp" class="inp" style="margin-bottom:0;" placeholder="Write to ID:${OWNER_ID}..." />
-          <button class="btn btn-gold" onclick="sendCustomerServiceMsg()">Send</button>
-        </div>
-      `);
-    }
-
-    function sendCustomerServiceMsg() {
-      const inp = document.getElementById("csMsgInp");
-      const txt = (inp && inp.value || "").trim();
-      if (!txt) return;
-      const cur = u();
-      const threadKey = `CS - ${cur.name} (ID:${cur.id})`;
-
-      st.inbox[OWNER_ID] = st.inbox[OWNER_ID] || {};
-      st.inbox[OWNER_ID][threadKey] = st.inbox[OWNER_ID][threadKey] || [];
-      st.inbox[OWNER_ID][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
-
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      st.inbox[cur.id][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
-
-      saveSt(); renderDm(); openCustomerServiceModal();
-    }
-
-    function openAutoFeedbackModal() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🤖 Auto Feedback</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="txt-ggb" style="font-size:12px;margin-bottom:6px;">Ask any question — the platform replies automatically:</div>
-        <input id="fbAskInp" class="inp" placeholder="Ask about coin, gift, room, family, VIP, agency..." />
-        <button class="btn btn-gold" style="width:100%;margin-bottom:10px;" onclick="runAutoFeedbackReply()">Ask Platform</button>
-        <div id="fbAutoAnsBox" class="txt-ggb" style="background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:10px;font-size:12.5px;min-height:46px;">
-          Auto reply will appear here.
-        </div>
-      `);
-    }
-
-    function runAutoFeedbackReply() {
-      const q = (document.getElementById("fbAskInp").value || "").trim();
-      if (!q) return;
-      const ql = q.toLowerCase();
-      let ans = "Platform Auto Reply: Your question has been received.";
-      if (ql.includes("coin") || ql.includes("recharge") || ql.includes("telebirr")) {
-        ans = `Platform Auto Reply: Select a package to view Telebirr (${TELEBIRR_NO}) and upload payment screenshot.`;
-      } else if (ql.includes("gift") || ql.includes("seat")) {
-        ans = "Platform Auto Reply: Sit on a seat inside a room and tap the Gift Box icon to send gifts. Platform takes 30% cut, 70% goes to the recipient.";
-      } else if (ql.includes("family")) {
-        ans = "Platform Auto Reply: Joining a family is free, and creating a new family costs 1,000,000,000 coins.";
-      }
-      const box = document.getElementById("fbAutoAnsBox");
-      if (box) box.textContent = ans;
-    }
-
-    function getTopGiftSenders() {
-      const entries = Object.keys(st.sentGiftsByUser || {}).map(uid => {
-        const usr = findUserByAnyId(uid) || { id: uid, name: "User " + uid, avatar: "😎", avatarData: "" };
-        return {
-          uid: usr.id, name: usr.name, avatar: usr.avatar || "😎",
-          avatarData: usr.avatarData || "", total: Number(st.sentGiftsByUser[uid] || 0)
-        };
-      });
-      entries.sort((a, b) => b.total - a.total);
-      return entries;
-    }
-
-    function getTopRooms() {
-      return [...st.rooms].sort((a, b) => (b.gifts || 0) - (a.gifts || 0)).map((r, idx) => ({
-        uid: r.ownerId || OWNER_ID, name: r.name,
-        avatar: r.photo ? "" : (idx === 0 ? "🦁" : idx === 1 ? "👑" : "🔥"),
-        avatarData: r.photo || "", total: Number(r.gifts || 0)
-      }));
-    }
-
-    let rotatingRankMode = "gift";
-    function updateRotatingRankCard() {
-      const titleEl = document.getElementById("rotatingRankTitle");
-      const avBox = document.getElementById("partyTop3Avatars");
-      if (!titleEl || !avBox) return;
-      const isRoom = rotatingRankMode === "room";
-      titleEl.textContent = isRoom ? "Room Rank" : "Gift Rank";
-      const list = (isRoom ? getTopRooms() : getTopGiftSenders()).slice(0, 3);
-      avBox.innerHTML = list.map(p => `
-        <div class="r-av">${p.avatarData ? `<img src="${p.avatarData}" style="width:100%;height:100%;object-fit:cover;" />` : (p.avatar || "👑")}</div>
-      `).join("");
-    }
-
-    setInterval(() => {
-      rotatingRankMode = rotatingRankMode === "gift" ? "room" : "gift";
-      updateRotatingRankCard();
-    }, 5000);
-
-    function renderAvInner(p) {
-      if (p && p.avatarData) return `<img src="${p.avatarData}" style="width:100%;height:100%;object-fit:cover;" />`;
-      return (p && p.avatar) || "👑";
-    }
-
-    let activeModalRankTab = "gift";
-    function openRankPodiumModal(mode) {
-      activeModalRankTab = mode === "room" ? "room" : "gift";
-      renderRankPodiumModal();
-    }
-
-    function renderRankPodiumModal() {
-      const isRoom = activeModalRankTab === "room";
-      const list = isRoom ? getTopRooms() : getTopGiftSenders();
-      const p1 = list[0] || { name: "—", total: 0, avatar: "👑" };
-      const p2 = list[1] || { name: "—", total: 0, avatar: "🥈" };
-      const p3 = list[2] || { name: "—", total: 0, avatar: "🥉" };
-
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <div style="display:flex;gap:8px;">
-            <button class="btn ${!isRoom ? "btn-gold" : "btn-outline"}" onclick="activeModalRankTab='gift';renderRankPodiumModal();">Gift Rank</button>
-            <button class="btn ${isRoom ? "btn-gold" : "btn-outline"}" onclick="activeModalRankTab='room';renderRankPodiumModal();">Room Rank</button>
-          </div>
-          <button class="btn btn-gold" onclick="closeModal()">✕</button>
-        </div>
-        <div class="podium-stage">
-          <div class="pod-first-wrap">
-            <div class="txt-ggb" style="font-size:12px;font-weight:950;margin-bottom:4px;">👑 #1</div>
-            <div class="pod-first-ring"><div class="pod-first-inner">${renderAvInner(p1)}</div></div>
-            <div class="txt-ggb" style="font-size:15px;font-weight:950;margin-top:6px;">${p1.name}</div>
-            <div class="txt-ggb" style="font-size:13px;font-weight:950;">🪙 ${formatCompactGift(p1.total)}</div>
-          </div>
-          <div class="pod-two-row">
-            <div class="pod-sub-card">
-              <div class="txt-ggb" style="font-size:11px;font-weight:950;margin-bottom:4px;">#2</div>
-              <div class="pod-sub-ring"><div class="pod-sub-inner">${renderAvInner(p2)}</div></div>
-              <div class="txt-ggb" style="font-size:13px;font-weight:950;">${p2.name}</div>
-              <div class="txt-ggb" style="font-size:12px;font-weight:950;">🪙 ${formatCompactGift(p2.total)}</div>
-            </div>
-            <div class="pod-sub-card">
-              <div class="txt-ggb" style="font-size:11px;font-weight:950;margin-bottom:4px;">#3</div>
-              <div class="pod-sub-ring"><div class="pod-sub-inner">${renderAvInner(p3)}</div></div>
-              <div class="txt-ggb" style="font-size:13px;font-weight:950;">${p3.name}</div>
-              <div class="txt-ggb" style="font-size:12px;font-weight:950;">🪙 ${formatCompactGift(p3.total)}</div>
-            </div>
-          </div>
-        </div>
-      `);
-    }
-
-    function setPartyTopTab(tab) {
-      st.partyTop = tab; saveSt();
-      document.getElementById("pTabMine").classList.toggle("active", tab === "mine");
-      document.getElementById("pTabParty").classList.toggle("active", tab === "party");
-      document.getElementById("pTabEvents").classList.toggle("active", tab === "events");
-      if (tab === "mine") {
-        document.getElementById("partyMainView").style.display = "none";
-        document.getElementById("partyMineView").style.display = "block";
-        renderPartyMine();
-      } else {
-        document.getElementById("partyMainView").style.display = "block";
-        document.getElementById("partyMineView").style.display = "none";
-        renderPartyRooms();
-      }
-    }
-
-    let draftRoom = { name: "", topic: "", ann: "", seatsCount: 8, bg: "", bgName: "", photo: "", photoName: "" };
-    function snapshotCreateRoomInputs() {
-      const nEl = document.getElementById("rmNameInp");
-      const tEl = document.getElementById("rmTopicInp");
-      const aEl = document.getElementById("rmAnnInp");
-      const mEl = document.getElementById("rmMemInp");
-      if (nEl) draftRoom.name = nEl.value;
-      if (tEl) draftRoom.topic = tEl.value;
-      if (aEl) draftRoom.ann = aEl.value;
-      if (mEl) draftRoom.seatsCount = mEl.value;
-    }
-
-    function handleRoomFile(ev, kind) {
-      snapshotCreateRoomInputs();
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => {
-        if (kind === "bg") { draftRoom.bg = e.target.result; draftRoom.bgName = f.name; }
-        else { draftRoom.photo = e.target.result; draftRoom.photoName = f.name; }
-        renderPartyMine();
-      };
-      r.readAsDataURL(f);
-    }
-
-    function renderRoomPreviewCardHtml(rr, btnLabel) {
-      const peopleCnt = getRoomPeopleCount(rr);
-      return `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid #eab308;border-radius:12px;padding:10px;margin-bottom:10px;background:#0b1710;">
-          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-            <div style="width:58px;height:58px;border-radius:10px;border:1.5px solid #eab308;background:#0d1c13;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0;">
-              ${rr.photo ? `<img src="${rr.photo}" style="width:100%;height:100%;object-fit:cover;" />` : "🏠"}
-            </div>
-            <div style="min-width:0;flex:1;">
-              <div class="txt-ggb" style="font-size:15px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rr.name}</div>
-              <div class="txt-ggb" style="font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Topic: ${rr.topic || "—"}</div>
-              <div class="txt-ggb" style="font-size:12px;margin-top:2px;">🎙️ ${peopleCnt}</div>
-            </div>
-          </div>
-          <button class="btn btn-gold" style="flex-shrink:0;padding:10px 12px;" onclick="openRoom('${rr.id}')">${btnLabel}</button>
-        </div>
-      `;
-    }
-
-    function renderPartyMine() {
-      const cur = u();
-      const box = document.getElementById("partyMineView");
-      const recentIds = Array.isArray(cur.recentRoomIds) ? cur.recentRoomIds : [];
-      const recentRooms = recentIds.map(id => st.rooms.find(r => String(r.id) === String(id))).filter(Boolean);
-
-      const recentHtml = `
-        <div class="form-card">
-          <div class="txt-ggb" style="font-size:15px;font-weight:950;margin-bottom:8px;">🕒 Recent</div>
-          ${recentRooms.length ? recentRooms.map(rr => renderRoomPreviewCardHtml(rr, "Enter Room")).join("") : `<div class="txt-ggb" style="font-size:12px;">No recent rooms yet.</div>`}
-        </div>
-      `;
-
-      if (!cur.myRoom) {
-        box.innerHTML = `
-          <div class="form-card">
-            <div class="txt-ggb" style="font-size:15px;font-weight:950;margin-bottom:10px;">🏠 Create Room</div>
-            <input id="rmNameInp" class="inp" value="${draftRoom.name.replace(/"/g,"&quot;")}" oninput="snapshotCreateRoomInputs()" placeholder="Room Name" />
-            <input id="rmTopicInp" class="inp" value="${draftRoom.topic.replace(/"/g,"&quot;")}" oninput="snapshotCreateRoomInputs()" placeholder="Topic" />
-            <input id="rmAnnInp" class="inp" value="${draftRoom.ann.replace(/"/g,"&quot;")}" oninput="snapshotCreateRoomInputs()" placeholder="Announcement" />
-            <input id="rmMemInp" type="number" class="inp" value="${draftRoom.seatsCount || 8}" oninput="snapshotCreateRoomInputs()" placeholder="Seats Count" />
-            <div class="file-pick-box">
-              <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Room Background</div>
-              <input type="file" accept="image/*" onchange="handleRoomFile(event,'bg')" />
-              <div class="file-picked-info">${draftRoom.bgName ? "Selected: " + draftRoom.bgName : "No file selected yet"}</div>
-            </div>
-            <div class="file-pick-box">
-              <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Room Photo</div>
-              <input type="file" accept="image/*" onchange="handleRoomFile(event,'photo')" />
-              <div class="file-picked-info">${draftRoom.photoName ? "Selected: " + draftRoom.photoName : "No file selected yet"}</div>
-            </div>
-            <button class="btn btn-gold" style="width:100%;" onclick="submitCreateRoom()">Submit</button>
-          </div>
-          ${recentHtml}
-        `;
-        return;
-      }
-
-      const mr = st.rooms.find(x => String(x.id) === String(cur.myRoom.id)) || cur.myRoom;
-      box.innerHTML = `
-        <div class="form-card">
-          <div class="txt-ggb" style="font-size:15px;font-weight:950;margin-bottom:10px;">🏠 My Room</div>
-          ${renderRoomPreviewCardHtml(mr, "Enter Room")}
-        </div>
-        ${recentHtml}
-      `;
-    }
-
-    function submitCreateRoom() {
-      snapshotCreateRoomInputs();
-      const name = (draftRoom.name || "").trim();
-      if (!name) { alert("Please enter Room Name."); return; }
-      const newRoom = {
-        id: "my_" + u().id, ownerId: u().id, familyId: u().joinedFamilyId || null,
-        name, topic: (draftRoom.topic || "").trim(), announcement: (draftRoom.ann || "").trim(),
-        members: 8, bg: draftRoom.bg, bgName: draftRoom.bgName, photo: draftRoom.photo,
-        photoName: draftRoom.photoName, gifts: 0, seats: Array(8).fill(null),
-        activeUserIds: [], feed: []
-      };
-      u().myRoom = newRoom;
-      if (!st.rooms.some(x => String(x.id) === String(newRoom.id))) st.rooms.unshift(newRoom);
-      else st.rooms = st.rooms.map(x => String(x.id) === String(newRoom.id) ? newRoom : x);
-      draftRoom = { name: "", topic: "", ann: "", seatsCount: 8, bg: "", bgName: "", photo: "", photoName: "" };
-      saveSt(); renderPartyMine();
-    }
-
-    function setRoomFilter(f) {
-      st.roomFilter = f; saveSt();
+    function setFilter(f) {
+      state.filter = f; save();
       document.getElementById("pillPop").classList.toggle("active", f === "popular");
       document.getElementById("pillNew").classList.toggle("active", f === "new");
-      renderPartyRooms();
+      renderRooms();
     }
-
-    function openPartyRoomManageModal(roomId, ev) {
-      if (ev) ev.stopPropagation();
-      const r = st.rooms.find(x => String(x.id) === String(roomId));
-      if (!r) return;
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🏠 ${r.name}</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <button class="btn btn-gold" style="width:100%;margin-bottom:8px;" onclick="closeModal();st.curRoomId='${r.id}';openRoomEditModal();">Edit Room</button>
-        <button class="btn btn-danger" style="width:100%;" onclick="deletePartyRoomById('${r.id}')">Delete Room</button>
-      `);
-    }
-
-    function deletePartyRoomById(roomId) {
-      st.rooms = st.rooms.filter(x => String(x.id) !== String(roomId));
-      Object.values(st.users).forEach(usr => {
-        if (usr.myRoom && String(usr.myRoom.id) === String(roomId)) usr.myRoom = null;
-        if (Array.isArray(usr.recentRoomIds)) usr.recentRoomIds = usr.recentRoomIds.filter(id => String(id) !== String(roomId));
-      });
-      if (String(st.curRoomId) === String(roomId)) {
-        st.curRoomId = null; document.getElementById("roomView").classList.remove("open");
-      }
-      if (String(st.minimizedRoomId) === String(roomId)) {
-        st.minimizedRoomId = null; document.getElementById("miniBubble").classList.remove("open");
-      }
-      saveSt(); closeModal(); renderPartyRooms();
-    }
-
-    function renderPartyRooms() {
-      applyCustomBannerUi();
-      updateRotatingRankCard();
-      const grid = document.getElementById("partyRoomsGrid");
-      const newBox = document.getElementById("newUsersList");
-      if (st.roomFilter === "new") {
-        grid.style.display = "none";
-        newBox.style.display = "block";
-        newBox.innerHTML = Object.values(st.users).map(usr => `
-          <div class="new-user-row" onclick="openOtherUserProfileModal('${usr.id}')">
-            <div>
-              <b class="txt-ggb">${usr.name}</b> ${uidPillHtml(usr.id)}
-              <div class="txt-ggb" style="font-size:11px;margin-top:3px;">Tap to view profile • Follow &amp; Chat</div>
-            </div>
-            <span style="font-size:20px;">${usr.avatar || "😎"}</span>
+    function renderRooms() {
+      const list = state.filter === "new" ? [...state.rooms].reverse() : state.rooms;
+      document.getElementById("roomsGrid").innerHTML = list.map((r, idx) => {
+        const occupied = (r.seats || []).filter(Boolean).length;
+        return `<div class="room-tile" onclick="openRoom('${r.id}')">
+          <div class="room-tile-thumb">${idx % 2 === 0 ? "🔥" : "👑"}</div>
+          <div class="room-tile-footer">
+            <span class="txt-ggb" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</span>
+            <span class="txt-sub-ggb" style="font-size:11px;">🎙️ ${occupied}/8</span>
           </div>
-        `).join("");
-        return;
-      }
-
-      grid.style.display = "grid";
-      newBox.style.display = "none";
-      const viralSorted = [...st.rooms].sort((a, b) => (b.gifts || 0) - (a.gifts || 0));
-      grid.innerHTML = viralSorted.map((r, i) => {
-        const bgStyle = r.photo ? `background-image:url('${r.photo}');` : "";
-        const peopleCnt = getRoomPeopleCount(r);
-        return `
-          <div class="room-tile">
-            <div class="room-tile-click" onclick="openRoom('${r.id}')">
-              <div class="room-tile-fullphoto" style="${bgStyle}">${r.photo ? "" : (i % 2 === 0 ? "🔥" : "👑")}</div>
-            </div>
-            <div class="room-tile-footer">
-              <div class="room-tile-name-only txt-ggb room-tile-click" onclick="openRoom('${r.id}')">${r.name}</div>
-              <div class="room-mic-count">🎙️ ${peopleCnt}</div>
-              <button class="room-tile-manage-btn" onclick="openPartyRoomManageModal('${r.id}', event)">⋮</button>
-            </div>
-          </div>
-        `;
+        </div>`;
       }).join("");
     }
-
-    let draftProf = { avatarData: "", avatarFile: "" };
-    function handleProfAvatarFile(ev) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => {
-        draftProf.avatarData = e.target.result;
-        draftProf.avatarFile = f.name;
-        const avInfo = document.getElementById("avFilePicked");
-        if (avInfo) avInfo.textContent = "Selected: " + draftProf.avatarFile;
-        const img = document.getElementById("circlePreviewImg");
-        if (img) { img.src = draftProf.avatarData; img.style.display = "block"; }
-      };
-      r.readAsDataURL(f);
-    }
-
-    function openProfileEditModal() {
-      const cur = u();
-      draftProf = { avatarData: cur.avatarData || "", avatarFile: cur.avatarFile || "" };
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Edit Profile</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="pNameInp" class="inp" value="${cur.name}" placeholder="Name" />
-        <input id="pCountryInp" class="inp" value="${cur.country || "Oromia"}" placeholder="Region / Country" />
-        <input id="pAgeInp" type="number" class="inp" value="${cur.age || "25"}" placeholder="Age" />
-        <select id="pGenInp" class="inp">
-          <option value="Male" ${cur.gender === "Male" ? "selected" : ""}>Male (Green ♂)</option>
-          <option value="Female" ${cur.gender === "Female" ? "selected" : ""}>Female (Red ♀)</option>
-        </select>
-        <div class="file-pick-box">
-          <div style="font-size:11.5px;margin-bottom:6px;font-weight:800;">Profile Photo (Circular)</div>
-          <input type="file" accept="image/*" onchange="handleProfAvatarFile(event)" />
-          <div class="file-picked-info" id="avFilePicked">${draftProf.avatarFile ? "Selected: " + draftProf.avatarFile : "Choose file for circular avatar"}</div>
-          <div class="circle-only-preview">
-            <img id="circlePreviewImg" src="${draftProf.avatarData || ""}" style="display:${draftProf.avatarData ? "block" : "none"};" />
-          </div>
+    function openCreateRoomModal() {
+      document.getElementById("sheet").innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <b class="txt-ggb">Create Voice Room</b>
+          <button class="btn btn-gold" onclick="closeModal()">✕</button>
         </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="saveProfileFull()">Save</button>
-      `);
+        <input id="mRmName" class="inp" placeholder="Room Name" />
+        <input id="mRmTopic" class="inp" placeholder="Topic" />
+        <button class="btn btn-gold" style="width:100%;" onclick="addRoomFromSheet()">Create Room</button>`;
+      document.getElementById("modal").classList.add("open");
     }
-
-    function saveProfileFull() {
-      const cur = u();
-      const nm = (document.getElementById("pNameInp").value || "").trim();
-      const cn = (document.getElementById("pCountryInp").value || "").trim();
-      const ag = (document.getElementById("pAgeInp").value || "").trim();
-      if (nm) cur.name = nm;
-      if (cn) cur.country = cn;
-      if (ag) cur.age = ag;
-      cur.gender = document.getElementById("pGenInp").value;
-      if (draftProf.avatarData) { cur.avatarData = draftProf.avatarData; cur.avatarFile = draftProf.avatarFile; }
-      saveSt(); syncAllUi(); closeModal();
+    function addRoomFromSheet() {
+      const name = (document.getElementById("mRmName").value || "").trim();
+      const topic = (document.getElementById("mRmTopic").value || "").trim() || "Voice Party";
+      if (!name) return;
+      const r = { id: "r_" + Date.now(), name, topic, seats: Array(8).fill(null), log: [`Created room: ${name}`] };
+      state.rooms.unshift(r); save(); renderRooms(); closeModal(); openRoom(r.id);
     }
-
-    function handleRoomBackdropTap(ev) {
-      if (ev.target && ev.target.id === "roomView") minimizeRoom();
+    function createRoomFromMine() {
+      const name = (document.getElementById("mineRmName").value || "").trim();
+      const topic = (document.getElementById("mineRmTopic").value || "").trim() || "Voice Party";
+      if (!name) return;
+      const r = { id: "r_" + Date.now(), name, topic, seats: Array(8).fill(null), log: [`Created room: ${name}`] };
+      state.rooms.unshift(r); save(); renderRooms(); setPartyTopTab("party"); openRoom(r.id);
     }
-
     function openRoom(id) {
-      const r = st.rooms.find(x => String(x.id) === String(id));
+      const r = state.rooms.find(x => x.id === id);
       if (!r) return;
-      st.curRoomId = r.id;
-      st.minimizedRoomId = null;
-      document.getElementById("miniBubble").classList.remove("open");
-
-      const cur = u();
-      addUserToRoomCount(r, cur.id);
-
-      cur.recentRoomIds = Array.isArray(cur.recentRoomIds) ? cur.recentRoomIds : [];
-      cur.recentRoomIds = [r.id, ...cur.recentRoomIds.filter(x => String(x) !== String(r.id))].slice(0, 10);
-      saveSt(); renderPartyRooms();
-
-      const rv = document.getElementById("roomView");
-      rv.style.backgroundImage = r.bg ? `url('${r.bg}')` : "";
-
-      const sq = document.getElementById("rvSqPhoto");
-      if (r.photo) { sq.style.backgroundImage = `url('${r.photo}')`; sq.textContent = ""; }
-      else { sq.style.backgroundImage = ""; sq.textContent = "🏠"; }
-
-      document.getElementById("rvRoomName").textContent = r.name;
-      const ownerUidVal = r.ownerId !== undefined ? r.ownerId : OWNER_ID;
-      document.getElementById("rvOwnerId").innerHTML = `<span style="cursor:pointer;" onclick="event.stopPropagation();openOtherUserProfileModal('${ownerUidVal}')">${uidPillHtml(ownerUidVal)}</span>`;
-      document.getElementById("rvPeopleCount").textContent = "🎙️ " + getRoomPeopleCount(r);
-
-      const eightSeats = (r.seats || []).slice(0, 8);
-      while (eightSeats.length < 8) eightSeats.push(null);
-      r.seats = eightSeats;
-
-      document.getElementById("rvSeats").innerHTML = eightSeats.map((s, i) => {
-        const seatUsr = s ? Object.values(st.users).find(usr => usr.name === s) : null;
-        const seatGiftAmt = seatUsr ? formatCompactGift(getUserRoomGiftTotal(r.id, seatUsr.id)) : "";
-        const avHtml = seatUsr
-          ? (seatUsr.avatarData ? `<img src="${seatUsr.avatarData}" style="width:100%;height:100%;object-fit:cover;" />` : (seatUsr.avatar || "😎"))
-          : (i + 1);
-        return `
-          <div class="seat-c" onclick="handleSeatTap(${i})">
-            <div class="seat-ring"><div class="seat-in">${avHtml}</div></div>
-            <div class="seat-name-txt room-readable-txt">${s || "Seat " + (i+1)}</div>
-            ${s ? `<div class="seat-gift-under room-readable-txt">💎 ${seatGiftAmt}</div>` : ""}
-          </div>
-        `;
-      }).join("");
-
-      const creatorUsr = findUserByAnyId(ownerUidVal) || cur;
-      const createdByLine = `<div style="margin-bottom:4px;"><span class="room-readable-txt">This party is created by ${creatorUsr.name}</span></div>`;
-      const customAnnLine = r.announcement ? `<div style="margin-bottom:4px;"><span class="room-readable-txt">${r.announcement}</span></div>` : "";
-      document.getElementById("rvFeed").innerHTML = createdByLine + customAnnLine + (r.feed || []).map(m => `<div style="margin-bottom:4px;"><span class="room-readable-txt">${m}</span></div>`).join("");
-      rv.classList.add("open");
+      state.activeRoomId = id; save();
+      document.getElementById("rvTitle").textContent = r.name;
+      document.getElementById("rvSub").textContent = `${r.topic} • 8 Seats`;
+      document.getElementById("rvSeats").innerHTML = r.seats.map((s, i) => `
+        <div class="seat-c" onclick="toggleSeat(${i})">
+          <div class="seat-ring"><div class="seat-in">${s ? "🎙️" : (i + 1)}</div></div>
+          <div class="room-readable-txt" style="font-size:10.5px;">${s || ("Seat " + (i + 1))}</div>
+        </div>`).join("");
+      document.getElementById("rvLog").innerHTML = (r.log || []).map(m => `<div style="margin-bottom:4px;"><span class="room-readable-txt">${m}</span></div>`).join("");
+      document.getElementById("roomView").classList.add("open");
     }
-
-    function handleSeatTap(i) {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
+    function toggleSeat(i) {
+      const r = state.rooms.find(x => x.id === state.activeRoomId);
       if (!r) return;
-      const seatOccupantName = r.seats[i];
-      const myName = u().name;
-
-      if (seatOccupantName && seatOccupantName !== myName) {
-        const otherUsr = Object.values(st.users).find(usr => usr.name === seatOccupantName);
-        if (otherUsr) {
-          openOtherUserProfileModal(otherUsr.id);
-          return;
-        }
-      }
-
-      if (r.seats[i] === myName) r.seats[i] = null;
-      else {
-        for (let k = 0; k < r.seats.length; k++) { if (r.seats[k] === myName) r.seats[k] = null; }
-        r.seats[i] = myName;
-      }
-      saveSt(); openRoom(r.id);
+      r.seats[i] = r.seats[i] === "Anu" ? null : "Anu";
+      r.log.push(r.seats[i] ? `Anu sat on Seat ${i + 1}` : `Anu left Seat ${i + 1}`);
+      save(); openRoom(r.id); renderRooms();
     }
-
-    function openRoomMessageModal() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">💬 Room Message</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="max-height:170px;overflow-y:auto;background:#0b1710;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px;">
-          ${(r.feed || []).length ? (r.feed || []).map(m => `<div class="txt-ggb" style="margin-bottom:4px;">${m}</div>`).join("") : `<div class="txt-ggb">No messages yet.</div>`}
-        </div>
-        <div style="display:flex;gap:8px;">
-          <input id="sheetRoomMsgInp" class="inp" style="margin-bottom:0;" placeholder="Type message..." />
-          <button class="btn btn-gold" onclick="sendSheetRoomMsg()">Send</button>
-        </div>
-      `);
-    }
-    function sendSheetRoomMsg() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      const inp = document.getElementById("sheetRoomMsgInp");
-      if (!r || !inp || !inp.value.trim()) return;
-      r.feed = r.feed || [];
-      r.feed.push(`<b>${u().name}:</b> ${inp.value.trim()}`);
-      saveSt(); closeModal(); openRoom(r.id);
-    }
-
-    let editRoomDraft = { bg: "", bgName: "", photo: "", photoName: "" };
-    function handleEditRoomFile(ev, kind) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => {
-        if (kind === "bg") { editRoomDraft.bg = e.target.result; editRoomDraft.bgName = f.name; }
-        else { editRoomDraft.photo = e.target.result; editRoomDraft.photoName = f.name; }
-        const bInfo = document.getElementById("edBgPicked");
-        const pInfo = document.getElementById("edPhPicked");
-        if (bInfo && editRoomDraft.bgName) bInfo.textContent = "Selected: " + editRoomDraft.bgName;
-        if (pInfo && editRoomDraft.photoName) pInfo.textContent = "Selected: " + editRoomDraft.photoName;
-      };
-      r.readAsDataURL(f);
-    }
-
-    function openRoomEditModal() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      editRoomDraft = { bg: r.bg || "", bgName: r.bgName || "", photo: r.photo || "", photoName: r.photoName || "" };
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">⚙️ Room Setting</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="editRmName" class="inp" value="${r.name}" placeholder="Room Name" />
-        <input id="editRmTopic" class="inp" value="${r.topic || ""}" placeholder="Topic" />
-        <input id="editRmAnn" class="inp" value="${r.announcement || ""}" placeholder="Announcement" />
-        <div class="file-pick-box">
-          <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Room Background</div>
-          <input type="file" accept="image/*" onchange="handleEditRoomFile(event,'bg')" />
-          <div class="file-picked-info" id="edBgPicked">${editRoomDraft.bgName ? "Selected: " + editRoomDraft.bgName : "No background selected"}</div>
-        </div>
-        <div class="file-pick-box">
-          <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Room Photo</div>
-          <input type="file" accept="image/*" onchange="handleEditRoomFile(event,'photo')" />
-          <div class="file-picked-info" id="edPhPicked">${editRoomDraft.photoName ? "Selected: " + editRoomDraft.photoName : "No photo selected"}</div>
-        </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="saveRoomEdit()">Save Room</button>
-      `);
-    }
-    function saveRoomEdit() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      const nm = (document.getElementById("editRmName").value || "").trim();
-      if (nm) r.name = nm;
-      r.topic = (document.getElementById("editRmTopic").value || "").trim();
-      r.announcement = (document.getElementById("editRmAnn").value || "").trim();
-      r.bg = editRoomDraft.bg; r.bgName = editRoomDraft.bgName;
-      r.photo = editRoomDraft.photo; r.photoName = editRoomDraft.photoName;
-      if (u().myRoom && String(u().myRoom.id) === String(r.id)) {
-        u().myRoom = Object.assign({}, u().myRoom, { name: r.name, topic: r.topic, announcement: r.announcement, bg: r.bg, bgName: r.bgName, photo: r.photo, photoName: r.photoName });
-      }
-      saveSt(); closeModal(); renderPartyRooms();
-      if (document.getElementById("roomView").classList.contains("open")) openRoom(r.id);
-    }
-
-    function openRoomExitMenu() {
-      openSheet(`
-        <div class="txt-ggb" style="text-align:center;font-weight:950;margin-bottom:12px;">Room Options</div>
-        <button class="btn btn-gold" style="width:100%;margin-bottom:8px;" onclick="closeModal();minimizeRoom();">Minimize</button>
-        <button class="btn btn-outline" style="width:100%;" onclick="closeModal();exitRoomCompletely();">Exit Room</button>
-      `);
-    }
-
-    function minimizeRoom() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      st.minimizedRoomId = r.id; saveSt();
-      document.getElementById("roomView").classList.remove("open");
-      const b = document.getElementById("miniBubble");
-      const iconEl = document.getElementById("miniBubbleIcon");
-      if (r.photo) {
-        b.style.backgroundImage = `url('${r.photo}')`; b.style.backgroundSize = "cover";
-        b.style.backgroundPosition = "center"; iconEl.textContent = "";
-      } else { b.style.backgroundImage = ""; iconEl.textContent = "🏠"; }
-      document.getElementById("miniBubbleName").textContent = r.name;
-      b.classList.add("open");
-    }
-
-    function exitRoomCompletely() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (r) {
-        removeUserFromRoomCount(r, u().id);
-        if (Array.isArray(r.seats)) {
-          for (let i = 0; i < r.seats.length; i++) { if (r.seats[i] === u().name) r.seats[i] = null; }
-        }
-      }
-      st.curRoomId = null; st.minimizedRoomId = null; saveSt();
-      document.getElementById("miniBubble").classList.remove("open");
-      document.getElementById("roomView").classList.remove("open");
-      renderPartyRooms();
-    }
-
-    (function initBubbleDrag() {
-      const b = document.getElementById("miniBubble");
-      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-      b.addEventListener("pointerdown", e => {
-        dragging = true; moved = false;
-        const rect = b.getBoundingClientRect();
-        startX = e.clientX; startY = e.clientY; origLeft = rect.left; origTop = rect.top;
-        b.setPointerCapture(e.pointerId);
-      });
-      b.addEventListener("pointermove", e => {
-        if (!dragging) return;
-        const dx = e.clientX - startX, dy = e.clientY - startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-        const maxX = window.innerWidth - b.offsetWidth - 6;
-        const maxY = window.innerHeight - b.offsetHeight - 6;
-        b.style.left = Math.max(6, Math.min(maxX, origLeft + dx)) + "px";
-        b.style.top = Math.max(6, Math.min(maxY, origTop + dy)) + "px";
-        b.style.right = "auto";
-      });
-      b.addEventListener("pointerup", () => {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved && st.minimizedRoomId) openRoom(st.minimizedRoomId);
-      });
-    })();
-
-    function openRoomGameMenu() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🎮 Room Games</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="games-2-rows-grid">
-          ${gamesList.slice(0, 8).map(g => `<div class="game-mini" onclick="closeModal();playMini('${g}')"><div style="font-size:18px;">🎲</div><div class="game-mini-title">${g}</div></div>`).join("")}
-        </div>
-      `);
-    }
-
-    let selectedGiftTarget = null;
-    function openGiftBoxModal() {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      const seatedNames = (r.seats || []).filter(Boolean);
-      const myName = u().name;
-      if (!seatedNames.includes(myName)) { alert("Please sit on a seat first before sending gifts."); return; }
-
-      const targetsList = [myName, ...seatedNames.filter(n => n !== myName)];
-      if (!selectedGiftTarget || (selectedGiftTarget !== "ALL" && !targetsList.includes(selectedGiftTarget))) {
-        selectedGiftTarget = myName;
-      }
-
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b class="txt-ggb">🎁 Gift Box (30% Platform Cut)</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="txt-sub-ggb" style="font-size:11px;margin-bottom:6px;">Recipient receives 70% • Platform takes 30%</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-          ${targetsList.map(name => `
-            <button class="btn ${selectedGiftTarget === name ? "btn-gold" : "btn-outline"}" onclick="pickGiftTarget('${name.replace(/'/g,"")}')">${name === myName ? name + " (Me)" : name}</button>
-          `).join("")}
-          ${targetsList.length > 1 ? `<button class="btn ${selectedGiftTarget === "ALL" ? "btn-gold" : "btn-outline"}" onclick="pickGiftTarget('ALL')">All</button>` : ""}
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-          ${giftBoxPrizes.map(g => `
-            <div style="background:#0b1710;border:1.5px solid #eab308;border-radius:12px;padding:10px;text-align:center;cursor:pointer;" onclick="sendGiftBoxItem(${g.coins},'${g.name}','${g.label}')">
-              <div style="font-size:26px;">${g.icon}</div>
-              <div class="txt-ggb" style="font-size:12px;margin-top:4px;">${g.name}</div>
-              <div class="txt-ggb" style="font-size:12px;">🪙 ${g.label}</div>
-            </div>
-          `).join("")}
-        </div>
-      `);
-    }
-
-    function pickGiftTarget(t) { selectedGiftTarget = t; openGiftBoxModal(); }
-
-    function sendGiftBoxItem(coins, name, label) {
-      const r = st.rooms.find(x => String(x.id) === String(st.curRoomId));
-      if (!r) return;
-      const seatedNames = (r.seats || []).filter(Boolean);
-      const myName = u().name;
-      if (!seatedNames.includes(myName)) return;
-
-      const recipients = selectedGiftTarget === "ALL" ? seatedNames : [selectedGiftTarget];
-      const totalCost = coins * recipients.length;
-
-      if (!isDev() && (u().coins || 0) < totalCost) { alert("Not enough coins."); return; }
-      if (!isDev()) u().coins -= totalCost;
-
-      const netEach = Math.floor(coins * (1 - GIFT_PLATFORM_CUT));
-      const totalNetReached = netEach * recipients.length;
-      const platformCutTotal = totalCost - totalNetReached;
-
-      r.gifts = (r.gifts || 0) + totalCost;
-      addSentGiftTotal(u().id, totalCost);
-
-      if (r.familyId) {
-        const fam = st.families.find(f => f.id === r.familyId);
-        if (fam) fam.score = (fam.score || 0) + totalNetReached;
-      }
-
-      recipients.forEach(recName => {
-        const targetUsr = Object.values(st.users).find(usr => usr.name === recName);
-        if (targetUsr) {
-          addUserRoomGift(r.id, targetUsr.id, netEach);
-          addReceivedGiftTotal(targetUsr.id, netEach);
-          targetUsr.diamonds = (Number(targetUsr.diamonds) || 0) + netEach;
-        }
-      });
-
-      if (String(u().id) !== String(OWNER_ID) && st.users[OWNER_ID]) {
-        st.users[OWNER_ID].coins = (Number(st.users[OWNER_ID].coins) || 0) + platformCutTotal;
-      }
-
-      const targetLabel = selectedGiftTarget === "ALL" ? "All Seats" : (selectedGiftTarget === myName ? `${myName} (Self)` : selectedGiftTarget);
-      r.feed = r.feed || [];
-      r.feed.push(`🎁 <b>${myName}</b> sent <b>${name}</b> (${label}) to <b>${targetLabel}</b> • Net <b>${shortN(totalNetReached)}</b> (30% cut)`);
-      saveSt(); syncAllUi(); renderPartyRooms(); closeModal(); openRoom(r.id);
-    }
-
-    let draftFamily = { name: "", photo: "", maxMembers: 50 };
-    function handleFamilyPhotoFile(ev) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => { draftFamily.photo = e.target.result; };
-      r.readAsDataURL(f);
-    }
-
-    function openFamilyScreen(mode) {
-      document.getElementById("famScreenTitle").textContent = mode || "Family";
-      document.getElementById("familyScreen").classList.add("open");
-      const wrap = document.getElementById("famDynamicContent");
-
-      if (mode === "CP Ranking") {
-        wrap.innerHTML = `<div class="card-dark"><div class="txt-ggb" style="font-size:15px;font-weight:950;margin-bottom:8px;">💖 CP Ranking</div><div class="txt-ggb" style="font-size:12px;">Top CP couples in live party rooms.</div></div>`;
-        return;
-      }
-
-      const cur = u();
-      const joinedFam = st.families.find(f => f.id === cur.joinedFamilyId);
-      const sortedFams = [...st.families].sort((a, b) => (b.score || 0) - (a.score || 0));
-      const sortedRooms = [...st.rooms].sort((a, b) => (b.gifts || 0) - (a.gifts || 0));
-
-      wrap.innerHTML = `
-        <div class="card-dark">
-          <div class="txt-ggb" style="font-size:14px;font-weight:950;margin-bottom:6px;">🏰 My Family Status</div>
-          <div class="txt-ggb" style="font-size:12.5px;">
-            ${joinedFam ? `Joined: <b>${joinedFam.name}</b> • Badge: <span class="fam-joined-badge">${joinedFam.name}</span>` : "Not in a family yet (Join is free)"}
-          </div>
-        </div>
-        <div class="card-dark">
-          <div class="txt-ggb" style="font-size:14px;font-weight:950;margin-bottom:8px;">🏆 Family Rank</div>
-          ${sortedFams.map((f, idx) => `
-            <div style="display:flex;justify-content:space-between;align-items:center;background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:10px;margin-bottom:7px;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <b class="txt-ggb">#${idx + 1}</b>
-                <span style="font-size:22px;">${f.photo ? `<img src="${f.photo}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;" />` : f.av}</span>
-                <div>
-                  <b class="txt-ggb">${f.name}</b>
-                  <div class="txt-ggb" style="font-size:11px;">Members: ${f.membersCount || 1}/${f.maxMembers || 50}</div>
-                </div>
-              </div>
-              <div style="text-align:right;">
-                <div class="txt-ggb" style="font-size:12px;">${formatCompactGift(f.score)}</div>
-                <button class="btn btn-gold" style="margin-top:4px;" onclick="joinFamilyById('${f.id}')">${cur.joinedFamilyId === f.id ? "Joined" : "Join Free"}</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-        <div class="card-dark">
-          <div class="txt-ggb" style="font-size:14px;font-weight:950;margin-bottom:8px;">🏠 Family Room Rank</div>
-          ${sortedRooms.length ? sortedRooms.map((rm, idx) => `
-            <div style="display:flex;justify-content:space-between;align-items:center;background:#0b1710;border:1.5px solid #eab308;padding:9px 10px;border-radius:10px;margin-bottom:6px;">
-              <div><b class="txt-ggb">#${idx + 1} ${rm.name}</b></div>
-              <div class="txt-ggb" style="font-size:12px;">${formatCompactGift(rm.gifts)}</div>
-            </div>
-          `).join("") : `<div class="txt-ggb" style="font-size:12px;">No rooms yet.</div>`}
-        </div>
-        <div class="card-dark" style="margin-bottom:36px;">
-          <div class="txt-ggb" style="font-size:14px;font-weight:950;margin-bottom:8px;">➕ Create Family (Cost: 1,000,000,000 Coins)</div>
-          <input id="famNameInp" class="inp" placeholder="Family Name" />
-          <input id="famMaxInp" type="number" class="inp" value="50" placeholder="Max Members Count" />
-          <div class="file-pick-box">
-            <div style="font-size:11.5px;margin-bottom:4px;font-weight:800;">Family Profile Photo</div>
-            <input type="file" accept="image/*" onchange="handleFamilyPhotoFile(event)" />
-          </div>
-          <button class="btn btn-gold" style="width:100%;" onclick="createFamilyAction()">Create Family (1B Coins)</button>
-        </div>
-      `;
-    }
-
-    function createFamilyAction() {
-      const name = (document.getElementById("famNameInp").value || "").trim();
-      const maxMembers = Math.max(2, Number(document.getElementById("famMaxInp").value || 50));
-      if (!name) { alert("Please enter Family Name."); return; }
-      if (!isDev() && (u().coins || 0) < FAMILY_CREATE_COST) { alert("Creating a family requires 1,000,000,000 coins."); return; }
-      if (!isDev()) u().coins -= FAMILY_CREATE_COST;
-      const fid = "fam_" + Date.now();
-      st.families.push({ id: fid, name, photo: draftFamily.photo || "", av: "🏰", maxMembers, membersCount: 1, score: 0 });
-      u().joinedFamilyId = fid;
-      draftFamily = { name: "", photo: "", maxMembers: 50 };
-      saveSt(); syncAllUi(); openFamilyScreen("Family");
-    }
-
-    function joinFamilyById(fid) {
-      const fam = st.families.find(f => f.id === fid);
-      if (!fam) return;
-      if (u().joinedFamilyId !== fid) {
-        fam.membersCount = (fam.membersCount || 1) + 1;
-        u().joinedFamilyId = fid;
-        saveSt(); syncAllUi(); openFamilyScreen("Family");
-      }
-    }
-
-    function closeFamilyScreen() { document.getElementById("familyScreen").classList.remove("open"); }
-
-    let activeStoreCat = "Lucky account";
-    let activeStoreIdx = 0;
-    function openStoreScreen(cat) {
-      if (cat) activeStoreCat = cat;
-      activeStoreIdx = 0;
-      document.getElementById("storeScreen").classList.add("open");
-      renderStore();
-    }
-    function closeStoreScreen() { document.getElementById("storeScreen").classList.remove("open"); }
-    function renderStore() {
-      document.getElementById("storeBalTxt").textContent = isDev() ? "∞ Unlimited" : shortN(u().coins);
-      document.getElementById("storeLeftCats").innerHTML = storeCats.map(c => `
-        <div class="s-cat-item ${c.name === activeStoreCat ? "active" : ""}" onclick="selectStoreCat('${c.name}')">
-          <div class="s-cat-icon">${c.icon}</div>
-          <div class="s-cat-label txt-ggb">${c.name}</div>
-        </div>
-      `).join("");
-      const items = storeItemsByCat[activeStoreCat] || [];
-      const isLuckyCat = activeStoreCat === "Lucky account";
-      document.getElementById("storeRightItems").innerHTML = items.map((it, idx) => `
-        <div class="s-item-card ${idx === activeStoreIdx ? "selected" : ""}" onclick="selectStoreItem(${idx})">
-          <div class="s-item-thumb">
-            ${isLuckyCat ? `<span class="uid-gold-purple-tag" style="font-size:10.5px;padding:4px 8px;">ID:${it.id}</span>` : it.icon}
-          </div>
-          <div class="s-item-price txt-ggb">🪙 ${it.label}</div>
-        </div>
-      `).join("");
-    }
-    function selectStoreCat(cat) { activeStoreCat = cat; activeStoreIdx = 0; renderStore(); }
-    function selectStoreItem(idx) { activeStoreIdx = idx; renderStore(); }
-
-    function openStoreSendUserIdModal() {
-      const it = (storeItemsByCat[activeStoreCat] || [])[activeStoreIdx];
-      if (!it) return;
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">📤 Send to User ID</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="txt-ggb" style="font-size:12px;margin-bottom:8px;">Item: <b>${it.name}</b> • Cost: <b>${shortN(it.price)} (${fmt(it.price)} Coins)</b></div>
-        <input id="storeSendTargetUid" class="inp" placeholder="Enter User ID..." />
-        <button class="btn btn-gold" style="width:100%;" onclick="confirmStoreSendToUserId()">Confirm Send</button>
-      `);
-    }
-
-    function confirmStoreSendToUserId() {
-      const it = (storeItemsByCat[activeStoreCat] || [])[activeStoreIdx];
-      if (!it) return;
-      const targetUid = (document.getElementById("storeSendTargetUid").value || "").trim();
-      if (!targetUid) { alert("Please enter a User ID."); return; }
-      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins."); return; }
-      if (!isDev()) u().coins -= it.price;
-
-      const targetUsr = findUserByAnyId(targetUid);
-      const qualifiesSpecialId = Number(it.price || 0) >= LUCKY_ID_PRICE;
-      if (qualifiesSpecialId && targetUsr) {
-        targetUsr.hasBoughtId = true;
-        if (activeStoreCat === "Lucky account" && it.id) {
-          targetUsr.luckyId = String(it.id);
-        }
-      }
-
-      const inboxKey = targetUsr ? targetUsr.id : targetUid;
-      st.inbox[inboxKey] = st.inbox[inboxKey] || {};
-      st.inbox[inboxKey]["Store Send"] = st.inbox[inboxKey]["Store Send"] || [];
-      st.inbox[inboxKey]["Store Send"].push({ from: `${u().name} (ID:${u().id})`, text: `Sent ${it.name} (${it.label})` });
-
-      saveSt(); syncAllUi(); renderStore(); closeModal();
-      alert(`Sent ${it.name} to ID:${targetUid}`);
-    }
-
-    function buyStoreSelected() {
-      const it = (storeItemsByCat[activeStoreCat] || [])[activeStoreIdx];
-      if (!it) return;
-      if (!isDev() && (u().coins || 0) < it.price) { alert("Not enough coins."); return; }
-      if (!isDev()) u().coins -= it.price;
-
-      if (activeStoreCat === "Lucky account" && it.id && Number(it.price || 0) >= LUCKY_ID_PRICE) {
-        const cur = u();
-        const oldId = String(cur.id);
-        const origId = String(cur.originalId || oldId);
-        const newId = String(it.id);
-        cur.originalId = origId;
-        cur.luckyId = newId;
-        cur.hasBoughtId = true;
-
-        if (oldId !== newId) {
-          const updatedUser = Object.assign({}, cur, { id: newId, originalId: origId, luckyId: newId, hasBoughtId: true });
-          delete st.users[oldId];
-          st.users[newId] = updatedUser;
-          st.activeId = newId;
-          if (st.inbox[oldId]) { st.inbox[newId] = st.inbox[oldId]; delete st.inbox[oldId]; }
-          if (st.sentGiftsByUser[oldId] !== undefined) { st.sentGiftsByUser[newId] = st.sentGiftsByUser[oldId]; delete st.sentGiftsByUser[oldId]; }
-          if (st.receivedGiftsByUser[oldId] !== undefined) { st.receivedGiftsByUser[newId] = st.receivedGiftsByUser[oldId]; delete st.receivedGiftsByUser[oldId]; }
-          st.rooms.forEach(rm => {
-            if (String(rm.ownerId) === oldId) rm.ownerId = newId;
-            if (Array.isArray(rm.activeUserIds)) rm.activeUserIds = rm.activeUserIds.map(x => String(x) === oldId ? newId : x);
-          });
-        }
-      }
-      saveSt(); syncAllUi(); renderStore();
-      alert(`Purchased: ${it.name}`);
-    }
-
-    function openMedalScreen() { document.getElementById("medalScreen").classList.add("open"); renderMedals("ach"); }
-    function closeMedalScreen() { document.getElementById("medalScreen").classList.remove("open"); }
-    function setMedalTab(t) {
-      document.getElementById("mSubAch").classList.toggle("active", t === "ach");
-      document.getElementById("mSubCust").classList.toggle("active", t === "cust");
-      document.getElementById("mSubEvt").classList.toggle("active", t === "evt");
-      renderMedals(t);
-    }
-    function renderMedals(t) {
-      const list = t === "ach" ? medalsData : medalsData.slice(0, 4);
-      document.getElementById("medalCardsGrid").innerHTML = list.map(m => `
-        <div class="medal-card">
-          <span class="txt-ggb" style="position:absolute;top:7px;left:8px;font-size:11px;">${m.rank}</span>
-          <div style="font-size:44px;margin:6px 0 8px;">🔒</div>
-          <div class="txt-ggb" style="font-size:13px;">${m.title}</div>
-        </div>
-      `).join("");
-    }
-
-    function openEventsScreen() { renderEventsScreenList(); document.getElementById("eventsScreen").classList.add("open"); }
-    function closeEventsScreen() { document.getElementById("eventsScreen").classList.remove("open"); setPartyTopTab("party"); }
-
-    function openSettingScreen() { document.getElementById("settingScreen").classList.add("open"); }
-    function closeSettingScreen() { document.getElementById("settingScreen").classList.remove("open"); }
-
-    function renderMeOwnerTools() {
-      const grid = document.getElementById("meMenuGrid");
-      if (!grid) return;
-      const ownerBannerBtn = isDev() ? `
-        <button class="me-tile-btn" onclick="openCreateBannerModal()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🖼️ Create Banner</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Up to 10 Photos • Swipe + 10s</div>
-        </button>
-      ` : "";
-      grid.innerHTML = `
-        <button class="me-tile-btn" onclick="openStoreScreen('Lucky account')">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🛍️ Store</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Lucky ID, Car, Frame</div>
-        </button>
-        <button class="me-tile-btn" onclick="openMedalScreen()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🏅 Medal</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Medal of Honor</div>
-        </button>
-        <button class="me-tile-btn" onclick="openFamilyScreen('Family')">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🏰 Family</div>
-          <div class="txt-sub-ggb" style="font-size:11px;" id="meFamilyStatusTxt">Create / Join</div>
-        </button>
-        <button class="me-tile-btn" onclick="openFamilyScreen('CP Ranking')">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">💖 CP</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">CP Ranking</div>
-        </button>
-        <button class="me-tile-btn" onclick="openVipSvipModal('VIP')">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">👑 VIP</div>
-          <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:2px;" id="meVipBadgeTxt">Not bought</div>
-        </button>
-        <button class="me-tile-btn" onclick="openVipSvipModal('SVIP')">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🔥 SVIP</div>
-          <div class="txt-sub-ggb" style="font-size:11.5px;margin-top:2px;" id="meSvipBadgeTxt">Not bought</div>
-        </button>
-        <button class="me-tile-btn" onclick="openAgencyModal()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🏢 Agency System</div>
-          <div class="txt-sub-ggb" style="font-size:11px;" id="meAgencyLvlTxt">Agency</div>
-        </button>
-        <button class="me-tile-btn" onclick="openSettingScreen()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">⚙️ Setting</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Account &amp; Settings</div>
-        </button>
-        <button class="me-tile-btn" onclick="openCreateEventModal()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🎉 Create Event</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Deposit 10M Coins</div>
-        </button>
-        ${ownerBannerBtn}
-        <button class="me-tile-btn" onclick="openCustomerServiceModal()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🎧 Customer Service</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Direct to ID:${OWNER_ID}</div>
-        </button>
-        <button class="me-tile-btn" onclick="openAutoFeedbackModal()">
-          <div class="txt-ggb" style="font-size:14.5px;font-weight:950;">🤖 Feedback</div>
-          <div class="txt-sub-ggb" style="font-size:11px;">Auto Platform Reply</div>
-        </button>
-      `;
-    }
-
-    function syncAllUi() {
-      const cur = u();
-      renderMeOwnerTools();
-      document.getElementById("meNameText").textContent = cur.name;
-      const uidWrap = document.getElementById("meUidBadgeWrap");
-      uidWrap.innerHTML = uidPillHtml(cur.id);
-      document.getElementById("msgUidBadge").innerHTML = uidPillHtml(cur.id);
-
-      const avBox = document.getElementById("meAvBox");
-      avBox.innerHTML = cur.avatarData
-        ? `<img src="${cur.avatarData}" style="width:100%;height:100%;object-fit:cover;" />`
-        : (cur.avatar || "👑");
-
-      const isFemale = String(cur.gender || "").toLowerCase() === "female";
-      let badgesHtml = `<span class="${isFemale ? "gender-badge-red" : "gender-badge-blue"}">${isFemale ? "♀" : "♂"} ${cur.age || "25"}</span>`;
-      if (cur.vipBought > 0) badgesHtml += `<span class="vip-bought-badge">VIP</span>`;
-      if (cur.svipBought > 0) badgesHtml += `<span class="svip-bought-badge">SVIP</span>`;
-      const fam = st.families.find(f => f.id === cur.joinedFamilyId);
-      if (fam) {
-        badgesHtml += `<span class="fam-joined-badge">${fam.name}</span>`;
-        document.getElementById("meFamilyStatusTxt").textContent = `Badge: ${fam.name}`;
-      } else {
-        document.getElementById("meFamilyStatusTxt").textContent = "Create / Join";
-      }
-      document.getElementById("meBadgesLine").innerHTML = badgesHtml;
-
-      document.getElementById("meFollowNum").textContent = shortN((cur.followingIds || []).length);
-      document.getElementById("meFansNum").textContent = shortN((cur.followersIds || []).length);
-      document.getElementById("meWealthNum").textContent = shortN(st.sentGiftsByUser[cur.id] || 0);
-      document.getElementById("meCharmNum").textContent = shortN(st.receivedGiftsByUser[cur.id] || 0);
-
-      document.getElementById("meVipBadgeTxt").innerHTML = cur.vipBought > 0
-        ? `<span class="txt-ggb" style="font-weight:950;">Active</span>`
-        : `<span class="txt-sub-ggb">Not bought</span>`;
-      document.getElementById("meSvipBadgeTxt").innerHTML = cur.svipBought > 0
-        ? `<span class="txt-ggb" style="font-weight:950;">Active</span>`
-        : `<span class="txt-sub-ggb">Not bought</span>`;
-      document.getElementById("meAgencyLvlTxt").textContent = `Agency Lv.${cur.agencyLevel || 1}`;
-
-      const cTxt = isDev() ? "∞ Unlimited" : fmt(cur.coins);
-      document.getElementById("meCoinVal").textContent = cTxt;
-      document.getElementById("gcCoinDisp").textContent = cTxt;
-      document.getElementById("meDiaVal").textContent = fmt(cur.diamonds);
-      applyCustomBannerUi();
-      updateRotatingRankCard();
-      renderDm();
-    }
-
-    let pendingRechargePkg = null;
-    let uploadedRechargeScreenshot = "";
-
-    function openCoinRechargeModal() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🪙 Coin Recharge &amp; Transfer</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        ${isDev() ? `
-          <button class="btn btn-gold" style="width:100%;padding:11px;margin-bottom:12px;" onclick="openSendCoinToUserModal()">💸 Send Coin to User ID</button>
-        ` : ""}
-        <div class="txt-sub-ggb" style="font-size:12px;margin-bottom:8px;">Select package to pay via Telebirr &amp; upload screenshot:</div>
-        ${rechargePkgs.map(p => `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:10px;margin-bottom:7px;">
-            <b class="txt-ggb">🪙 ${fmt(p.coins)}</b>
-            <button class="btn btn-gold" onclick="openTelebirrScreenshotStep(${p.coins},${p.birr})">${fmt(p.birr)} ETB</button>
-          </div>
-        `).join("")}
-      `);
-    }
-
-    function openTelebirrScreenshotStep(coins, birr) {
-      pendingRechargePkg = { coins, birr };
-      uploadedRechargeScreenshot = "";
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">📱 Telebirr Payment</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="background:#0b1710;border:1.5px solid #eab308;border-radius:12px;padding:10px;margin-bottom:10px;">
-          <div class="txt-ggb" style="font-size:14px;font-weight:950;">Telebirr Account: ${TELEBIRR_NO}</div>
-          <div class="txt-sub-ggb" style="font-size:12px;margin-top:3px;">Package: <b>${fmt(coins)} Coin</b> • Amount: <b>${fmt(birr)} ETB</b></div>
-        </div>
-        <div class="file-pick-box">
-          <div style="font-size:12px;margin-bottom:6px;font-weight:900;">Upload Payment Screenshot</div>
-          <input id="rechargeSsFileInp" type="file" accept="image/*" onchange="handleRechargeScreenshotFile(event)" />
-          <div id="rechargeSsPreview" style="margin-top:8px;"></div>
-        </div>
-        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="submitRechargeScreenshotToOwner()">Submit Screenshot</button>
-      `);
-    }
-
-    function handleRechargeScreenshotFile(ev) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => {
-        uploadedRechargeScreenshot = e.target.result;
-        const box = document.getElementById("rechargeSsPreview");
-        if (box) {
-          box.innerHTML = `<img src="${uploadedRechargeScreenshot}" style="width:100%;max-height:140px;object-fit:contain;border-radius:8px;border:1px solid #eab308;" />`;
-        }
-      };
-      r.readAsDataURL(f);
-    }
-
-    function submitRechargeScreenshotToOwner() {
-      if (!pendingRechargePkg) return;
-      if (!uploadedRechargeScreenshot) { alert("Please upload a Telebirr payment screenshot first."); return; }
-      const cur = u();
-      const threadKey = `Recharge - ${cur.name} (ID:${cur.id})`;
-      const msgEntry = {
-        from: `${cur.name} (ID:${cur.id})`,
-        text: `Paid ${fmt(pendingRechargePkg.birr)} ETB for ${fmt(pendingRechargePkg.coins)} Coins via Telebirr (${TELEBIRR_NO}).`,
-        screenshot: uploadedRechargeScreenshot
-      };
-
-      st.inbox[OWNER_ID] = st.inbox[OWNER_ID] || {};
-      st.inbox[OWNER_ID][threadKey] = st.inbox[OWNER_ID][threadKey] || [];
-      st.inbox[OWNER_ID][threadKey].push(msgEntry);
-
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      st.inbox[cur.id][threadKey].push(msgEntry);
-
-      saveSt(); renderDm(); closeModal();
-      alert(`Screenshot submitted to ID:${OWNER_ID}! Wait for coin transfer to ID:${cur.id}.`);
-    }
-
-    function openSendCoinToUserModal() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">💸 Send Coin to User ID</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <input id="sendCoinUidInp" class="inp" placeholder="Target User ID (e.g. 11111112)" />
-        <input id="sendCoinAmtInp" type="number" class="inp" placeholder="Coin Amount (e.g. 100000)" />
-        <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="confirmSendCoinToUser()">Send Coin</button>
-      `);
-    }
-
-    function confirmSendCoinToUser() {
-      const targetId = (document.getElementById("sendCoinUidInp").value || "").trim();
-      const amt = Math.floor(Number(document.getElementById("sendCoinAmtInp").value || 0));
-      if (!targetId) { alert("Please enter User ID."); return; }
-      if (!amt || amt <= 0) { alert("Please enter a valid coin amount."); return; }
-
-      let targetUsr = findUserByAnyId(targetId);
-      if (!targetUsr) {
-        targetUsr = {
-          id: targetId, originalId: targetId, luckyId: "",
-          name: "User " + targetId, country: "Oromia", age: "22", gender: "Male",
-          coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
-          avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
-          joinedFamilyId: null, myRoom: null, recentRoomIds: []
-        };
-        st.users[targetId] = targetUsr;
-      }
-      targetUsr.coins = (Number(targetUsr.coins) || 0) + amt;
-      saveSt(); syncAllUi(); closeModal();
-      alert(`Sent ${fmt(amt)} Coins directly to ID:${targetId}!`);
-    }
-
-    function openDiamondModal() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">💎 Diamond (${fmt(u().diamonds)})</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div class="txt-ggb" style="font-size:12px;margin-bottom:6px;">Exchange (10% fee):</div>
-        <input id="exInp" type="number" class="inp" placeholder="Diamond amount..." />
-        <button class="btn btn-gold" style="width:100%;margin-bottom:14px;" onclick="doExchange()">Exchange to Coin</button>
-        <div class="txt-ggb" style="font-size:12px;margin-bottom:6px;">Withdraw (100,000 💎 = 100 ETB):</div>
-        <input id="wdAmtInp" type="number" class="inp" placeholder="Diamond (min 100000)" />
-        <input id="wdAccInp" class="inp" placeholder="Account / Phone" />
-        <button class="btn btn-outline" style="width:100%;" onclick="doWithdraw()">Withdraw to ID:${OWNER_ID}</button>
-      `);
-    }
-    function doExchange() {
-      const amt = Math.floor(Number(document.getElementById("exInp").value || 0));
-      if (amt <= 0 || amt > (u().diamonds || 0)) { alert("Invalid amount"); return; }
-      const net = amt - Math.floor(amt * 0.1);
-      u().diamonds -= amt;
-      if (!isDev()) u().coins = (Number(u().coins) || 0) + net;
-      saveSt(); syncAllUi(); openDiamondModal();
-    }
-    function doWithdraw() {
-      const amt = Math.floor(Number(document.getElementById("wdAmtInp").value || 0));
-      const acc = (document.getElementById("wdAccInp").value || "").trim();
-      if (amt < 100000 || amt > (u().diamonds || 0) || !acc) { alert("Check details (min 100,000)"); return; }
-      const birrAmount = amt / 1000;
-      u().diamonds -= amt;
-      st.inbox[OWNER_ID] = st.inbox[OWNER_ID] || {};
-      st.inbox[OWNER_ID]["Withdraw Requests"] = st.inbox[OWNER_ID]["Withdraw Requests"] || [];
-      st.inbox[OWNER_ID]["Withdraw Requests"].push({ from: `${u().name} (ID:${u().id})`, text: `Withdraw ${fmt(amt)} 💎 = ${fmt(birrAmount)} ETB -> ${acc}` });
-      saveSt(); syncAllUi(); closeModal();
-      alert(`Withdraw request (${fmt(amt)} 💎 = ${fmt(birrAmount)} ETB) sent to ID:${OWNER_ID}`);
-    }
-
-    function getVipSvipPerks(kind, lvl) {
-      const isSvip = kind === "SVIP";
-      const dailyReturn = lvl * (isSvip ? 250000 : 25000);
-      const carPerk = lvl >= 7 ? "Royal Hypercar Entrance" : (lvl >= 4 ? "Sport Car Entrance" : "Classic Car Entrance");
-      const framePerk = lvl >= 8 ? "Supreme Crown Frame" : (lvl >= 5 ? "Royal Gold Frame" : "Starter Gold Frame");
-      const bubblePerk = lvl >= 9 ? "Supreme Flame Chat Bubble" : (lvl >= 5 ? "Gold Flame Chat Bubble" : "Glow Chat Bubble");
-      return {
-        dailyReturn,
-        summary: `Daily return: +${shortN(dailyReturn)} • Avatar: ${framePerk} • Car: ${carPerk} • Bubble: ${bubblePerk}`
-      };
-    }
-
-    function openVipSvipModal(kind) {
-      const levels = Array.from({ length: 9 }, (_, i) => i + 1);
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="vip-svip-gold-purple-pill">${kind} • Benefits &amp; Daily Return</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        ${levels.map(l => {
-          const cost = l * (kind === "SVIP" ? 500000 : 50000);
-          const perks = getVipSvipPerks(kind, l);
-          return `<div style="background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:12px;margin-bottom:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span class="vip-svip-gold-purple-pill">${kind}</span>
-              <button class="btn btn-vip-purple" onclick="buyTier('${kind}',${l},${cost})">${shortN(cost)}</button>
-            </div>
-            <div class="txt-ggb" style="font-size:11px;line-height:1.35;">${perks.summary}</div>
-          </div>`;
-        }).join("")}
-      `);
-    }
-    function buyTier(kind, l, cost) {
-      if (!isDev() && (u().coins || 0) < cost) { alert("Not enough coins"); return; }
-      if (!isDev()) u().coins -= cost;
-      const perks = getVipSvipPerks(kind, l);
-      if (!isDev()) u().coins = (Number(u().coins) || 0) + perks.dailyReturn;
-      if (kind === "SVIP") u().svipBought = l; else u().vipBought = l;
-      saveSt(); syncAllUi(); openVipSvipModal(kind);
-    }
-
-    function openAgencyModal() {
-      const cur = u();
-      const curLvl = cur.agencyLevel || 1;
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">🏢 Agency System</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        ${agencyLevelsData.map(item => `
-          <div style="border:1.5px solid ${curLvl === item.level ? "#fde047" : "#eab308"};background:${curLvl === item.level ? "#193825" : "#0b1710"};border-radius:12px;padding:10px;margin-bottom:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b class="txt-ggb" style="font-size:13px;">${item.title}</b>
-              <button class="btn btn-gold" onclick="selectAgencyLevel(${item.level})">${curLvl === item.level ? "Active Lv." + item.level : "Select Lv." + item.level}</button>
-            </div>
-            <div class="txt-ggb" style="font-size:11px;margin-top:4px;">${item.desc}</div>
-          </div>
-        `).join("")}
-        <input id="agIdInp" class="inp" placeholder="Host / Agent ID" />
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-gold" style="flex:1;" onclick="addAg('Host')">Add Host</button>
-          <button class="btn btn-outline" style="flex:1;" onclick="addAg('Agent')">Add Agent</button>
-        </div>
-      `);
-    }
-    function selectAgencyLevel(lvl) { u().agencyLevel = lvl; saveSt(); syncAllUi(); openAgencyModal(); }
-    function addAg(role) {
-      const id = (document.getElementById("agIdInp").value || "").trim();
-      if (!id) return;
-      alert(`${role} ID ${id} added under Agency Level ${u().agencyLevel || 1}!`);
-      closeModal();
-    }
-
-    function openAccountModal() {
-      const list = Object.values(st.users);
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">Accounts</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        ${list.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0b1710;border:1.5px solid #eab308;padding:9px;border-radius:10px;margin-bottom:6px;">
-          <span><b class="txt-ggb">${x.name}</b> ${uidPillHtml(x.id)}</span>
-          <button class="btn btn-gold" onclick="st.activeId='${x.id}';saveSt();syncAllUi();closeModal();">Use</button>
-        </div>`).join("")}
-        <input id="newAccInp" class="inp" placeholder="New user name..." />
-        <button class="btn btn-outline" style="width:100%;" onclick="createNewUser()">Create Next ID (${st.nextId})</button>
-      `);
-    }
-    function createNewUser() {
-      const nm = (document.getElementById("newAccInp").value || "").trim();
-      if (!nm) return;
-      const nid = String(st.nextId++);
-      st.users[nid] = {
-        id: nid, originalId: nid, luckyId: "",
-        name: nm, country: "Oromia", age: "20", gender: "Male",
-        coins: 0, diamonds: 0, vipBought: 0, svipBought: 0, agencyLevel: 1, hasBoughtId: false,
-        avatar: "😎", avatarData: "", avatarFile: "", followingIds: [], followersIds: [],
-        joinedFamilyId: null, myRoom: null, recentRoomIds: []
-      };
-      st.activeId = nid;
-      saveSt(); syncAllUi(); closeModal();
-    }
-
-    function renderGames() {
-      document.getElementById("gamesGrid").innerHTML = gamesList.map(g => `
-        <div class="game-mini" onclick="playMini('${g}')"><div style="font-size:20px;">🎲</div><div class="game-mini-title">${g}</div></div>
-      `).join("");
-    }
-    function playMini(g) {
-      if (!isDev() && (u().coins || 0) < 1000) { alert("Not enough coins"); return; }
-      if (!isDev()) u().coins -= 1000;
-      const win = Math.random() >= 0.45;
-      if (win && !isDev()) u().coins += 2000;
-      saveSt(); syncAllUi();
-      alert(`${g}: ${win ? "Won +2,000 🪙" : "Lost -1,000 🪙"}`);
-    }
-
-    function renderDm() {
-      const threads = st.inbox[u().id] || {};
-      const keys = Object.keys(threads);
-      document.getElementById("dmList").innerHTML = keys.length ? keys.map(k => {
-        const msgs = threads[k] || [];
-        const last = msgs[msgs.length - 1];
-        const safeKey = k.replace(/'/g, "\\'");
-        return `
-          <div style="background:#0b1710;border:1.5px solid #eab308;padding:10px;border-radius:10px;margin-bottom:8px;">
-            <b class="txt-ggb">${k}</b>
-            <div class="txt-ggb" style="font-size:12px;margin-top:3px;">${last ? `<b>${last.from}:</b> ${last.text}` : ""}</div>
-            ${last && last.screenshot ? `<img src="${last.screenshot}" style="width:100%;max-height:130px;object-fit:contain;border-radius:8px;margin-top:6px;border:1px solid #eab308;" />` : ""}
-            <button class="btn btn-gold" style="margin-top:6px;" onclick="openDmReplyModal('${safeKey}')">Reply / Chat</button>
-          </div>
-        `;
-      }).join("") : `<div class="txt-ggb" style="font-size:12px;">No messages.</div>`;
-    }
-
-    function openDmReplyModal(threadKey) {
-      const threads = st.inbox[u().id] || {};
-      const msgs = threads[threadKey] || [];
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b class="txt-ggb">${threadKey}</b><button class="btn btn-gold" onclick="closeModal()">✕</button></div>
-        <div style="max-height:185px;overflow-y:auto;background:#0b1710;border:1.5px solid #eab308;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px;">
-          ${msgs.map(m => `
-            <div class="txt-ggb" style="margin-bottom:6px;">
-              <b>${m.from}:</b> ${m.text}
-              ${m.screenshot ? `<div><img src="${m.screenshot}" style="width:100%;max-height:130px;object-fit:contain;border-radius:8px;margin-top:4px;border:1px solid #eab308;" /></div>` : ""}
-            </div>
-          `).join("")}
-        </div>
-        <div style="display:flex;gap:8px;">
-          <input id="dmReplyInp" class="inp" style="margin-bottom:0;" placeholder="Write message..." />
-          <button class="btn btn-gold" onclick="sendDmReply('${threadKey.replace(/'/g, "\\'")}')">Send</button>
-        </div>
-      `);
-    }
-
-    function sendDmReply(threadKey) {
-      const inp = document.getElementById("dmReplyInp");
-      const txt = (inp && inp.value || "").trim();
-      if (!txt) return;
-      const cur = u();
-      st.inbox[cur.id] = st.inbox[cur.id] || {};
-      st.inbox[cur.id][threadKey] = st.inbox[cur.id][threadKey] || [];
-      st.inbox[cur.id][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
-
-      const matchUid = threadKey.match(/\(ID:(\d+)\)/);
-      if (matchUid) {
-        const targetUsr = findUserByAnyId(String(matchUid[1]));
-        if (targetUsr && String(targetUsr.id) !== String(cur.id)) {
-          st.inbox[targetUsr.id] = st.inbox[targetUsr.id] || {};
-          st.inbox[targetUsr.id][threadKey] = st.inbox[targetUsr.id][threadKey] || [];
-          st.inbox[targetUsr.id][threadKey].push({ from: `${cur.name} (ID:${cur.id})`, text: txt });
-        }
-      }
-
-      saveSt(); renderDm(); openDmReplyModal(threadKey);
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll(".b-nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(tab).classList.add("active");
-      if (tab === "tab-party") {
-        setPartyTopTab("party");
-      }
-    }
-    function openSheet(html) { document.getElementById("sheet").innerHTML = html; document.getElementById("modal").classList.add("open"); }
+    function closeRoom() { state.activeRoomId = null; save(); document.getElementById("roomView").classList.remove("open"); }
     function closeModal() { document.getElementById("modal").classList.remove("open"); }
-
-    renderPartyRooms();
-    renderGames();
-    syncAllUi();
+    document.getElementById("gamesBox").innerHTML = games.map(g => `<div class="game-mini" onclick="alert('${g} ready!')"><div style="font-size:20px;">🎲</div><div class="txt-ggb" style="font-size:12px;margin-top:4px;">${g}</div></div>`).join("");
+    renderRooms();
   </script>
 </body>
 </html>
-
