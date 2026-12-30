@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dragon vs Tiger</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html, body {
+      width: 100%; height: 100dvh; overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(16,8,5,0.55), rgba(16,8,5,0.78)),
+        url("bg.jpg") center / cover no-repeat,
+        radial-gradient(circle at 18% 18%, rgba(220,38,38,0.55), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(37,99,235,0.55), transparent 45%),
+        linear-gradient(180deg, #3b1d12 0%, #160d09 100%);
+      color: #fff; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .top-arena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .card-slot {
+      height: 116px; border-radius: 14px; border: 3px solid #f5b935;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45); transition: transform 0.2s ease;
+    }
+    .card-slot.tiger { background: linear-gradient(160deg, rgba(220,38,38,0.92), rgba(127,29,29,0.95)); }
+    .card-slot.dragon { background: linear-gradient(160deg, rgba(37,99,235,0.92), rgba(30,58,138,0.95)); }
+    .card-slot.win { transform: scale(1.04); box-shadow: 0 0 22px #ffe97a; }
+    .card-rank { font-size: 30px; font-weight: 1000; color: #ffe97a; }
+    .card-lbl { font-size: 11px; font-weight: 900; letter-spacing: 1px; opacity: 0.92; }
+    .clock-box {
+      width: 68px; height: 68px; border-radius: 50%; border: 3px solid #ffe97a;
+      background: linear-gradient(180deg, #facc15, #ca8a04); color: #1f1204;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 1000; font-size: 17px; box-shadow: 0 0 16px rgba(250,204,21,0.55);
+    }
+    .result-strip {
+      background: rgba(20, 10, 6, 0.85); border: 1.5px solid rgba(245,185,53,0.65);
+      border-radius: 12px; padding: 5px 8px; display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    }
+    .res-tag { font-size: 11px; font-weight: 1000; color: #ffe97a; white-space: nowrap; }
+    .res-dot {
+      width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto;
+      display: grid; place-items: center; font-size: 10px; font-weight: 1000; border: 1.5px solid #ffe97a;
+    }
+    .res-dot.T { background: #dc2626; }
+    .res-dot.D { background: #2563eb; }
+    .res-dot.TIE { background: #16a34a; }
+    .zone-tie {
+      background: linear-gradient(180deg, rgba(22,163,74,0.88), rgba(20,83,45,0.92)); border: 2.5px solid #86efac;
+      border-radius: 14px; padding: 10px 12px; cursor: pointer; position: relative; overflow: hidden;
+      display: flex; justify-content: space-between; align-items: flex-end; min-height: 84px;
+    }
+    .zone-tie .big { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); font-size: 32px; font-weight: 1000; color: #86efac; pointer-events: none; }
+    .zones-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; max-height: 162px; }
+    .zone-t, .zone-d {
+      border-radius: 14px; padding: 10px; cursor: pointer; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .zone-t { background: linear-gradient(180deg, rgba(185,28,28,0.88), rgba(127,29,29,0.94)); border: 2.5px solid #fca5a5; }
+    .zone-d { background: linear-gradient(180deg, rgba(29,78,216,0.88), rgba(30,58,138,0.94)); border: 2.5px solid #93c5fd; }
+    .zone-glow { box-shadow: 0 0 22px #ffe97a !important; border-color: #ffe97a !important; }
+    .mult { font-size: 26px; font-weight: 1000; color: #ffe97a; text-align: center; position: relative; z-index: 2; }
+    .z-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; color: #fef08a; position: relative; z-index: 2; }
+    .dropped-chip {
+      position: absolute; width: 32px; height: 32px; border-radius: 50%;
+      border: 2.5px dashed #ffe97a; display: grid; place-items: center;
+      font-size: 9px; font-weight: 1000; color: #fff; pointer-events: none; z-index: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    }
+    .dropped-chip.c1k { background: #16a34a; }
+    .dropped-chip.c10k { background: #7e22ce; }
+    .dropped-chip.c100k { background: #ca8a04; color: #140a02; }
+    .dropped-chip.c1m { background: #dc2626; }
+    .dock {
+      display: grid; grid-template-columns: auto repeat(4, 1fr) auto; gap: 6px; align-items: center;
+      background: rgba(18, 9, 5, 0.92); border: 2px solid #f5b935; border-radius: 16px; padding: 6px;
+    }
+    .me-pill { display: flex; align-items: center; gap: 6px; background: #0b1610; border: 1.5px solid #f5b935; border-radius: 999px; padding: 4px 8px; }
+    .me-pill img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffe97a; }
+    .me-pill span { font-size: 11px; font-weight: 1000; color: #ffe97a; }
+    .chip {
+      height: 38px; border-radius: 50%; border: 2.5px dashed #ffe97a;
+      font-size: 10px; font-weight: 1000; color: #fff; cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .chip.c1k { background: #16a34a; }
+    .chip.c10k { background: #7e22ce; }
+    .chip.c100k { background: #ca8a04; color: #140a02; }
+    .chip.c1m { background: #dc2626; }
+    .chip.active { transform: translateY(-6px) scale(1.1); box-shadow: 0 0 12px #ffe97a; }
+    .rep-btn {
+      background: linear-gradient(180deg, #4b5563, #1f2937); border: 2px solid #f5b935;
+      border-radius: 12px; color: #ffe97a; font-size: 11px; font-weight: 1000; padding: 8px 10px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-arena">
+    <div class="card-slot tiger" id="slotT">
+      <div class="card-rank" id="cardT">?</div>
+      <div class="card-lbl">TIGER</div>
+    </div>
+    <div class="clock-box" id="clockTxt">14s</div>
+    <div class="card-slot dragon" id="slotD">
+      <div class="card-rank" id="cardD">?</div>
+      <div class="card-lbl">DRAGON</div>
+    </div>
+  </div>
+
+  <div class="result-strip" id="histStrip">
+    <span class="res-tag">Result:</span>
+  </div>
+
+  <div class="zone-tie" id="zoneTIE" onclick="placeBet('TIE')">
+    <span class="big">Tie</span>
+    <span class="z-meta" style="width:100%;">
+      <span>POT: <strong id="potTIE">2K</strong></span>
+      <span>ME: <strong id="meTIE">0</strong></span>
+      <span style="font-size:20px;color:#ffe97a;">x8</span>
+    </span>
+  </div>
+
+  <div class="zones-2">
+    <div class="zone-t" id="zoneT" onclick="placeBet('T')">
+      <div class="z-meta"><span>TIGER</span></div>
+      <div class="mult">x2</div>
+      <div class="z-meta"><span>POT: <strong id="potT">13K</strong></span><span>ME: <strong id="meT">0</strong></span></div>
+    </div>
+    <div class="zone-d" id="zoneD" onclick="placeBet('D')">
+      <div class="z-meta"><span>DRAGON</span></div>
+      <div class="mult">x2</div>
+      <div class="z-meta"><span>POT: <strong id="potD">5K</strong></span><span>ME: <strong id="meD">0</strong></span></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="me-pill"><img id="avMe" alt="" /><span id="balMe">0</span></div>
+    <button class="chip c1k active" onclick="setChip(1000, this)">1K</button>
+    <button class="chip c10k" onclick="setChip(10000, this)">10K</button>
+    <button class="chip c100k" onclick="setChip(100000, this)">100K</button>
+    <button class="chip c1m" onclick="setChip(1000000, this)">1M</button>
+    <button class="rep-btn" onclick="repeatBet()">Repeat</button>
+  </div>
+
+  <script>
+    const RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+    const q = new URLSearchParams(location.search);
+    let balance = Math.max(0, Number(q.get("balance") || 0));
+    let photo = q.get("photo") || "";
+    let chip = 1000;
+    let bets = { T: 0, D: 0, TIE: 0 };
+    let lastBets = { T: 0, D: 0, TIE: 0 };
+    let history = ["D","D","T","D","D","T","D","D","T","D"];
+    let sec = 14;
+    let busy = false;
+
+    const shortNum = n => n >= 1e9 ? (n/1e9).toFixed(1).replace(/\.0$/,'')+'B'
+      : n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'')+'M'
+      : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.floor(n));
+
+    const chipCls = v => v >= 1e6 ? "c1m" : v >= 1e5 ? "c100k" : v >= 1e4 ? "c10k" : "c1k";
+
+    let actx = null;
+    function tone(freq, dur, type="triangle", vol=0.05) {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq; g.gain.value = vol;
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function dropChipVisual(side, val) {
+      const zone = document.getElementById("zone" + side);
+      if (!zone) return;
+      const el = document.createElement("div");
+      el.className = "dropped-chip " + chipCls(val);
+      el.textContent = shortNum(val);
+      const x = 14 + Math.random() * Math.max(20, zone.clientWidth - 62);
+      const y = 18 + Math.random() * Math.max(18, zone.clientHeight - 62);
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      zone.appendChild(el);
+    }
+
+    function clearDroppedChips() {
+      document.querySelectorAll(".dropped-chip").forEach(e => e.remove());
+    }
+
+    function render() {
+      document.getElementById("clockTxt").textContent = sec + "s";
+      document.getElementById("balMe").textContent = shortNum(balance);
+      document.getElementById("meT").textContent = shortNum(bets.T);
+      document.getElementById("meD").textContent = shortNum(bets.D);
+      document.getElementById("meTIE").textContent = shortNum(bets.TIE);
+      document.getElementById("potT").textContent = shortNum(13000 + bets.T);
+      document.getElementById("potD").textContent = shortNum(5000 + bets.D);
+      document.getElementById("potTIE").textContent = shortNum(2000 + bets.TIE);
+
+      const fallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%231b120b'/><text x='30' y='37' font-size='20' text-anchor='middle' fill='%23ffe97a'>V</text></svg>";
+      document.getElementById("avMe").src = photo || fallback;
+
+      const strip = document.getElementById("histStrip");
+      strip.innerHTML = '<span class="res-tag">Result:</span>' + history.slice(-11).map((h, i, arr) =>
+        `<span class="res-dot ${h}">${i === arr.length - 1 ? "NEW" : h}</span>`
+      ).join("");
+    }
+
+    function setChip(val, btn) {
+      chip = val;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      tone(640, 0.05);
+    }
+
+    function placeBet(side) {
+      if (busy) return;
+      if (balance < chip) return tone(200, 0.15, "sawtooth", 0.07);
+      balance -= chip;
+      bets[side] += chip;
+      dropChipVisual(side, chip);
+      tone(840, 0.06);
+      render();
+      window.parent?.postMessage({ type: "ANU_ARENA_RESULT", delta: -chip, game: "DRAGON_TIGER" }, "*");
+    }
+
+    function repeatBet() {
+      if (busy) return;
+      const need = lastBets.T + lastBets.D + lastBets.TIE;
+      if (!need || balance < need) return;
+      for (const k of ["T","D","TIE"]) {
+        if (lastBets[k] > 0) {
+          balance -= lastBets[k];
+          bets[k] += lastBets[k];
+          dropChipVisual(k, lastBets[k]);
+          window.parent?.postMessage({ type: "ANU_ARENA_RESULT", delta: -lastBets[k], game: "DRAGON_TIGER" }, "*");
+        }
+      }
+      tone(920, 0.07);
+      render();
+    }
+
+    function dealRound() {
+      if (busy) return;
+      busy = true;
+      lastBets = { ...bets };
+      document.querySelectorAll(".zone-tie,.zone-t,.zone-d,.card-slot").forEach(e => e.classList.remove("zone-glow","win"));
+
+      const tIdx = Math.floor(Math.random() * RANKS.length);
+      const dIdx = Math.floor(Math.random() * RANKS.length);
+      document.getElementById("cardT").textContent = RANKS[tIdx];
+      document.getElementById("cardD").textContent = RANKS[dIdx];
+      tone(520, 0.12);
+
+      let winner = "TIE";
+      if (tIdx > dIdx) winner = "T";
+      else if (dIdx > tIdx) winner = "D";
+
+      history.push(winner);
+      const pay = winner === "TIE" ? bets.TIE * 8 : (bets[winner] || 0) * 2;
+      if (pay > 0) {
+        balance += pay;
+        tone(1060, 0.15);
+        setTimeout(() => tone(1420, 0.2), 130);
+        window.parent?.postMessage({ type: "ANU_ARENA_RESULT", delta: pay, game: "DRAGON_TIGER" }, "*");
+      }
+
+      document.getElementById("zone" + winner)?.classList.add("zone-glow");
+      if (winner === "T") document.getElementById("slotT").classList.add("win");
+      if (winner === "D") document.getElementById("slotD").classList.add("win");
+
+      setTimeout(() => {
+        document.querySelectorAll(".zone-tie,.zone-t,.zone-d,.card-slot").forEach(e => e.classList.remove("zone-glow","win"));
+        clearDroppedChips();
+        bets = { T: 0, D: 0, TIE: 0 };
+        sec = 14;
+        busy = false;
+        render();
+      }, 1500);
+    }
+
+    setInterval(() => {
+      if (busy) return;
+      sec--;
+      if (sec <= 0) dealRound();
+      else render();
+    }, 1000);
+
+    window.addEventListener("message", (ev) => {
+      const d = ev?.data;
+      if (d?.type === "ANU_ARENA_SET_BALANCE") {
+        if (typeof d.balance === "number") balance = Math.max(0, d.balance);
+        if (d.photo) photo = d.photo;
+        render();
+      }
+    });
+
+    window.parent?.postMessage({ type: "ANU_ARENA_REQUEST_BALANCE" }, "*");
+    render();
+  </script>
+</body>
+</html>

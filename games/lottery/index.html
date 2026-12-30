@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Anu Arena - Lottery</title>
+  <style>
+    :root {
+      --bg: #07120c; --panel: #0e1e15; --panel2: #163022;
+      --gold: #f5b935; --yellow: #ffe97a; --green: #00d68f;
+      --red: #e11d48; --text: #ffffff; --muted: #a7c4b5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 0%, rgba(255,233,107,0.16), transparent 45%), var(--bg);
+      color: var(--text); min-height: 100vh; padding: 10px 10px 28px;
+    }
+    .hud {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--panel2), var(--panel));
+      border: 1.5px solid var(--gold); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .title { font-size: 14px; font-weight: 900; color: var(--yellow); }
+    .sub { font-size: 11px; color: var(--muted); }
+    .bal {
+      background: rgba(0,214,143,0.16); border: 1px solid var(--green);
+      color: var(--yellow); font-weight: 900; font-size: 12px; padding: 6px 10px; border-radius: 999px;
+    }
+    .card {
+      background: linear-gradient(160deg, var(--panel2), var(--panel));
+      border: 1.5px solid rgba(255,190,46,0.45); border-radius: 20px; padding: 12px; margin-bottom: 10px;
+    }
+    .sec-title { font-size: 12px; font-weight: 900; color: var(--yellow); margin-bottom: 8px; }
+    .balls-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ball {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #ffe97a, #b45309);
+      color: #07110b; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ball.win { background: radial-gradient(circle at 30% 30%, #4ade80, #047857); color: #fff; border-color: #fff; }
+    .grid-nums { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .num-btn {
+      padding: 9px 2px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
+      background: #0a150f; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .num-btn.picked {
+      background: linear-gradient(135deg, var(--yellow), var(--gold));
+      color: #07110b; border-color: #fff; font-weight: 900;
+    }
+    .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .chip {
+      padding: 8px 4px; border-radius: 11px; border: 1px solid rgba(255,190,46,0.45);
+      background: #0a150f; color: var(--yellow); font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+    .chip.active { background: linear-gradient(135deg, var(--green), #047857); color: #fff; border-color: #fff; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 7px; }
+    .btn { padding: 12px 8px; border: none; border-radius: 13px; font-weight: 900; font-size: 12px; cursor: pointer; }
+    .btn-muted { background: #1a2d23; color: var(--muted); border: 1px solid rgba(255,190,46,0.3); }
+    .btn-gold { background: linear-gradient(135deg, var(--yellow), var(--gold)); color: #07110b; }
+    .status {
+      margin-top: 10px; text-align: center; padding: 10px; border-radius: 13px;
+      background: #070e0a; border: 1px solid rgba(255,190,46,0.35); font-size: 12px; font-weight: 900; color: var(--yellow);
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div>
+      <div class="title">🎟️ ANU LOTTERY (6/50)</div>
+      <div class="sub" id="hudSub">ID: Guest • Pick 6 numbers</div>
+    </div>
+    <div class="bal" id="balTxt">0</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Your Ticket (6 Numbers)</div>
+    <div class="balls-row" id="pickedBalls"></div>
+    <div class="chips" id="chipsBar"></div>
+    <div class="actions">
+      <button class="btn btn-muted" onclick="clearPick()">Clear</button>
+      <button class="btn btn-muted" onclick="quickPick()">Quick Pick</button>
+      <button class="btn btn-gold" id="drawBtn" onclick="drawLottery()">Draw Now</button>
+    </div>
+    <div class="status" id="statusBox">2m=x1.5 • 3m=x3 • 4m=x10 • 5m=x25 • 6m=x100</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Winning Draw</div>
+    <div class="balls-row" id="drawBalls"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Select Numbers (0–49)</div>
+    <div class="grid-nums" id="numGrid"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let balance = Number(params.get('balance') || 0);
+    const tgId = params.get('tgId') || 'Guest';
+
+    const CHIPS = [1000, 5000, 10000, 50000, 100000];
+    let bet = 10000;
+    let picked = [];
+    let drawing = false;
+
+    function fmt(n) {
+      if (n >= 1e9) return (n/1e9).toFixed(1)+'B';
+      if (n >= 1e6) return (n/1e6).toFixed(1)+'M';
+      if (n >= 1e3) return (n/1e3).toFixed(1)+'K';
+      return String(Math.floor(n));
+    }
+
+    function init() {
+      document.getElementById('hudSub').textContent = `ID: ${tgId} • Pick 6 numbers`;
+      document.getElementById('chipsBar').innerHTML = CHIPS.map(c =>
+        `<button class="chip ${c===bet?'active':''}" onclick="setBet(${c}, this)">${fmt(c)}</button>`
+      ).join('');
+      document.getElementById('numGrid').innerHTML = Array.from({ length: 50 }, (_, i) =>
+        `<button class="num-btn" id="n_${i}" onclick="toggleNum(${i})">${i}</button>`
+      ).join('');
+      quickPick();
+      render();
+    }
+
+    function setBet(v, el) {
+      bet = v;
+      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function toggleNum(n) {
+      if (drawing) return;
+      if (picked.includes(n)) picked = picked.filter(x => x !== n);
+      else if (picked.length < 6) picked.push(n);
+      picked.sort((a, b) => a - b);
+      render();
+    }
+
+    function clearPick() { if (!drawing) { picked = []; render(); } }
+
+    function quickPick() {
+      if (drawing) return;
+      const pool = Array.from({ length: 50 }, (_, i) => i);
+      picked = [];
+      while (picked.length < 6) {
+        const idx = Math.floor(Math.random() * pool.length);
+        picked.push(pool.splice(idx, 1)[0]);
+      }
+      picked.sort((a, b) => a - b);
+      render();
+    }
+
+    function render(winNums = []) {
+      document.getElementById('balTxt').textContent = fmt(balance);
+      document.getElementById('pickedBalls').innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const v = picked[i];
+        const isWin = v !== undefined && winNums.includes(v);
+        return `<div class="ball ${isWin?'win':''}">${v !== undefined ? v : '?'}</div>`;
+      }).join('');
+      document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('picked'));
+      picked.forEach(n => document.getElementById('n_' + n)?.classList.add('picked'));
+    }
+
+    function drawLottery() {
+      if (drawing) return;
+      if (picked.length !== 6) {
+        document.getElementById('statusBox').textContent = 'Please pick exactly 6 numbers!';
+        return;
+      }
+      if (balance < bet) {
+        document.getElementById('statusBox').textContent = 'Insufficient balance!';
+        return;
+      }
+      drawing = true;
+      document.getElementById('drawBtn').disabled = true;
+      balance -= bet;
+      window.parent?.postMessage({ type: 'ANU_ARENA_RESULT', delta: -bet }, '*');
+      render();
+
+      const pool = Array.from({ length: 50 }, (_, i) => i);
+      const draw = [];
+      while (draw.length < 6) {
+        const idx = Math.floor(Math.random() * pool.length);
+        draw.push(pool.splice(idx, 1)[0]);
+      }
+      draw.sort((a, b) => a - b);
+
+      document.getElementById('drawBalls').innerHTML = draw.map(n => `<div class="ball win">${n}</div>`).join('');
+      const matches = picked.filter(n => draw.includes(n)).length;
+      const multMap = { 2: 1.5, 3: 3, 4: 10, 5: 25, 6: 100 };
+      const mult = multMap[matches] || 0;
+      const reward = Math.floor(bet * mult);
+
+      if (reward > 0) {
+        balance += reward;
+        window.parent?.postMessage({ type: 'ANU_ARENA_RESULT', delta: reward }, '*');
+        document.getElementById('statusBox').textContent = `🎉 ${matches} Matches! Won +${fmt(reward)} (${mult}x)`;
+      } else {
+        document.getElementById('statusBox').textContent = `Result: ${matches} Matches • No win this draw`;
+      }
+      render(draw);
+      drawing = false;
+      document.getElementById('drawBtn').disabled = false;
+    }
+
+    init();
+  </script>
+</body>
+</html>
