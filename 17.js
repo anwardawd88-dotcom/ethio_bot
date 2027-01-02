@@ -1,0 +1,10 @@
+(()=>{
+const C=['#c3142f','#1d5fc4','#178a4c'];
+const chair=c=>`<svg class="thr" viewBox="0 0 100 100"><path d="M24 58V24Q50-4 76 24V58Z" fill="${c}" stroke="#f5c451" stroke-width="5"/><g fill="#ffe9a3">${[[38,28],[62,28],[50,40],[38,52],[62,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5"/>`).join('')}</g><rect x="8" y="52" width="16" height="24" rx="8" fill="${c}" stroke="#f5c451" stroke-width="3"/><rect x="76" y="52" width="16" height="24" rx="8" fill="${c}" stroke="#f5c451" stroke-width="3"/><rect x="18" y="60" width="64" height="18" rx="8" fill="${c}" stroke="#f5c451" stroke-width="4"/><path d="M24 78Q22 90 14 96M76 78Q78 90 86 96" stroke="#f5c451" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
+const king=(c,i)=>`<svg class="king" viewBox="0 0 100 110"><path d="M12 108Q18 62 50 62T88 108Z" fill="${c}" stroke="#f5c451" stroke-width="4"/><circle cx="50" cy="44" r="21" fill="${['#c98d62','#8d5a3b','#e0b08a'][i]}"/><path d="M28 24L32 4L42 16L50 2L58 16L68 4L72 24Z" fill="#f5c451"/><circle cx="42" cy="42" r="3"/><circle cx="58" cy="42" r="3"/><path d="M31 50Q50 ${[98,86,74][i]} 69 50Q50 62 31 50Z" fill="${['#f4f4f4','#222','#8a4b1f'][i]}"/></svg>`;
+[...$('tseats').children].forEach((d,i)=>d.querySelector('.av').innerHTML=chair(C[i]));
+const k=document.querySelector('.lg');
+const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:auto 0';row.innerHTML=C.map((c,i)=>'<div>'+king(c,i)+'</div>').join('');
+const ring=[...k.querySelectorAll('.lr span')];const box=k.querySelector('.lr');box.before(k.querySelector('.lc'),row);k.querySelector('.lc').style.cssText='position:static;width:66px;height:66px;margin:8px auto';k.querySelector('.lr').style.display='none';
+new MutationObserver(()=>ring.forEach((e,i)=>{const on=e.classList.contains('lit');row.children[i].style.cssText=on?'border-radius:18px;background:#ffd25a55;box-shadow:0 0 24px 8px #ffd25a':''})).observe(k.querySelector('.lr'),{subtree:true,attributes:true});
+})();

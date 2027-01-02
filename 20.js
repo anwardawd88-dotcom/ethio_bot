@@ -1,0 +1,9 @@
+(()=>{
+const throne='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="tg" x2="0" y2="1"><stop stop-color="#fff3b8"/><stop offset=".5" stop-color="#e9b63a"/><stop offset="1" stop-color="#8a5a06"/></linearGradient><radialGradient id="tv"><stop stop-color="#e02a6c"/><stop offset="1" stop-color="#5a0730"/></radialGradient></defs><path d="M22 72C6 50 10 22 30 20Q36 6 50 2Q64 6 70 20C90 22 94 50 78 72Z" fill="url(#tg)"/><path d="M28 68C16 48 20 29 35 27Q40 14 50 12Q60 14 65 27C80 29 84 48 72 68Z" fill="url(#tv)"/><circle cx="50" cy="7" r="4" fill="#ff4f8b"/><path d="M14 62Q-2 58 5 74Q8 82 14 80V90H26V66ZM86 62Q102 58 95 74Q92 82 86 80V90H74V66Z" fill="url(#tg)"/><rect x="18" y="68" width="64" height="18" rx="9" fill="url(#tv)" stroke="url(#tg)" stroke-width="3"/><path d="M16 85H84L78 92H22Z" fill="url(#tg)"/><path d="M24 90Q28 97 18 99M76 90Q72 97 82 99" stroke="url(#tg)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+document.querySelectorAll('#seats .sofa>svg').forEach(e=>e.outerHTML=throne);
+// admin: banner with a photo from the phone
+[...$('admin').children].filter(e=>e.textContent.startsWith('🎮')||e.querySelector?.('#gname')).forEach(e=>e.style.display='none');
+const file=document.createElement('input');file.type='file';file.accept='image/*';$('burl').replaceWith(file);let pic='';
+file.onchange=()=>{const f=file.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,800/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$('badd').onclick=()=>{const t=$('btitle').value.trim();if(!t&&!pic)return;data.banners.push([t,pic]);$('btitle').value=file.value=pic='';render()};
+})();

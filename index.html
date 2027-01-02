@@ -1,94 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Party UI</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0f111a; color: #ffffff; min-height: 100vh; padding-bottom: 74px; }
-    .header { padding: 14px 16px; background: #181c2a; border-bottom: 1px solid #262c42; font-weight: 700; }
-    .content { padding: 14px 16px; display: none; }
-    .content.active { display: block; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .card { background: #181c2a; border: 1px solid #262c42; border-radius: 12px; padding: 12px; }
-    .name { font-weight: 700; margin-bottom: 4px; }
-    .meta { font-size: 13px; color: #b8c0dc; }
-    .btn { margin-top: 10px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: #3b82f6; color: #fff; font-weight: 600; cursor: pointer; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #181c2a; border-top: 1px solid #262c42; display: flex; }
-    .nav-btn { flex: 1; padding: 12px 6px; background: none; border: 0; color: #9aa3c2; font-weight: 700; cursor: pointer; }
-    .nav-btn.active { color: #ffffff; border-top: 2px solid #3b82f6; }
-  </style>
-</head>
-<body>
-  <div class="header">Party Mini App</div>
+<!doctype html>
+<html lang="am"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velo Game</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><h1 id="logo">Velo Game</h1><div class="coins">🪙 <span id="balS"></span><span id="bal">1000000</span></div></header>
+<div id="banner"></div><main id="grid"></main>
+<section id="play">
+<button id="back">‹ ወደ ጨዋታዎች</button>
+<h2 id="name" style="margin-top:14px"></h2>
+<div id="stage"></div>
+<div id="hist"></div><p>የሚጫወቱት coin</p><div class="row" id="stakes"></div>
+<p>ምርጫዎን ይንኩ</p><div class="row" id="picks"></div>
+</section>
+<section class="page" id="invite"><div class="box"><h2>👥 ጓደኛ ይጋብዙ</h2><p id="link"></p><button id="share">በTelegram ላክ</button><button id="copy">ሊንክ ቅዳ</button></div></section>
+<section class="page" id="reward"><div class="box"><h2>🎁 የዕለት ስጦታ</h2><p>በቀን አንዴ 200 coin</p><button id="claim">ተቀበል</button></div></section>
+<section class="page" id="me"><div class="box"><div id="ava">👤</div><h2 id="uname"></h2><p id="uid"></p><h2>🪙 <span id="mycoin"></span></h2></div>
+<div class="box" id="admin" hidden><h2>⚙️ Admin</h2>
+<input id="gname" placeholder="የአዲሱ ጨዋታ ስም"><input id="gicon" placeholder="emoji"><select id="gbase"></select><button id="gadd">ጨዋታ ጨምር</button><div id="glist"></div>
+<input id="btitle" placeholder="የbanner ጽሑፍ"><input id="burl" placeholder="የምስል URL (ካለ)"><button id="badd">Banner ጨምር</button><div id="blist"></div></div></section>
+<nav></nav>
+<div id="pop"><div><h2 id="pt"></h2><p id="pd"></p><button id="ok">ቀጥል</button></div></div>
+<script src="js/01.js"></script>
+<script src="js/02.js"></script><script src="js/03.js"></script>
+<script src="js/04.js"></script>
+<script src="js/05.js"></script>
+<script src="js/06.js"></script>
+<script src="js/07.js"></script>
+<div id="win"><div><h2>🎉 መልካም ዕድል</h2><p>የዚህ ዙር አሸናፊዎች</p><div id="wl"></div></div></div>
+<section id="rl"><div class="bar"><button id="rx">☰ ውጣ</button><b id="rinfo"></b><button id="rrank">🏆 Ranking</button></div>
+<div id="rw"></div><div class="bar"><span>NEW ▸ <b id="rh"></b></span><button id="rpl">👥</button></div>
+<div id="rtot"></div><div id="rb"></div><div id="rc"><b>🪙<span id="rbal"></span></b></div></section>
+<script src="js/08.js"></script>
 
-  <div id="tab-party" class="content active">
-    <div class="card">
-      <div class="name">Room #1088 — Sample Party</div>
-      <div class="meta">Sample seats with players</div>
-    </div>
-    <div class="grid">
-      <div class="card"><div class="name">Selam</div><div class="meta">Seat 1 • VIP 5 • 2.4M</div></div>
-      <div class="card"><div class="name">Dawit</div><div class="meta">Seat 2 • VIP 4 • 1.8M</div></div>
-      <div class="card"><div class="name">Hana</div><div class="meta">Seat 3 • VIP 7 • 5.1M</div></div>
-      <div class="card"><div class="name">Yonas</div><div class="meta">Seat 4 • VIP 2 • 950K</div></div>
-    </div>
-  </div>
+<section id="dt"><div class="dr"><button id="dx">☰ ውጣ</button><b id="dround"></b><button id="dpl">👥</button></div>
+<div class="dr"><div class="dc" id="ct">🐅</div><div id="dclock"></div><div class="dc b" id="cd">🐉</div></div>
+<div>ውጤት፦<div id="dh"></div></div><button class="z" id="z2" style="background:#14703a;min-height:110px">Tie x8<small></small></button>
+<div class="dr"><button class="z" id="z0" style="background:#9c1d10">🐅<br>x2<small></small></button><button class="z" id="z1" style="background:#123a9c">🐉<br>x2<small></small></button></div>
+<p id="dmsg" style="text-align:center"></p><div class="dr" id="dchips"><b>🪙<span id="dbal"></span></b></div></section>
+<script src="js/09.js"></script>
 
-  <div id="tab-game" class="content">
-    <div class="card">
-      <div class="name">Dice</div>
-      <div class="meta" id="dice-out">Roll: -</div>
-      <button class="btn" onclick="rollDice()">Roll Dice</button>
-    </div>
-    <div class="card" style="margin-top:10px;">
-      <div class="name">Lucky Number</div>
-      <div class="meta" id="lucky-out">Number: -</div>
-      <button class="btn" onclick="pickLucky()">Pick Number</button>
-    </div>
-  </div>
+<section id="tp"><div class="tr"><button id="tx">☰ ውጣ</button><b id="tround"></b><button id="thelp">❓ ደረጃ</button></div>
+<div id="trules">1. Trail: A A A<br>2. Pure Sequence: አንድ አይነት ተከታታይ<br>3. Sequence: ተከታታይ<br>4. Color: አንድ አይነት ምልክት<br>5. Pair: ጥንድ<br>6. High Card: ትልቁ ካርድ</div>
+<div id="tclock"></div><div class="seats" id="tseats"></div><div id="th"></div><p id="tmsg" style="text-align:center"></p>
+<div class="tr" id="tchips"><b>🪙<span id="tbal"></span></b></div></section>
+<script src="js/10.js"></script>
 
-  <div id="tab-profile" class="content">
-    <div class="card">
-      <div class="name" id="p-name">Player</div>
-      <div class="meta">Coins: 1,000</div>
-      <div class="meta">Diamonds: 100</div>
-      <div class="meta">VIP: None</div>
-    </div>
-  </div>
+<section id="gr"><div class="gbar"><button id="gx">✕ ውጣ</button><b id="ground"></b><button id="gpl">👥</button></div>
+<div id="gwheel"><div id="gmid"></div></div>
+<div class="gbar"><span>🥗 Salad</span><b>የዛሬ ድል፦ <span id="gtoday">0</span></b><span>Pizza 🍕</span></div>
+<div>ውጤት፦<div id="gh"></div></div><p id="gmsg" style="text-align:center"></p><div class="gbar" id="gchips"><b>🪙<span id="gbal"></span></b></div></section>
+<script src="js/11.js"></script>
 
-  <div class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('party', this)">Party</button>
-    <button class="nav-btn" onclick="switchTab('game', this)">Game</button>
-    <button class="nav-btn" onclick="switchTab('profile', this)">Profile</button>
-  </div>
+<script src="js/12.js"></script>
 
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (u && u.first_name) {
-        document.getElementById("p-name").textContent = u.first_name;
-      }
-    }
-    function switchTab(name, btn) {
-      document.querySelectorAll(".content").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
-      btn.classList.add("active");
-    }
-    function rollDice() {
-      const r = Math.floor(Math.random() * 6) + 1;
-      document.getElementById("dice-out").textContent = "Roll: " + r;
-    }
-    function pickLucky() {
-      const n = Math.floor(Math.random() * 100) + 1;
-      document.getElementById("lucky-out").textContent = "Number: " + n;
-    }
-  </script>
-</body>
-</html>
+<section id="sp"><div style="text-align:left"><button id="sx">✕ ውጣ</button></div><div id="spay"></div>
+<div id="sreels"><div></div><div></div><div></div><div class="b" title="bonus"></div></div>
+<h2>WIN <span id="swin">0</span></h2><p id="smsg">SPINን ይንኩ፤ ተጭነው ከያዙ auto</p>
+<div class="sbar"><b>🪙<span id="sbal"></span></b><span><button id="sm">−</button> <b id="sbet">10K</b> <button id="sq">+</button></span><button id="sf">⚡ Fast</button><button id="sgo">SPIN</button></div></section>
+<script src="js/13.js"></script>
+
+<div id="tools"><button id="snd">🔊</button><button id="rul">❓</button></div><div id="help"></div>
+<script src="js/14.js"></script>
+<div id="big"><img alt="" src="assets/img23.webp"><h1>BIG WIN</h1><h2></h2></div>
+<script src="js/15.js"></script>
+<div id="splash"><div>👑</div><h1>VELO GAME</h1><p></p></div>
+<script src="js/16.js"></script>
+
+<script src="js/17.js"></script>
+
+<script src="js/18.js"></script>
+
+
+<div id="ticker"><span></span><button>GO</button></div><div id="vbox"><video id="vid" playsinline></video><p id="vcap"></p></div>
+<div id="daily"><div><h2 style="color:#5a3500">🎁 Daily Reward</h2><div id="days"></div><p id="dvip"></p><button id="dget"></button><button id="dclose">✕ ዝጋ</button></div></div>
+<section id="room"><div class="rt"><span class="ph" id="rph"></span><b id="rname"></b><button id="rmin">—</button><button id="rclose">✕</button></div>
+<div id="seats"></div><div id="msgs"></div><button id="chest"><img src="assets/img25.webp" alt="box"></button><div id="bagbox"><h3>🧧 Lucky Bag</h3><div id="bt"></div><div id="bn"></div><button id="bsend">Send</button></div><div id="gifts"></div><div id="emos"></div><div class="rt"><button id="bagbtn">🧧</button><button id="ebtn">😀</button><input id="say" maxlength="200" placeholder="መልእክት ይጻፉ"><button id="send">➤</button><button id="gbtn">🎁</button></div></section>
+<button id="mini">🎙️</button>
+<script src="js/19.js"></script>
+
+<script src="js/20.js"></script>
+<div id="cpban"><span class="ph"></span><span class="ph"></span><p></p></div>
+<script src="js/21.js"></script>
+
+
+<script src="js/22.js"></script>
+
+<script src="js/23.js"></script>
+
+<section id="vg"><div style="text-align:left"><button id="vgx">✕ ውጣ</button></div><h1>VELO GEMS</h1><div id="vgw">★</div><div id="vgg"></div><h2>WIN <span id="vgwin">0</span></h2><div class="vb"><b>🪙<span id="vgb"></span></b><span><button id="vgm">−</button> <b id="vgbet">10K</b> <button id="vgp">+</button></span><button id="vgs">SPIN</button></div></section>
+<script src="js/24.js"></script>
+
+<div id="intro"><video id="iv" playsinline preload="auto" src="assets/video37.mp4"></video><h1>VELO GAME</h1><button>ዝለል ›</button></div>
+<div id="load"><i></i><h2></h2><div><b></b></div><p>Loading…</p></div>
+<script src="js/25.js"></script>
+
+<script src="js/26.js"></script>
+
+</body></html>
