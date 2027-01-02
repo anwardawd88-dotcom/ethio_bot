@@ -2,729 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VELO GAME</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party UI</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root {
-      --bg: #0b0907;
-      --surface: #15110c;
-      --surface2: #1f1810;
-      --gold: #f5b935;
-      --gold2: #ffe27a;
-      --amber: #b45309;
-      --green: #16a34a;
-      --red: #ef4444;
-      --text: #ffffff;
-      --muted: #b8aa93;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html, body {
-      width: 100%; min-height: 100dvh; overflow-x: hidden;
-      background: radial-gradient(circle at 50% -10%, #2d1f0b, var(--bg) 52%, #060504 100%);
-      color: var(--text); padding-bottom: calc(82px + env(safe-area-inset-bottom));
-    }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 12px; background: rgba(11,9,7,0.92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(245,185,53,0.25);
-    }
-    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold2), var(--amber));
-      color: #140d04; display: grid; place-items: center; font-weight: 1000; font-size: 18px;
-    }
-    .brand-name { font-size: 14px; font-weight: 1000; letter-spacing: 0.8px; color: var(--gold2); }
-
-    .wallet-pill {
-      display: flex; align-items: center; gap: 6px;
-      background: var(--surface2); border: 1px solid rgba(245,185,53,0.45);
-      border-radius: 999px; padding: 4px 6px 4px 12px;
-    }
-    .bal-txt { font-size: 13px; font-weight: 1000; color: var(--gold2); white-space: nowrap; }
-    .icon-mini {
-      width: 28px; height: 28px; border-radius: 50%; border: none;
-      background: rgba(245,185,53,0.16); color: var(--gold2); font-weight: 900; cursor: pointer;
-    }
-    .plus-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: linear-gradient(135deg, var(--gold2), var(--gold));
-      color: #140d04; font-size: 20px; font-weight: 1000; cursor: pointer;
-    }
-
-    .page { display: none; padding: 12px; }
-    .page.active { display: block; }
-
-    .ticker-card {
-      background: linear-gradient(90deg, rgba(245,185,53,0.12), rgba(21,17,12,0.95));
-      border: 1px solid rgba(245,185,53,0.35); border-radius: 14px;
-      padding: 10px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .ticker-title { font-size: 12px; font-weight: 900; color: var(--gold2); }
-    .ticker-sub { font-size: 11px; color: var(--muted); }
-    .paid-pill {
-      background: rgba(22,163,74,0.22); border: 1px solid #4ade80; color: #86efac;
-      font-size: 10px; font-weight: 1000; padding: 3px 8px; border-radius: 999px;
-    }
-
-    .banner-box {
-      position: relative; height: 128px; border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(245,185,53,0.5); background: var(--surface2);
-      margin-bottom: 14px; cursor: pointer;
-    }
-    .banner-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .banner-ov {
-      position: absolute; inset: 0; padding: 12px 14px;
-      background: linear-gradient(90deg, rgba(11,9,7,0.88), rgba(11,9,7,0.25));
-      display: flex; justify-content: space-between; align-items: center;
-    }
-
-    .sec-hdr { display: flex; align-items: center; gap: 7px; margin: 12px 0 4px; font-size: 16px; font-weight: 1000; color: var(--gold2); }
-    .sec-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-
-    .games-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px;
-    }
-    .g-card {
-      position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
-      border: 1.5px solid rgba(245,185,53,0.45); background: var(--surface2); cursor: pointer;
-    }
-    .g-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .g-badge {
-      position: absolute; top: 6px; left: 6px;
-      background: rgba(11,9,7,0.82); border: 1px solid var(--gold); color: var(--gold2);
-      font-size: 9px; font-weight: 1000; padding: 2px 6px; border-radius: 999px;
-    }
-    .g-foot {
-      position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 7px 7px;
-      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.92));
-    }
-    .g-name { font-size: 12px; font-weight: 1000; color: #fff; }
-    .g-desc { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .card {
-      background: linear-gradient(180deg, var(--surface2), var(--surface));
-      border: 1px solid rgba(245,185,53,0.35); border-radius: 16px; padding: 12px; margin-bottom: 12px;
-    }
-    .timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .t-box { background: #0d0a07; border: 1px solid rgba(245,185,53,0.35); border-radius: 12px; padding: 10px; text-align: center; }
-    .t-box strong { font-size: 20px; color: var(--gold2); }
-    .t-box span { font-size: 11px; color: var(--muted); margin-left: 2px; }
-
-    .seg-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 12px; }
-    .seg-btn {
-      padding: 9px 4px; border-radius: 10px; border: 1px solid rgba(245,185,53,0.3);
-      background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 900; cursor: pointer;
-    }
-    .seg-btn.on { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #140d04; border-color: var(--gold2); }
-
-    .top3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .podium {
-      background: linear-gradient(180deg, rgba(245,185,53,0.22), var(--surface));
-      border: 1px solid rgba(245,185,53,0.5); border-radius: 14px; padding: 10px 8px; text-align: center;
-    }
-    .rank-chip { display: inline-block; background: var(--gold); color: #140d04; font-size: 11px; font-weight: 1000; padding: 2px 8px; border-radius: 8px; margin-bottom: 6px; }
-    .rank-row {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--surface); border: 1px solid rgba(245,185,53,0.25);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; font-size: 12px;
-    }
-
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .kpi-box { background: #0d0a07; border: 1px solid rgba(245,185,53,0.3); border-radius: 12px; padding: 10px; }
-    .kpi-box strong { display: block; font-size: 17px; color: var(--gold2); margin-top: 3px; }
-
-    .profile-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .avatar { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; background: var(--surface2); }
-    .me-stack { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
-    .me-btn {
-      width: 100%; padding: 14px; border-radius: 14px; border: 1.5px solid var(--gold);
-      display: flex; justify-content: space-between; align-items: center; font-weight: 1000; cursor: pointer;
-    }
-    .me-btn.coins { background: linear-gradient(135deg, #92400e, var(--gold)); color: #140d04; }
-    .me-btn.diamonds { background: linear-gradient(135deg, #065f46, #0284c7); color: #fff; }
-    .me-btn.tx { background: linear-gradient(135deg, #3b260b, #1d160d); color: var(--gold2); }
-
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    input, select, button {
-      border-radius: 12px; border: 1px solid rgba(245,185,53,0.45);
-      padding: 10px; font-size: 13px; font-weight: 800; width: 100%;
-    }
-    input, select { background: #0d0a07; color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #140d04; border: none; cursor: pointer; }
-    .btn-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border: none; cursor: pointer; }
-    .btn-red { background: linear-gradient(135deg, #f87171, var(--red)); color: #fff; border: none; cursor: pointer; }
-    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
-    .pkg { padding: 10px; border-radius: 12px; background: #0d0a07; border: 1px solid var(--gold); color: #fff; text-align: left; cursor: pointer; }
-    .acct-box { background: #0d0a07; border: 1px solid rgba(245,185,53,0.3); border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
-    .tx-row { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
-    .collapse-body { display: none; margin-top: 8px; }
-    .collapse-body.open { display: block; }
-
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4px;
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      background: rgba(14,11,8,0.96); border-top: 1px solid rgba(245,185,53,0.35);
-    }
-    .nav-item {
-      background: transparent; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10px; font-weight: 900; padding: 6px 2px; cursor: pointer;
-    }
-    .nav-item.active { color: var(--gold2); }
-    .nav-center {
-      width: 54px; height: 54px; margin: 0 auto 2px; border-radius: 50%; border: 2px solid var(--gold2);
-      background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #140d04;
-      font-size: 24px; font-weight: 1000; display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 4px 18px rgba(245,185,53,0.45);
-    }
-
-    .stage { position: fixed; inset: 0; z-index: 80; background: #070605; display: none; flex-direction: column; }
-    .stage.open { display: flex; }
-    .stage-hdr { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #15110c; border-bottom: 1px solid var(--gold); }
-    .stage-hdr button { width: auto; background: var(--red); color: #fff; border: none; padding: 6px 12px; cursor: pointer; }
-    iframe#stageFrame { flex: 1; width: 100%; height: 100%; border: none; }
-
-    .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 12px; }
-    .modal-bg.open { display: flex; }
-    .modal-card { width: 100%; max-width: 420px; max-height: 82vh; overflow-y: auto; background: #15110c; border: 1.5px solid var(--gold); border-radius: 18px; padding: 14px; }
-    .req-item { background: #0d0a07; border: 1px solid var(--gold); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
-    .req-item img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; margin: 8px 0; background: #000; }
-    .muted { color: var(--muted); font-size: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f111a; color: #ffffff; min-height: 100vh; padding-bottom: 74px; }
+    .header { padding: 14px 16px; background: #181c2a; border-bottom: 1px solid #262c42; font-weight: 700; }
+    .content { padding: 14px 16px; display: none; }
+    .content.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .card { background: #181c2a; border: 1px solid #262c42; border-radius: 12px; padding: 12px; }
+    .name { font-weight: 700; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: #b8c0dc; }
+    .btn { margin-top: 10px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: #3b82f6; color: #fff; font-weight: 600; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #181c2a; border-top: 1px solid #262c42; display: flex; }
+    .nav-btn { flex: 1; padding: 12px 6px; background: none; border: 0; color: #9aa3c2; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { color: #ffffff; border-top: 2px solid #3b82f6; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" onclick="goPage('Home')">
-      <div class="brand-mark">V</div>
-      <div class="brand-name">VELO GAME</div>
-    </div>
-    <div class="wallet-pill">
-      <span class="bal-txt" id="topBal">0</span>
-      <button class="icon-mini" onclick="toggleBalMask()" title="Hide/Show">👁</button>
-      <button class="icon-mini" onclick="render()" title="Refresh">↻</button>
-      <button class="plus-btn" onclick="openDepositQuick()">+</button>
-    </div>
-  </header>
+  <div class="header">Party Mini App</div>
 
-  <section id="pageHome" class="page active">
-    <div class="ticker-card">
-      <div>
-        <div class="ticker-title" id="tickerMain">0952****86 • Withdrew via CBE</div>
-        <div class="ticker-sub" id="tickerSub">Winners Circle • Live payouts</div>
-      </div>
-      <span class="paid-pill">PAID</span>
-    </div>
-
-    <div class="banner-box" onclick="onBannerClick()">
-      <img id="bannerImg" alt="" />
-      <div class="banner-ov">
-        <div>
-          <div id="bannerCap" style="font-size:15px;font-weight:1000;color:var(--gold2);">VELO ARENA</div>
-          <div id="bannerSub" class="muted">Tap to play</div>
-        </div>
-        <span id="bannerGo" style="color:var(--gold2);font-weight:1000;font-size:12px;"></span>
-      </div>
-    </div>
-
-    <div class="sec-hdr">👑 Featured Games</div>
-    <div class="sec-sub">Explore our handpicked selection of top-rated games.</div>
-    <div class="games-row" id="featuredGrid"></div>
-
-    <div class="sec-hdr">🔥 Trending Games</div>
-    <div class="sec-sub">See what other players are loving right now.</div>
-    <div class="games-row" id="trendingGrid"></div>
-  </section>
-
-  <section id="pageStandings" class="page">
+  <div id="tab-party" class="content active">
     <div class="card">
-      <div class="sec-hdr" style="margin:0;">📡 Daily Tournament</div>
-      <div class="sec-sub" style="margin:2px 0 8px;">Top players by stake • Resets in</div>
-      <div class="timer-grid">
-        <div class="t-box"><strong id="tH">09</strong><span>H</span></div>
-        <div class="t-box"><strong id="tM">13</strong><span>M</span></div>
-        <div class="t-box"><strong id="tS">26</strong><span>S</span></div>
-      </div>
+      <div class="name">Room #1088 — Sample Party</div>
+      <div class="meta">Sample seats with players</div>
     </div>
-    <div class="seg-tabs">
-      <button class="seg-btn on" onclick="setDayTab(this,'TODAY')">TODAY</button>
-      <button class="seg-btn" onclick="setDayTab(this,'YESTERDAY')">YESTERDAY</button>
-      <button class="seg-btn" onclick="setDayTab(this,'2 DAYS AGO')">2 DAYS AGO</button>
-      <button class="seg-btn" onclick="setDayTab(this,'3 DAYS AGO')">3 DAYS AGO</button>
-    </div>
-    <div class="top3-grid" id="top3Box"></div>
-    <div id="rankList"></div>
-  </section>
-
-  <section id="pageInvite" class="page">
-    <div class="card">
-      <div class="sec-hdr" style="margin:0 0 4px;">👑 Invite a friend</div>
-      <div class="sec-sub">Earn more by inviting friends</div>
-      <div class="row" style="grid-template-columns:1fr auto auto;align-items:center;">
-        <input id="inviteLink" readonly />
-        <button class="icon-mini" style="width:42px;height:42px;border-radius:12px;" onclick="copyInvite()">📋</button>
-        <button class="btn-gold" style="width:auto;padding:10px 14px;" onclick="shareInvite()">Share</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="muted">REFERRAL EARNINGS</div>
-      <div style="font-size:24px;font-weight:1000;color:var(--gold2);margin:4px 0 8px;" id="refEarn">0.00</div>
-      <div class="kpi-grid">
-        <div class="kpi-box"><span class="muted">TOTAL REFERRALS</span><strong id="refCount">0</strong></div>
-        <div class="kpi-box"><span class="muted">ALL TIME EARNING</span><strong id="refAll">0.00</strong></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="sec-hdr" style="margin:0 0 8px;">Performance</div>
-      <div class="row">
-        <button class="btn-gold" id="perfRev" onclick="togglePerf('REVENUE')">REVENUE</button>
-        <button class="icon-mini" style="border-radius:12px;width:100%;height:auto;padding:10px;" id="perfGro" onclick="togglePerf('GROWTH')">GROWTH</button>
-      </div>
-      <div class="muted" id="perfNote">Last 7 days • Stable live activity</div>
-    </div>
-  </section>
-
-  <section id="pageProfile" class="page">
-    <div class="card profile-hdr">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img id="meAvatar" class="avatar" alt="" />
-        <div>
-          <div id="meName" style="font-size:15px;font-weight:1000;">Anu</div>
-          <div class="muted" id="meId">ID: 8701614841</div>
-        </div>
-      </div>
-      <button class="btn-gold" style="width:auto;padding:8px 12px;" onclick="openSettings()">⚙️ Settings</button>
-    </div>
-
-    <div class="me-stack">
-      <button class="me-btn coins" onclick="togglePanel('panelCoins')"><span>COINS</span><span id="coinsShort">0</span></button>
-      <div id="panelCoins" class="card" style="display:none;margin-bottom:0;">
-        <div class="acct-box" id="acctInfo">Telebirr: - • CBE: -</div>
-        <div class="pkg-grid" id="pkgGrid"></div>
-        <input id="rcRef" placeholder="Payment Reference" style="margin-bottom:8px;" />
-        <input id="rcShot" type="file" accept="image/*" style="margin-bottom:8px;" />
-        <button class="btn-gold" onclick="submitRecharge()">Submit Recharge Request</button>
-      </div>
-
-      <button class="me-btn diamonds" onclick="togglePanel('panelDiamonds')"><span>DIAMONDS</span><span id="diamondsShort">0</span></button>
-      <div id="panelDiamonds" class="card" style="display:none;margin-bottom:0;">
-        <div class="row">
-          <input id="exCoinsInput" type="number" placeholder="Coins to exchange" />
-          <select id="exFeeSel"><option value="0.10">10% Fee</option><option value="0.30">30% Fee</option></select>
-        </div>
-        <button class="btn-gold" style="margin-bottom:10px;" onclick="exchangeCoinsToDiamonds()">Exchange Coins → Diamonds</button>
-        <div class="row">
-          <select id="wdRegion" onchange="syncWdMethods()">
-            <option value="ET">Ethiopia (CBE / Telebirr)</option>
-            <option value="INTL">International (Binance / PayPal)</option>
-          </select>
-          <select id="wdMethod"></select>
-        </div>
-        <div class="row">
-          <input id="wdAccount" placeholder="Account / Wallet" />
-          <input id="wdAmount" type="number" min="100000" placeholder="Min 100000" />
-        </div>
-        <button class="btn-green" onclick="submitWithdraw()">Submit Withdraw Request</button>
-      </div>
-
-      <button class="me-btn tx" onclick="openTxModal()"><span>TRANSACTIONS</span><span>›</span></button>
-    </div>
-
-    <div class="card" id="ownerReqBox" style="display:none;">
-      <button class="btn-gold" onclick="openRequestsModal()">Pending Requests (<span id="reqBadge">0</span>)</button>
-    </div>
-
-    <div class="card" id="ownerAdminBox" style="display:none;">
-      <button class="btn-gold" style="margin-bottom:8px;" onclick="toggleCollapse('admBannerBody')">Banner (1–10)</button>
-      <div id="admBannerBody" class="collapse-body">
-        <div class="row"><select id="admSlot"></select><input id="admBannerText" placeholder="Banner Text" /></div>
-        <input id="admBannerLink" placeholder="Game URL (e.g. games/roulette/index.html)" style="margin-bottom:8px;" />
-        <input id="admBannerFile" type="file" accept="image/*" style="margin-bottom:8px;" />
-        <button class="btn-green" onclick="saveBannerSlot()">Save Banner</button>
-      </div>
-      <button class="btn-gold" style="margin-top:8px;" onclick="toggleCollapse('admGameBody')">Add / Edit Game</button>
-      <div id="admGameBody" class="collapse-body">
-        <div id="admGameList" style="margin-bottom:8px;"></div>
-        <div class="row"><input id="admGameName" placeholder="Game Name" /><input id="admGameUrl" placeholder="games/dragon-tiger/index.html" /></div>
-        <input id="admGameDesc" placeholder="Description" style="margin-bottom:8px;" />
-        <input id="admGameFile" type="file" accept="image/*" style="margin-bottom:8px;" />
-        <button class="btn-green" onclick="saveGameFromAdmin()">Save Game</button>
-      </div>
-    </div>
-  </section>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="navHome" onclick="goPage('Home')"><span>🏠</span><span>Home</span></button>
-    <button class="nav-item" id="navStandings" onclick="goPage('Standings')"><span>📊</span><span>Standings</span></button>
-    <button class="nav-center" onclick="openDepositQuick()" title="Deposit">+</button>
-    <button class="nav-item" id="navInvite" onclick="goPage('Invite')"><span>👥</span><span>Invite</span></button>
-    <button class="nav-item" id="navProfile" onclick="goPage('Profile')"><span>👤</span><span>Profile</span></button>
-  </nav>
-
-  <div id="gameStage" class="stage">
-    <div class="stage-hdr">
-      <strong id="stageTitle" style="color:var(--gold2);">GAME</strong>
-      <button onclick="closeGame()">✕ Exit</button>
-    </div>
-    <iframe id="stageFrame"></iframe>
-  </div>
-
-  <div id="txModal" class="modal-bg" onclick="closeModal('txModal')">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="sec-hdr" style="margin:0 0 8px;">Transactions</div>
-      <div id="txBox" class="muted">No transactions yet.</div>
+    <div class="grid">
+      <div class="card"><div class="name">Selam</div><div class="meta">Seat 1 • VIP 5 • 2.4M</div></div>
+      <div class="card"><div class="name">Dawit</div><div class="meta">Seat 2 • VIP 4 • 1.8M</div></div>
+      <div class="card"><div class="name">Hana</div><div class="meta">Seat 3 • VIP 7 • 5.1M</div></div>
+      <div class="card"><div class="name">Yonas</div><div class="meta">Seat 4 • VIP 2 • 950K</div></div>
     </div>
   </div>
 
-  <div id="requestsModal" class="modal-bg" onclick="closeModal('requestsModal')">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="sec-hdr" style="margin:0 0 8px;">Pending Requests (8701614841)</div>
-      <div id="requestsList"></div>
+  <div id="tab-game" class="content">
+    <div class="card">
+      <div class="name">Dice</div>
+      <div class="meta" id="dice-out">Roll: -</div>
+      <button class="btn" onclick="rollDice()">Roll Dice</button>
+    </div>
+    <div class="card" style="margin-top:10px;">
+      <div class="name">Lucky Number</div>
+      <div class="meta" id="lucky-out">Number: -</div>
+      <button class="btn" onclick="pickLucky()">Pick Number</button>
     </div>
   </div>
 
-  <div id="settingsModal" class="modal-bg" onclick="closeModal('settingsModal')">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="sec-hdr" style="margin:0 0 8px;">Profile &amp; Payment Settings</div>
-      <input id="sName" placeholder="Display Name" style="margin-bottom:8px;" />
-      <input id="sPhotoFile" type="file" accept="image/*" style="margin-bottom:8px;" />
-      <input id="sBot" placeholder="Bot Username" style="margin-bottom:8px;" />
-      <input id="sTelebirr" placeholder="Telebirr Account" style="margin-bottom:8px;" />
-      <input id="sCbe" placeholder="CBE Account" style="margin-bottom:10px;" />
-      <button class="btn-gold" onclick="saveSettings()">Save</button>
+  <div id="tab-profile" class="content">
+    <div class="card">
+      <div class="name" id="p-name">Player</div>
+      <div class="meta">Coins: 1,000</div>
+      <div class="meta">Diamonds: 100</div>
+      <div class="meta">VIP: None</div>
     </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('party', this)">Party</button>
+    <button class="nav-btn" onclick="switchTab('game', this)">Game</button>
+    <button class="nav-btn" onclick="switchTab('profile', this)">Profile</button>
   </div>
 
   <script>
-    const DB = "https://anu-arena-default-rtdb.firebaseio.com";
-    const OWNER_ID = "8701614841";
-    const wa = window.Telegram?.WebApp;
-    try { wa?.ready(); wa?.expand(); wa?.requestFullscreen?.(); } catch (_) {}
-    const tgU = wa?.initDataUnsafe?.user || {};
-
-    const PACKAGES = [
-      { coins: 1000, label: "1K", etb: "Set in Admin" },
-      { coins: 10000, label: "10K", etb: "Set in Admin" },
-      { coins: 100000, label: "100K", etb: "2K ETB" },
-      { coins: 1000000, label: "1M", etb: "Set in Admin" }
-    ];
-
-    let state = {
-      id: String(tgU.id || localStorage.getItem("vg_id") || OWNER_ID),
-      name: String([tgU.first_name, tgU.last_name].filter(Boolean).join(" ") || tgU.username || localStorage.getItem("vg_name") || "Anu"),
-      photo: String(tgU.photo_url || localStorage.getItem("vg_photo") || ""),
-      bot: localStorage.getItem("vg_bot") || "YourBotUsername",
-      telebirr: localStorage.getItem("vg_telebirr") || "",
-      cbe: localStorage.getItem("vg_cbe") || "",
-      coins: Number(localStorage.getItem("vg_coins") || 0),
-      diamonds: Number(localStorage.getItem("vg_diamonds") || 0),
-      bannerIdx: 0,
-      banners: JSON.parse(localStorage.getItem("vg_banners_list") || '[{"text":"VELO ARENA","url":"","link":"games/roulette/index.html"}]'),
-      tx: JSON.parse(localStorage.getItem("vg_tx") || "[]"),
-      games: JSON.parse(localStorage.getItem("vg_games") || '[{"name":"ROULETTE","badge":"FAST","desc":"30s Ball Spin","url":"games/roulette/index.html","photo":""},{"name":"DRAGON vs TIGER","badge":"INSTANT","desc":"14s Card Duel","url":"games/dragon-tiger/index.html","photo":""}]')
-    };
-    let maskBal = false, selectedPkg = PACKAGES[2], editingGameIdx = -1, pendingRequests = [], tourSec = 9*3600 + 13*60 + 26;
-
-    const shortNum = n => n >= 1e12 ? (n/1e12).toFixed(1).replace(/\.0$/,'')+'T'
-      : n >= 1e9 ? (n/1e9).toFixed(1).replace(/\.0$/,'')+'B'
-      : n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'')+'M'
-      : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.floor(n));
-
-    function fileToDataUrl(file, maxW = 720, quality = 0.75) {
-      return new Promise(res => {
-        if (!file) return res("");
-        const rd = new FileReader();
-        rd.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const sc = Math.min(1, maxW / (img.width || maxW));
-            const cv = document.createElement("canvas");
-            cv.width = Math.max(1, Math.round(img.width * sc));
-            cv.height = Math.max(1, Math.round(img.height * sc));
-            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-            res(cv.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = () => res(String(rd.result || ""));
-          img.src = String(rd.result || "");
-        };
-        rd.onerror = () => res("");
-        rd.readAsDataURL(file);
-      });
-    }
-
-    function save(pushDb = true) {
-      try {
-        localStorage.setItem("vg_id", state.id);
-        localStorage.setItem("vg_name", state.name);
-        localStorage.setItem("vg_photo", state.photo);
-        localStorage.setItem("vg_bot", state.bot);
-        localStorage.setItem("vg_telebirr", state.telebirr);
-        localStorage.setItem("vg_cbe", state.cbe);
-        localStorage.setItem("vg_coins", String(state.coins));
-        localStorage.setItem("vg_diamonds", String(state.diamonds));
-        localStorage.setItem("vg_banners_list", JSON.stringify(state.banners.slice(0, 10)));
-        localStorage.setItem("vg_tx", JSON.stringify(state.tx.slice(0, 50)));
-        localStorage.setItem("vg_games", JSON.stringify(state.games));
-      } catch (_) {}
-      render();
-      if (pushDb) {
-        fetch(`${DB}/users/${encodeURIComponent(state.id)}.json`, {
-          method: "PATCH", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ coins: state.coins, diamonds: state.diamonds, updatedAt: Date.now() })
-        }).catch(()=>{});
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById("p-name").textContent = u.first_name;
       }
     }
-
-    function renderGames() {
-      const cardHtml = g => `
-        <div class="g-card" onclick="openGame('${g.name.replace(/'/g,"")}','${g.url.replace(/'/g,"")}')">
-          ${g.photo ? `<img src="${g.photo}" alt="" />` : `<div style="height:100%;background:linear-gradient(160deg,#3b2408,#140e07);"></div>`}
-          <span class="g-badge">${g.badge || "LIVE"}</span>
-          <div class="g-foot"><div class="g-name">${g.name}</div><div class="g-desc">${g.desc || "Play"}</div></div>
-        </div>`;
-      document.getElementById("featuredGrid").innerHTML = state.games.slice(0, 3).map(cardHtml).join("");
-      const trend = state.games.length > 3 ? state.games.slice(3) : state.games;
-      document.getElementById("trendingGrid").innerHTML = trend.slice(0, 3).map(cardHtml).join("");
+    function switchTab(name, btn) {
+      document.querySelectorAll(".content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
     }
-
-    function renderStandings() {
-      const top3 = [
-        { r:"#1", n:"Segni", s:"61,795", p:"3,000 ETB" },
-        { r:"#2", n:"SD", s:"16,816", p:"2,000 ETB" },
-        { r:"#3", n:"Biruk", s:"9,231", p:"1,000 ETB" }
-      ];
-      document.getElementById("top3Box").innerHTML = top3.map(x =>
-        `<div class="podium"><span class="rank-chip">${x.r}</span><div style="font-weight:1000;">${x.n}</div><div class="muted">${x.s}</div><div style="color:var(--gold2);font-weight:900;margin-top:4px;">${x.p}</div></div>`
-      ).join("");
-      const rest = [
-        { r:"04", n:"Telila", s:"8,882", p:"500 ETB" },
-        { r:"05", n:"Hiba", s:"6,284", p:"500 ETB" },
-        { r:"06", n:"Husiya", s:"5,945", p:"500 ETB" }
-      ];
-      document.getElementById("rankList").innerHTML = rest.map(x =>
-        `<div class="rank-row"><div><strong style="color:var(--gold2);margin-right:8px;">${x.r}</strong><strong>${x.n}</strong></div><div><span>${x.s}</span> • <strong style="color:var(--gold2);">${x.p}</strong></div></div>`
-      ).join("");
+    function rollDice() {
+      const r = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("dice-out").textContent = "Roll: " + r;
     }
-
-    function render() {
-      document.getElementById("topBal").textContent = maskBal ? "••••" : shortNum(state.coins) + " COINS";
-      const b = state.banners[state.bannerIdx % Math.max(1, state.banners.length)] || { text:"VELO ARENA", url:"", link:"" };
-      document.getElementById("bannerCap").textContent = b.text || "VELO ARENA";
-      document.getElementById("bannerSub").textContent = b.link ? "Tap to open" : "Auto slide";
-      document.getElementById("bannerGo").textContent = b.link ? "PLAY →" : "";
-      const bi = document.getElementById("bannerImg");
-      if (b.url) { bi.src = b.url; bi.style.display = "block"; } else bi.style.display = "none";
-
-      renderGames();
-      renderStandings();
-
-      document.getElementById("inviteLink").value = `https://t.me/${state.bot}?start=ref_${state.id}`;
-      document.getElementById("meName").textContent = state.name;
-      document.getElementById("meId").textContent = `ID: ${state.id}`;
-      if (state.photo) document.getElementById("meAvatar").src = state.photo;
-      document.getElementById("coinsShort").textContent = shortNum(state.coins);
-      document.getElementById("diamondsShort").textContent = shortNum(state.diamonds);
-      document.getElementById("acctInfo").textContent = `Telebirr: ${state.telebirr || "-"} • CBE: ${state.cbe || "-"}`;
-
-      document.getElementById("pkgGrid").innerHTML = PACKAGES.map(p =>
-        `<button class="pkg" onclick="selectedPkg=PACKAGES.find(x=>x.coins===${p.coins});render();" style="${selectedPkg.coins===p.coins?'outline:2px solid var(--gold2);':''}"><strong>${p.label}</strong><span>${p.etb}</span></button>`
-      ).join("");
-
-      document.getElementById("txBox").innerHTML = state.tx.length
-        ? state.tx.map(t => `<div class="tx-row"><span>${t.label}</span><strong>${t.amount}</strong></div>`).join("")
-        : "No transactions yet.";
-
-      document.getElementById("admGameList").innerHTML = state.games.map((g, i) =>
-        `<div class="tx-row"><span>${g.name}</span><button class="btn-gold" style="width:auto;padding:4px 10px;" onclick="editGame(${i})">Edit</button></div>`
-      ).join("");
-
-      const isOwner = state.id === OWNER_ID;
-      document.getElementById("ownerReqBox").style.display = isOwner ? "block" : "none";
-      document.getElementById("ownerAdminBox").style.display = isOwner ? "block" : "none";
-      if (isOwner) refreshRequestsCount();
+    function pickLucky() {
+      const n = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("lucky-out").textContent = "Number: " + n;
     }
-
-    function toggleBalMask() { maskBal = !maskBal; render(); }
-    function goPage(p) {
-      ["Home","Standings","Invite","Profile"].forEach(k => {
-        document.getElementById("page"+k).classList.toggle("active", k === p);
-        document.getElementById("nav"+k)?.classList.toggle("active", k === p);
-      });
-    }
-    function openDepositQuick() { goPage("Profile"); togglePanel("panelCoins", true); }
-    function togglePanel(id, forceOpen = false) {
-      const el = document.getElementById(id);
-      el.style.display = forceOpen ? "block" : (el.style.display === "block" ? "none" : "block");
-    }
-    function toggleCollapse(id) { document.getElementById(id)?.classList.toggle("open"); }
-    function setDayTab(btn) { document.querySelectorAll(".seg-btn").forEach(b=>b.classList.remove("on")); btn.classList.add("on"); renderStandings(); }
-    function togglePerf(mode) { document.getElementById("perfNote").textContent = mode === "REVENUE" ? "Last 7 days • Revenue active" : "Last 7 days • Growth active"; }
-    function copyInvite() { const el = document.getElementById("inviteLink"); el.select(); navigator.clipboard?.writeText(el.value).catch(()=>{}); alert("Copied."); }
-    function shareInvite() { wa?.openTelegramLink?.(`https://t.me/share/url?url=${encodeURIComponent(document.getElementById("inviteLink").value)}`); }
-    function onBannerClick() { const b = state.banners[state.bannerIdx % Math.max(1, state.banners.length)]; if (b?.link) openGame(b.text || "GAME", b.link); }
-    function openTxModal() { render(); document.getElementById("txModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
-    function syncWdMethods() {
-      const r = document.getElementById("wdRegion").value;
-      document.getElementById("wdMethod").innerHTML = r === "ET"
-        ? '<option value="CBE">CBE</option><option value="Telebirr">Telebirr</option>'
-        : '<option value="Binance">Binance</option><option value="PayPal">PayPal</option>';
-    }
-    function exchangeCoinsToDiamonds() {
-      const amt = Math.max(0, Math.round(Number(document.getElementById("exCoinsInput").value || 0)));
-      const fee = Number(document.getElementById("exFeeSel").value || 0.1);
-      if (!amt || amt > state.coins) return alert("Insufficient coins.");
-      state.coins -= amt;
-      const got = Math.floor(amt * (1 - fee));
-      state.diamonds += got;
-      state.tx.unshift({ label: `Exchange (${Math.round(fee*100)}%)`, amount: `+${shortNum(got)}` });
-      save(true);
-    }
-    async function submitRecharge() {
-      const ref = document.getElementById("rcRef").value.trim();
-      const file = document.getElementById("rcShot").files?.[0];
-      const shot = await fileToDataUrl(file, 640, 0.65);
-      const record = { kind:"RECHARGE", uid:state.id, ownerId:OWNER_ID, coins:selectedPkg.coins, ref, shot, status:"Pending", ts:Date.now() };
-      fetch(`${DB}/requests/recharge.json`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(record) }).catch(()=>{});
-      state.tx.unshift({ label:`Recharge (${shortNum(selectedPkg.coins)})`, amount:ref||"shot" });
-      save(false); alert("Recharge sent.");
-    }
-    function submitWithdraw() {
-      const amt = Math.max(0, Math.round(Number(document.getElementById("wdAmount").value || 0)));
-      const method = document.getElementById("wdMethod").value;
-      const acct = document.getElementById("wdAccount").value.trim();
-      if (amt < 100000 || amt > state.diamonds) return alert("Min 100K Diamonds.");
-      state.diamonds -= amt;
-      const record = { kind:"WITHDRAW", uid:state.id, ownerId:OWNER_ID, method, acct, diamonds:amt, status:"Pending", ts:Date.now() };
-      fetch(`${DB}/requests/withdraw.json`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(record) }).catch(()=>{});
-      state.tx.unshift({ label:`Withdraw ${method}`, amount:`-${shortNum(amt)}` });
-      save(true); alert("Withdraw sent.");
-    }
-    async function refreshRequestsCount() {
-      if (state.id !== OWNER_ID) return;
-      try {
-        const [rc, wd] = await Promise.all([
-          fetch(`${DB}/requests/recharge.json`).then(r=>r.ok?r.json():{}),
-          fetch(`${DB}/requests/withdraw.json`).then(r=>r.ok?r.json():{})
-        ]);
-        const list = [];
-        Object.entries(rc||{}).forEach(([k,v])=>{ if(v&&v.status==="Pending") list.push({path:`requests/recharge/${k}`,kind:"RECHARGE",...v}); });
-        Object.entries(wd||{}).forEach(([k,v])=>{ if(v&&v.status==="Pending") list.push({path:`requests/withdraw/${k}`,kind:"WITHDRAW",...v}); });
-        pendingRequests = list;
-        document.getElementById("reqBadge").textContent = String(list.length);
-      } catch (_) {}
-    }
-    async function openRequestsModal() {
-      if (state.id !== OWNER_ID) return;
-      await refreshRequestsCount();
-      document.getElementById("requestsList").innerHTML = pendingRequests.length ? pendingRequests.map((r,i)=>`
-        <div class="req-item">
-          <div><strong>${r.kind}</strong> • ID: <strong>${r.uid}</strong></div>
-          <div class="muted">${r.kind==="RECHARGE"?`Pkg:${shortNum(r.coins||0)} • Ref:${r.ref||"-"}`:`${r.method} • ${r.acct} • ${shortNum(r.diamonds||0)}`}</div>
-          ${r.shot?`<img src="${r.shot}" alt="shot"/>`:""}
-          <div class="row" style="margin-top:6px;">
-            <button class="btn-green" onclick="decideRequest(${i},true)">Approve</button>
-            <button class="btn-red" onclick="decideRequest(${i},false)">Reject</button>
-          </div>
-        </div>`).join("") : `<div class="muted">No pending requests.</div>`;
-      document.getElementById("requestsModal").classList.add("open");
-    }
-    async function decideRequest(i, ok) {
-      const r = pendingRequests[i]; if (!r) return;
-      await fetch(`${DB}/${r.path}.json`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({status:ok?"Accepted":"Rejected",decidedAt:Date.now()}) }).catch(()=>{});
-      if (ok && r.kind==="RECHARGE" && r.uid) {
-        const res = await fetch(`${DB}/users/${encodeURIComponent(r.uid)}/coins.json`).catch(()=>null);
-        const cur = res && res.ok ? Number(await res.json() || 0) : 0;
-        const next = cur + Number(r.coins || 0);
-        await fetch(`${DB}/users/${encodeURIComponent(r.uid)}/coins.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(next) }).catch(()=>{});
-        if (String(r.uid) === state.id) state.coins = next;
-      }
-      save(false); openRequestsModal();
-    }
-    async function saveBannerSlot() {
-      const idx = Math.max(0, Math.min(9, Number(document.getElementById("admSlot").value || 1) - 1));
-      const text = document.getElementById("admBannerText").value.trim() || `Banner #${idx+1}`;
-      const link = document.getElementById("admBannerLink").value.trim();
-      const file = document.getElementById("admBannerFile").files?.[0];
-      const url = file ? await fileToDataUrl(file, 900, 0.78) : (state.banners[idx]?.url || "");
-      state.banners[idx] = { text, url, link };
-      state.bannerIdx = idx;
-      toggleCollapse("admBannerBody"); save(false);
-    }
-    function editGame(i) {
-      const g = state.games[i]; if (!g) return;
-      editingGameIdx = i;
-      document.getElementById("admGameName").value = g.name || "";
-      document.getElementById("admGameUrl").value = g.url || "";
-      document.getElementById("admGameDesc").value = g.desc || "";
-      document.getElementById("admGameBody").classList.add("open");
-    }
-    async function saveGameFromAdmin() {
-      const name = document.getElementById("admGameName").value.trim();
-      const url = document.getElementById("admGameUrl").value.trim();
-      const desc = document.getElementById("admGameDesc").value.trim();
-      const file = document.getElementById("admGameFile").files?.[0];
-      if (!name || !url) return;
-      const photo = file ? await fileToDataUrl(file, 480, 0.75) : (editingGameIdx >= 0 ? state.games[editingGameIdx]?.photo || "" : "");
-      const item = { name, badge:"LIVE", url, desc, photo };
-      if (editingGameIdx >= 0) state.games[editingGameIdx] = item; else state.games.push(item);
-      editingGameIdx = -1;
-      document.getElementById("admGameName").value = ""; document.getElementById("admGameUrl").value = ""; document.getElementById("admGameDesc").value = "";
-      toggleCollapse("admGameBody"); save(false);
-    }
-    function openSettings() {
-      document.getElementById("sName").value = state.name;
-      document.getElementById("sBot").value = state.bot;
-      document.getElementById("sTelebirr").value = state.telebirr;
-      document.getElementById("sCbe").value = state.cbe;
-      document.getElementById("settingsModal").classList.add("open");
-    }
-    async function saveSettings() {
-      state.name = document.getElementById("sName").value.trim() || state.name;
-      const f = document.getElementById("sPhotoFile").files?.[0];
-      if (f) state.photo = await fileToDataUrl(f, 240, 0.75);
-      state.bot = document.getElementById("sBot").value.trim() || state.bot;
-      state.telebirr = document.getElementById("sTelebirr").value.trim();
-      state.cbe = document.getElementById("sCbe").value.trim();
-      closeModal("settingsModal"); save(false);
-    }
-    function openGame(name, url) {
-      const sep = url.includes("?") ? "&" : "?";
-      document.getElementById("stageTitle").textContent = name;
-      document.getElementById("gameStage").classList.add("open");
-      document.getElementById("stageFrame").src = `${url}${sep}balance=${state.coins}&tgId=${encodeURIComponent(state.id)}&name=${encodeURIComponent(state.name)}&photo=${encodeURIComponent(state.photo)}`;
-    }
-    function closeGame() { document.getElementById("gameStage").classList.remove("open"); document.getElementById("stageFrame").src = ""; }
-
-    window.addEventListener("message", (ev) => {
-      const d = ev?.data; if (!d || typeof d !== "object") return;
-      if (d.type === "ANU_ARENA_RESULT" && typeof d.delta === "number") {
-        if (d.delta < 0) { state.coins = Math.max(0, state.coins + d.delta); state.tx.unshift({ label:"Game Bet", amount:`-${shortNum(Math.abs(d.delta))}` }); }
-        else { state.coins += Math.round(d.delta); state.tx.unshift({ label:"Game Win", amount:`+${shortNum(d.delta)}` }); }
-        save(true);
-        document.getElementById("stageFrame")?.contentWindow?.postMessage({ type:"ANU_ARENA_SET_BALANCE", balance:state.coins, photo:state.photo, name:state.name }, "*");
-      } else if (d.type === "ANU_ARENA_REQUEST_BALANCE") {
-        document.getElementById("stageFrame")?.contentWindow?.postMessage({ type:"ANU_ARENA_SET_BALANCE", balance:state.coins, photo:state.photo, name:state.name }, "*");
-      }
-    });
-
-    const slotSel = document.getElementById("admSlot");
-    for (let i = 1; i <= 10; i++) slotSel.innerHTML += `<option value="${i}">Slot ${i}</option>`;
-    syncWdMethods(); render();
-
-    setInterval(() => {
-      tourSec = Math.max(0, tourSec - 1);
-      const h = String(Math.floor(tourSec/3600)).padStart(2,"0");
-      const m = String(Math.floor((tourSec%3600)/60)).padStart(2,"0");
-      const s = String(tourSec%60).padStart(2,"0");
-      document.getElementById("tH").textContent = h; document.getElementById("tM").textContent = m; document.getElementById("tS").textContent = s;
-    }, 1000);
-    setInterval(() => { if (state.banners.length > 1) { state.bannerIdx = (state.bannerIdx + 1) % state.banners.length; render(); } }, 4000);
-    setInterval(() => { if (state.id === OWNER_ID) refreshRequestsCount(); }, 6000);
   </script>
 </body>
 </html>
