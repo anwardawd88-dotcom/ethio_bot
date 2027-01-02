@@ -763,7 +763,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 setInterval(()=>{const c=[...document.querySelectorAll('#dclock,#tclock,.lc,#gmid,#timer')].find(x=>x.offsetParent!==null||x.getClientRects().length);if(c&&/^[1-5]s?$/.test(c.textContent))tone(880,.1)},1000);
 const RULES={'Roulette':'ቁጥር 0–36። ምርጫዎ ካሸነፈ በሳጥኑ ላይ ባለው x ይከፈላል።','Teen Patti':'ትልቁ ባለ 3 ካርድ ያሸንፋል። A/B/C x2.9','Dragon vs Tiger':'ትልቁ ካርድ ያሸንፋል። Tie x8','Greedy':'መብራቱ የቆመበት ምግብ ያሸንፋል። Salad እና Pizza አራት ምርጫ ያሸንፋሉ።','Lucky':'wheel የቆመበት ፍሬ ያሸንፋል።','Car Bounty':'መብራቱ የቆመበት መኪና ያሸንፋል።','Spin':'ተመሳሳይ 3 ምልክት ይከፈላል፤ bonus reel ያባዛዋል።','3 Wise Kingdom':'ከሶስቱ ግዛቶች አንዱ ያሸንፋል። x2.9','Mines':'ቦምብ ሳይነኩ 💎 ይክፈቱ፤ በፈለጉ ጊዜ ካሽ ያውጡ።','Crash':'ከመፈንዳቱ በፊት ካሽ ያውጡ።','Blackjack Lite':'ከ21 ሳይበልጡ dealerን ይብለጡ።'};
 new MutationObserver(()=>{$('tools').style.display='flex';$('help').style.display='none'}).observe($('name'),{childList:true});
-setInterval(()=>{const open=['rl','dt','tp','gr','sp','vg','play'].some(i=>$(i).style.display&&$(i).style.display!=='none')||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');if(!open)$('tools').style.display=$('help').style.display='none'},400);
+setInterval(()=>{const open=['rl','dt','tp','gr','sp','vg','play'].some(i=>$(i)?.style.display&&$(i).style.display!=='none')||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');if(!open)$('tools').style.display=$('help').style.display='none'},400);
 $('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊'};
 $('rul').onclick=()=>{$('help').textContent=RULES[$('name').textContent]||'ምርጫ ያድርጉ፤ ውጤቱ ከገጠመ coin ያሸንፋሉ።';$('help').style.display='block'};
 $('help').onclick=()=>$('help').style.display='none';
@@ -788,7 +788,7 @@ const box=document.createElement('div');box.className='box';box.innerHTML='<h2>�
 let skip=false;const used={};
 [3e6,15e6,30e6,75e6,150e6,300e6].forEach(v=>{const b=btn($('packs'),`🪙<br>${v.toLocaleString()}<br>ነፃ`,()=>{if(Date.now()-(used[v]||0)<36e5)return;used[v]=Date.now();b.disabled=true;setTimeout(()=>b.disabled=false,36e5);skip=true;bal+=v;$('bal').textContent=bal;$('mycoin').textContent=bal})});
 let old=bal,hide;
-const inGame=()=>['rl','dt','tp','gr','sp','vg','play'].some(i=>{const d=$(i).style.display;return d&&d!=='none'})||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');
+const inGame=()=>['rl','dt','tp','gr','sp','vg','play'].some(i=>{const d=$(i)?.style.display;return d&&d!=='none'})||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');
 function bigWin(n){
  const o=$('big');o.style.display='grid';const title=n>=1e8?'LEGEND WIN':n>=1e7?'MEGA WIN':n>=1e6?'EPIC WIN':'BIG WIN';o.querySelector('h1').textContent=title;o.querySelector('h2').textContent='+'+n.toLocaleString();const img=o.querySelector('img');img.style.animation='none';img.offsetWidth;img.style.animation='';
  setTimeout(()=>{for(let i=0;i<90;i++){const c=document.createElement('span');c.className='fx';c.style.zIndex=31;c.style.left=c.style.top=0;c.textContent=any(['🪙','🪙','💎','✨']);document.body.append(c);
@@ -962,7 +962,7 @@ function flash(e){const w=document.createElement('div');w.className='wt';w.inner
  if($('gban'))w.style.backgroundImage=getComputedStyle($('gban')).backgroundImage;document.body.append(w);w.onanimationend=()=>w.remove()}
 DB.on('events',v=>Object.entries(v).forEach(([key,e])=>{if(heard.has(key)||e.t<boot||!e.game||!e.amount)return;heard.add(key);flash(e)}));
 let prevBal=bal,lastWin=0;
-new MutationObserver(()=>{const n=+$('bal').textContent,d=n-prevBal;prevBal=n;const playing=['rl','dt','tp','gr','sp','vg','play'].some(i=>!['','none'].includes($(i).style.display))||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');
+new MutationObserver(()=>{const n=+$('bal').textContent,d=n-prevBal;prevBal=n;const playing=['rl','dt','tp','gr','sp','vg','play'].some(i=>!['','none',undefined].includes($(i)?.style.display))||[...document.querySelectorAll('.lg')].some(x=>x.style.display==='flex');
  if(playing&&d>=1e5&&Date.now()-lastWin>8000){lastWin=Date.now();DB.push('events',{name:me.name,uid:me.id,photo:me.photo,game:$('name').textContent,amount:d,t:Date.now()})}}).observe($('bal'),{childList:true});
 // lucky bag
 let total=1e5,people=10;
@@ -1039,6 +1039,50 @@ const nav=document.querySelector('nav'),old=[...nav.children];old[1].style.displ
 const mb=btn(nav,icon('M4 4h16v12H9l-5 4z')+'Message',()=>{go('none');msg.style.display='block';[...nav.children].forEach(x=>x.className=x===mb?'on':'')});old[3].before(mb);mb.dataset.t='msg';
 old.forEach(b=>b.addEventListener('click',()=>msg.style.display='none'));old[3].addEventListener('click',()=>{badges();vips()});
 badges();vips();sync();
+// ---- invite: 10M per new friend ----
+const REWARD=1e7,link2=`https://t.me/${BOT}/${APP}?startapp=ref_${me.id}`;
+const inv=document.createElement('div');inv.className='box';inv.id='invbox';inv.innerHTML='<h2>👥 ጓደኛ ይጋብዙ</h2><p>ለአንድ አዲስ ጓደኛ <b>10M coin</b></p><p id="il"></p><button id="is">በTelegram ላክ</button><button id="ic">ሊንክ ቅዳ</button><p id="in"></p>';$('me').append(inv);
+$('il').textContent=link2;
+$('is').onclick=()=>{const u2='https://t.me/share/url?url='+encodeURIComponent(link2)+'&text=Velo%20Game';tg?.initDataUnsafe?.user?tg.openTelegramLink(u2):window.open(u2)};
+$('ic').onclick=()=>navigator.clipboard?.writeText(link2).then(()=>$('ic').textContent='ተቀድቷል ✓');
+const ref=/^ref_(\d+)$/.exec(tg?.initDataUnsafe?.start_param||'');
+if(ref&&ref[1]!==me.id&&tg?.initDataUnsafe?.user&&Date.now()-born<6e5)DB.tx('refs/'+me.id,v=>v?undefined:{by:ref[1],t:Date.now()});
+const claiming=new Set();
+DB.on('refs',v=>{const mine=Object.entries(v).filter(([,r])=>r.by===me.id);$('in').textContent='የጋበዟቸው፦ '+mine.length;
+ mine.forEach(async([who])=>{if(claiming.has(who))return;claiming.add(who);const r=await DB.tx(`claims/${me.id}/${who}`,x=>x?undefined:true);if(r?.committed){bal+=REWARD;$('bal').textContent=bal;announce('🎉 ግብዣ: +10M coin','')}})});
+// ---- chat ----
+const m2=document.createElement('div');m2.id='m2';m2.innerHTML='<h2 class="mh">Message</h2><input id="q2" placeholder="🔍 በስም ይፈልጉ"><div id="l2"></div>';msg.append(m2);
+const cv=document.createElement('section');cv.id='cv';cv.innerHTML='<header><button id="cvx">‹</button><span class="ph"></span><b></b></header><div id="cvm"></div><footer><input id="cvt" maxlength="500" placeholder="መልእክት ይጻፉ"><button id="cvs">➤</button></footer>';document.body.append(cv);
+const badge=document.createElement('i');badge.id='ub';const mbtn=document.querySelector('nav button[data-t="msg"]');mbtn.append(badge);
+let CHD={},SYS={},cur=null;const read=load('velo_read',{});
+const key=o=>[me.id,o].sort().join('_'),arr=v=>Object.values(v||{}).sort((a,b)=>a.t-b.t),unread=(id,v)=>arr(v).filter(m=>m.uid!==me.id&&m.name!==me.name&&m.t>(read[id]||0)).length;
+function list(){const box=$('l2'),f=$('q2').value.trim().toLowerCase();box.textContent='';let total=unread('system',SYS);
+ const row=(id,name,photo,sub,n)=>{const b=btn(box,'<span class="ph"></span><span><b></b><small></small></span><em></em>',()=>open2(id,name,photo));b.className='cr';face(b.firstChild,{name,photo});if(id==='system')b.firstChild.textContent='📢';b.querySelector('b').textContent=name;b.querySelector('small').textContent=String(sub||'').slice(0,40);const e=b.querySelector('em');e.textContent=n||'';e.hidden=!n};
+ if(!f)row('system','Velo Official','',arr(SYS).pop()?.text,unread('system',SYS));
+ const chats=Object.entries(CHD).map(([k2,v])=>{const p=k2.split('_');if(!p.includes(me.id))return null;const o=p.find(x=>x!==me.id)||me.id,a=arr(v),l=a[a.length-1];if(!l)return null;const n=unread(o,v);total+=n;return{o,l,n}}).filter(Boolean).sort((a,b)=>b.l.t-a.l.t);
+ if(f)Object.entries(users).filter(([i,u])=>i!==me.id&&(String(u.name||'').toLowerCase().includes(f)||i.startsWith(f))).slice(0,30).forEach(([i,u])=>row(i,u.name,u.photo,'ID '+i,0));
+ else chats.forEach(c=>row(c.o,users[c.o]?.name||c.l.name||c.o,users[c.o]?.photo,c.l.text,c.n));
+ if(f&&!box.childElementCount)box.textContent='ማንም አልተገኘም';
+ badge.textContent=total>99?'99+':total||'';badge.style.display=total?'grid':'none'}
+function bubbles(){if(!cur)return;const v=cur==='system'?SYS:CHD[key(cur)],box=$('cvm');box.textContent='';arr(v).slice(-100).forEach(m=>{const p=document.createElement('p');p.className=m.uid===me.id||(!m.uid&&m.name===me.name)?'my':'';const t=document.createElement('small');t.textContent=new Date(m.t).toTimeString().slice(0,5);p.append(String(m.text),t);box.append(p)});box.scrollTop=1e9;
+ read[cur]=Date.now();save('velo_read',read);list()}
+function open2(id,name,photo){cur=id;cv.style.display='flex';cv.querySelector('b').textContent=name;face(cv.querySelector('.ph'),{name,photo});cv.querySelector('footer').style.display=id==='system'&&$('admin').hidden?'none':'flex';bubbles()}
+$('cvx').onclick=()=>{cur=null;cv.style.display='none';list()};
+$('cvs').onclick=()=>{const t=$('cvt').value.trim();if(!t||!cur)return;DB.push(cur==='system'?'system':'dm/'+key(cur),{uid:me.id,name:me.name,text:t,t:Date.now()});$('cvt').value=''};
+$('cvt').onkeydown=e=>{if(e.key==='Enter')$('cvs').click()};
+$('q2').oninput=list;
+DB.on('dm',v=>{CHD=v;cur?bubbles():list()});DB.on('system',v=>{SYS=v;cur?bubbles():list()});DB.on('users',()=>setTimeout(list,0));
+// ---- swipeable banners, one per game ----
+const car=document.createElement('div');car.id='car';$('banner').textContent='';$('banner').append(car);
+let sig='',at=0,held=0;car.addEventListener('touchstart',()=>held=Date.now(),{passive:true});car.addEventListener('scroll',()=>at=Math.round(car.scrollLeft/(car.clientWidth||1)),{passive:true});
+const TAG={'Spin':'777 ይሽከረከር!','Roulette':'ቁጥርዎን ይምረጡ','Teen Patti':'ሶስት ካርድ፣ አንድ አሸናፊ','Greedy':'እስከ x45','Car Bounty':'እስከ x100','Country Bounty':'ሀገርዎን ይምረጡ','Dragon vs Tiger':'ማን ያሸንፋል?','Lucky':'ፍራፍሬ wheel','3 Wise Kingdom':'ከሶስቱ አንዱ','Velo Gems':'Special wheel'};
+slide=()=>{const games=[...$('grid').children],key2=data.banners.length+'|'+games.map(g=>g.lastChild.textContent+(g.querySelector('.art')?1:0)).join()+data.banners.map(b=>b[1].length).join();
+ if(key2!==sig){sig=key2;car.textContent='';
+  data.banners.forEach(b=>{const d=document.createElement('div');d.className='sl';d.textContent=b[0];if(/^(https:\/\/|data:image\/)[^"\\]+$/.test(b[1]))d.style.backgroundImage=`url("${b[1]}")`;car.append(d)});
+  games.forEach((g,i)=>{const name=g.lastChild.textContent,d=document.createElement('div');d.className='sl gm';d.style.setProperty('--h',(i*47+265)%360);d.innerHTML='<div><h3></h3><p></p><span>▶ ይጫወቱ</span></div><i></i>';d.querySelector('h3').textContent=name;d.querySelector('p').textContent=TAG[name]||'አሁን ይጫወቱ';d.querySelector('i').style.backgroundImage=g.querySelector('.art')?.style.backgroundImage||'';d.onclick=()=>g.click();car.append(d)});at=0}};
+setInterval(()=>{if(Date.now()-held>8000&&car.childElementCount&&car.clientWidth){at=(at+1)%car.childElementCount;car.scrollTo({left:at*car.clientWidth,behavior:'smooth'})}},3500);
+setTimeout(slide,600);
+
 // bans, shared banners and admin panel
 const isAdm=!$('admin').hidden;
 const bd=document.createElement('div');bd.id='banned';bd.innerHTML='<p>🚫 አካውንትዎ ታግዷል</p>';document.body.append(bd);
@@ -1238,5 +1282,16 @@ new MutationObserver(()=>{if($('big').style.display!=='grid'||!on())return;try{a
 .wt>.ph{left:7.1%!important;top:47.5%!important;width:13.6%!important;height:auto!important;aspect-ratio:1;border-radius:50%!important;border:0!important}
 .wt p{left:25%!important;right:23%!important;top:51%!important;height:27%;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;font-size:clamp(9px,2.9vw,13px)!important;line-height:1.35;color:#fff}
 .wt p b,.wt p>span{display:block!important;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wt p i{display:inline-block;width:14px!important;height:14px!important;vertical-align:middle;margin-right:4px}.wt p em{color:#ffe27a}
+</style>
+<style>
+#me>#invbox#invbox#invbox#invbox{display:block!important}#il{font-size:12px;overflow-wrap:anywhere;user-select:text}
+#msgp>:not(#m2){display:none!important}#q2{width:100%;border:0;border-radius:24px;padding:12px 16px;font:inherit;margin:8px 0}
+.cr span:nth-child(2){flex:1;min-width:0;overflow:hidden;white-space:nowrap}.cr em{font-style:normal;background:#ff2d55;color:#fff;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:900}
+nav button{position:relative}#ub{display:none;position:absolute;top:6px;right:22%;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#ff2d55;color:#fff;font:900 11px system-ui;place-items:center}
+#cv{display:none;position:fixed;inset:0;z-index:10;flex-direction:column;background:#120b26}#cv header,#cv footer{display:flex;gap:10px;align-items:center;padding:10px;background:#1c1140}#cv header{padding-top:calc(10px + env(safe-area-inset-top))}#cv footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#cvm{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:12px}#cvm p{align-self:flex-start;max-width:78%;background:#2c2052;color:#fff;padding:8px 12px;border-radius:16px 16px 16px 4px;overflow-wrap:anywhere;user-select:text}#cvm p.my{align-self:flex-end;background:linear-gradient(#f8d477,#e3a92f);color:#221500;border-radius:16px 16px 4px 16px}#cvm small{display:block;text-align:right;font-size:10px;opacity:.6}#cvt{flex:1;min-width:0;border:0;border-radius:22px;padding:12px 16px;font:inherit}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none}#car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;aspect-ratio:5/2;scroll-snap-align:start;background:linear-gradient(#5b2a9e,#1a0838) center/cover;display:flex;align-items:flex-end;padding:12px;font-weight:900;font-size:20px;text-shadow:0 2px 6px #000}
+.sl.gm{align-items:center;justify-content:space-between;cursor:pointer;border:3px solid var(--gold);border-radius:20px;background:radial-gradient(circle at 80% 50%,hsl(var(--h) 90% 60%),hsl(var(--h) 80% 28%) 45%,#0b0418)}.gm h3{font-size:22px;color:#ffe27a}.gm p{font-size:12px;margin:2px 0 8px}.gm span{font-size:13px;background:var(--g);color:#221500;text-shadow:none;border-radius:20px;padding:5px 14px}.gm i{height:100%;aspect-ratio:1;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 6px 6px #000a);animation:beat 2s infinite}
 </style>
 </body></html>
