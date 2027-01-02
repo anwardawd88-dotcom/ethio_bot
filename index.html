@@ -1065,7 +1065,18 @@ const paid=new Set();DB.on('commissions/'+me.id,v=>Object.entries(v).forEach(asy
 new MutationObserver(()=>DB.set('activity/'+me.id,{name:me.name,game:$('name').textContent,t:Date.now()})).observe($('name'),{childList:true});
 if(!$('admin').hidden){const al=document.createElement('div');al.innerHTML='<h3>🎮 ማን ምን ይጫወታል</h3><div id="al2"></div>';$('admin').lastElementChild.prepend(al);
  DB.on('activity',v=>{$('al2').textContent='';Object.entries(v).sort((a,b)=>b[1].t-a[1].t).slice(0,50).forEach(([i,a])=>{const d=document.createElement('div');d.className='item';d.textContent=`${a.name} · ${i} · ${a.game} · ${new Date(a.t).toTimeString().slice(0,5)}`;$('al2').append(d)})})}
-DB.on('grants/'+me.id,v=>Object.entries(v).forEach(async([gk,g])=>{if(claiming.has('g'+gk))return;claiming.add('g'+gk);const r=await DB.tx(`claims/${me.id}/g_${gk}`,x=>x?undefined:true);if(r?.committed){bal+=Math.min(1e7,Math.max(0,+g.amt||0));$('bal').textContent=bal;announce('🎁 ከbot ነፃ coin ደረሰ','')}}));
+DB.on('grants/'+me.id,v=>Object.entries(v).forEach(async([gk,g])=>{if(claiming.has('g'+gk))return;claiming.add('g'+gk);const r=await DB.tx(`claims/${me.id}/g_${gk}`,x=>x?undefined:true);if(r?.committed){bal+=Math.min(1e9,Math.max(0,+g.amt||0));$('bal').textContent=bal;announce('🎁 coin ደረሰዎት','')}}));
+if(!$('admin').hidden){const cs=document.createElement('div');cs.innerHTML='<h3>🪙 Coin ላክ</h3><input id="sid" inputmode="numeric" placeholder="የTelegram User ID"><input id="samt" inputmode="numeric" placeholder="የcoin ብዛት"><button id="sgo2">ላክ</button><p id="smsg2"></p>';$('admin').lastElementChild.prepend(cs);
+ $('sgo2').onclick=async()=>{const to=$('sid').value.trim(),a=Math.floor(+$('samt').value.replace(/,/g,''));
+  if(!/^\d{5,}$/.test(to)||!(a>0&&a<=1e9)){$('smsg2').textContent='ትክክለኛ ID እና ከ1B ያልበለጠ ብዛት ያስገቡ';return}
+  if(!confirm2())return;$('smsg2').textContent='እየተላከ…';try{await DB.push('grants/'+to,{amt:a,t:Date.now()});$('smsg2').textContent=`✓ ${k(a)} coin ወደ ${to} ተልኳል${users[to]?' ('+users[to].name+')':''}`;$('samt').value=''}catch(e){$('smsg2').textContent='አልተላከም፤ database rules ይፈትሹ'}};
+ // second tap confirms (dialogs are not reliable inside Telegram)
+ let armed='';function confirm2(){const key=$('sid').value+'|'+$('samt').value;if(armed===key){armed='';return true}armed=key;$('smsg2').textContent='ለማረጋገጥ እንደገና “ላክ” ይንኩ';return false}}
+{const pk=$('packs');pk.innerHTML='';pk.style.display='block';pk.previousElementSibling.textContent='አንድ ጊዜ ብቻ';
+ const fb1=btn(pk,'🪙 3M ነፃ coin ተቀበል',async()=>{fb1.disabled=true;const r=await DB.tx('gift1/'+me.id,x=>x?undefined:true);if(r?.committed){bal+=3e6;$('bal').textContent=bal;$('mycoin').textContent=bal}});fb1.style.cssText='width:100%';
+ const note=document.createElement('p');note.textContent='ወደ bot ተመልሰው coin recharge ያድርጉ።';note.hidden=true;pk.append(note);
+ const go=btn(pk,'🤖 ወደ bot ሂድ',()=>{const u3='https://t.me/'+BOT;tg?.initDataUnsafe?.user?tg.openTelegramLink(u3):window.open(u3)});go.style.cssText='width:100%';go.hidden=true;
+ DB.on('gift1/'+me.id,v=>{const used=v===true;fb1.hidden=used;note.hidden=go.hidden=!used})}
 // ---- chat ----
 const m2=document.createElement('div');m2.id='m2';m2.innerHTML='<h2 class="mh">Message</h2><input id="q2" placeholder="🔍 በስም ይፈልጉ"><div id="l2"></div>';msg.append(m2);
 const cv=document.createElement('section');cv.id='cv';cv.innerHTML='<header><button id="cvx">‹</button><span class="ph"></span><b></b></header><div id="cvm"></div><footer><input id="cvt" maxlength="500" placeholder="መልእክት ይጻፉ"><button id="cvs">➤</button></footer>';document.body.append(cv);
@@ -1266,7 +1277,7 @@ setTimeout(()=>{const t=document.querySelector('nav button');t.lastChild.textCon
 (()=>{
 const box=document.getElementById('intro'),v=document.getElementById('iv'),end=()=>{box.onclick=v.onended=v.onerror=null;v.pause();v.removeAttribute('src');v.load();box.remove()};document.getElementById('pre')?.remove();
 v.onended=v.onerror=end;box.querySelector('button').onclick=e=>{e.stopPropagation();end()};setTimeout(()=>box.isConnected&&end(),9000);
-v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});box.insertAdjacentHTML('beforeend','<p style="position:absolute;bottom:5%;color:#fff">🔊 ድምፅ ለማብራት ይንኩ</p>');box.onclick=()=>{v.muted=false;v.play()}});
+v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});box.onclick=()=>{v.muted=false;v.play()}});
 let ac,timer;
 const music=()=>{if($('snd').textContent!=='🔊')return;try{ac=ac||new AudioContext();ac.resume();[523,659,784,1047,988,784,880,1047,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}};
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=$('load'),bar=l.querySelector('b');l.querySelector('i').style.backgroundImage=b.querySelector('.art')?.style.backgroundImage||'';l.querySelector('h2').textContent=b.lastChild.textContent;bar.style.animation='none';bar.offsetWidth;bar.style.animation='';l.style.display='flex';music();clearTimeout(timer);timer=setTimeout(()=>l.style.display='none',1800)},true);
@@ -1343,4 +1354,5 @@ window.sayWin=t=>{const a=A2[t.split(' ')[0]];if(!a||$('snd').textContent!=='�
 // 3 Wise Kingdom: touching a king places the bet too
 addEventListener('load',()=>{const k=document.querySelector('.lg');if(!k)return;k.addEventListener('click',e=>{const kg=e.target.closest('.king');if(!kg)return;const i=[...k.querySelectorAll('.king')].indexOf(kg);k.querySelectorAll('.bets button')[i]?.click()})});
 </script>
+<style>#me #invbtn#invbtn#invbtn#invbtn#invbtn,#me #invbox#invbox#invbox#invbox#invbox{display:none!important}#admin#admin#admin>div:has(#sid){display:block!important}</style>
 </body></html>
